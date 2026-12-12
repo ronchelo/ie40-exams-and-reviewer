@@ -295,10 +295,20 @@
     }
   };
 
-  const bandHome = () =>
-    '<header class="band"><div class="wrap"><p class="band-sub">Unofficial study set · Mathematical Methods for Industrial Engineers</p><h1>IE 40 practice exams</h1><p class="band-lead">' +
-    (WORDS[exams.length] || exams.length) + " multiple-choice exam" + (exams.length === 1 ? "" : "s") +
-    " on Lectures 1–21, with reviewer notes for every unit. Pick an answer and see right away if it is correct.</p></div></header>";
+  const bandHome = () => {
+    let tot = 0, ans = 0, cor = 0;
+    exams.forEach((e) => { const t = stats(e); tot += t.total; ans += t.answered; cor += t.correct; });
+    const pct = tot ? Math.round((ans / tot) * 100) : 0;
+    const acc = ans ? Math.round((cor / ans) * 100) : null;
+    return (
+      '<header class="band"><div class="wrap hero"><div class="hero-copy"><p class="band-sub">Unofficial study set · Mathematical Methods for Industrial Engineers</p><h1>IE 40 practice exams</h1><p class="band-lead">' +
+      (WORDS[exams.length] || exams.length) + " multiple-choice exam" + (exams.length === 1 ? "" : "s") +
+      " on Lectures 1–21, with reviewer notes for every unit. Pick an answer and see right away if it is correct.</p></div>" +
+      '<div class="hero-stat" role="group" aria-label="Your progress"><p class="big">' + ans + "<small>of " + tot + " answered</small></p>" +
+      '<div class="bar" aria-hidden="true"><span class="fill" data-v="' + (tot ? ans / tot : 0) + '"></span></div>' +
+      "<p>" + (ans ? acc + "% correct so far · " + pct + "% of all questions done" : "Your progress saves in this browser.") + "</p></div></div></header>"
+    );
+  };
 
   const backLink = () => '<a class="back" href="#home">' + ICON.left("") + "All exams</a>";
 

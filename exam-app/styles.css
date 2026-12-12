@@ -682,3 +682,12 @@ a { text-underline-offset: 3px; }
 @media (min-width: 1300px) { .theme-btn { right: calc((100vw - 1240px) / 2 + 20px); } }
 @media (max-width: 600px) { .band { padding-top: 64px; } .back { margin-top: -6px; } }
 @media (prefers-reduced-motion: reduce) { .theme-btn svg { transition: opacity 120ms !important; transform: none !important; } }
+
+/* phones: question first, list of questions after it; no keyboard hint on touch */
+@media (max-width: 899px) { .exam .qcard { order: 1; } .exam .qnav { order: 2; } }
+@media (hover: none) { .keys { display: none; } }
+
+/* home button sits left of the theme button */
+.home-btn { right: 68px; text-decoration: none; }
+.home-btn[hidden] { display: none; }
+@media (min-width: 1300px) { .home-btn { right: calc((100vw - 1240px) / 2 + 76px); } }

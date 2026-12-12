@@ -301,12 +301,10 @@
     const pct = tot ? Math.round((ans / tot) * 100) : 0;
     const acc = ans ? Math.round((cor / ans) * 100) : null;
     return (
-      '<header class="band"><div class="wrap hero"><div class="hero-copy"><p class="band-sub">Unofficial study set · Mathematical Methods for Industrial Engineers</p><h1>IE 40 practice exams</h1><p class="band-lead">' +
-      (WORDS[exams.length] || exams.length) + " multiple-choice exam" + (exams.length === 1 ? "" : "s") +
-      " on Lectures 1–21, with reviewer notes for every unit. Pick an answer and see right away if it is correct.</p></div>" +
+      '<header class="band"><div class="wrap hero"><div class="hero-copy"><h1>IE 40 practice exams</h1><p class="band-lead">Mathematical Methods for Industrial Engineers. Unofficial.</p></div>' +
       '<div class="hero-stat" role="group" aria-label="Your progress"><p class="big">' + ans + "<small>of " + tot + " answered</small></p>" +
       '<div class="bar" aria-hidden="true"><span class="fill" data-v="' + (tot ? ans / tot : 0) + '"></span></div>' +
-      "<p>" + (ans ? acc + "% correct so far · " + pct + "% of all questions done" : "Your progress saves in this browser.") + "</p></div></div></header>"
+      (ans ? "<p>" + acc + "% correct</p>" : "") + "</div></div></header>"
     );
   };
 
@@ -380,14 +378,10 @@
     if (!n) return "";
     const docs = docOrder(u.uid);
     const count = docs.reduce((a, d) => a + docsOf(u.uid)[d].length, 0);
-    const blurb = u.uid === "wrap"
-      ? "Cheat sheet for the night before, the ideas that link the units, and a one-line self-test."
-      : "Steps, worked examples and practice problems, plus the ideas behind each method and a concept quiz.";
     return (
       '<a class="card card-notes" href="#' + notesHash(u.uid, docs[0]) + '">' +
       '<h3 class="card-title">' + (u.uid === "wrap" ? "Wrap-up notes" : esc(n.title) + " notes") + "</h3>" +
-      '<p class="card-blurb">' + esc(blurb) + "</p>" +
-      '<p class="card-meta">' + count + " sections" + (u.uid === "wrap" ? "" : " · " + esc(n.sub)) + "</p>" +
+      '<p class="card-meta">' + (u.uid === "wrap" ? "Cheat sheet and self-test" : esc(n.sub)) + "</p>" +
       '<span class="btn card-btn">' + ICON.book("") + "Read notes</span></a>"
     );
   };
@@ -490,7 +484,7 @@
     let status;
     let label;
     if (s.answered === 0) {
-      status = "Not started";
+      status = "";
       label = "Start exam";
     } else if (done) {
       status = "Score " + s.correct + " of " + s.total;
@@ -499,14 +493,13 @@
       status = s.answered + " of " + s.total + " answered";
       label = "Continue exam";
     }
-    if (s.st.best !== null) status += " · best " + s.st.best + " of " + s.total;
-    const meta = s.total + " questions" + (lectureRange(ex) ? " · " + lectureRange(ex) : "");
+    if (s.st.best !== null && !done) status += " · best " + s.st.best;
+    const meta = s.total + " questions";
     return (
       '<a class="card" href="#' + esc(ex.id) + '" data-exam="' + esc(ex.id) + '"' + (done ? ' data-done="1"' : "") + ">" +
       '<h3 class="card-title">' + esc(ex.title) + (ex.level === "hard" ? ' <span class="tag-hard">Harder</span>' : "") + "</h3>" +
-      (ex.blurb ? '<p class="card-blurb">' + esc(ex.blurb) + "</p>" : "") +
       '<p class="card-meta">' + esc(meta) + "</p>" +
-      '<div class="card-prog"><div class="bar" aria-hidden="true"><span class="fill" data-v="' + (s.answered / s.total) + '"></span></div><p class="card-status">' + esc(status) + "</p></div>" +
+      '<div class="card-prog"><div class="bar" aria-hidden="true"><span class="fill" data-v="' + (s.answered / s.total) + '"></span></div>' + (status ? '<p class="card-status">' + esc(status) + "</p>" : "") + "</div>" +
       '<span class="btn btn-primary card-btn">' + label + "</span></a>"
     );
   };

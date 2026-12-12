@@ -667,3 +667,18 @@ a { text-underline-offset: 3px; }
 :root[data-input="kbd"] .hero-copy > *, :root[data-input="kbd"] .hero-stat, :root[data-input="kbd"] .cards .card { animation: none; }
 @media (prefers-reduced-motion: reduce) { .hero-copy > *, .hero-stat, .cards .card { animation: none !important; } .back:hover svg, .card:hover .card-btn::after { transform: none !important; } }
 @media (max-width: 480px) { .band { padding: 28px 0 24px; } .qcard { padding: 0; } .band-lead { font-size: 17px; } }
+
+/* theme toggle */
+.theme-btn {
+  position: absolute; top: 14px; right: 16px; z-index: 30; display: inline-grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out);
+}
+.theme-btn:active { transform: scale(0.94); }
+.theme-btn svg { grid-area: 1 / 1; transition: opacity 180ms var(--ease-out), transform 260ms var(--ease-out); }
+.theme-btn[data-mode="light"] .i-sun, .theme-btn[data-mode="dark"] .i-moon { opacity: 0; transform: rotate(-60deg) scale(.7); }
+@media (hover: hover) and (pointer: fine) { .theme-btn:hover { border-color: var(--ink); } }
+@media (min-width: 1300px) { .theme-btn { right: calc((100vw - 1240px) / 2 + 20px); } }
+@media (max-width: 600px) { .band { padding-top: 64px; } .back { margin-top: -6px; } }
+@media (prefers-reduced-motion: reduce) { .theme-btn svg { transition: opacity 120ms !important; transform: none !important; } }

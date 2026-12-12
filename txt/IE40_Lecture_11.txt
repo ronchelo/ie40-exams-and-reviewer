@@ -1,0 +1,544 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                                     Lecture 11:
+                                                       Orthogonality, least squares method
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        Consider two vectors v1 and v2 in R2 as shown below
+
+
+
+                                                       v2
+                                                            v1
+
+
+        It is easy to see that these vectors are perpendicular since visually, they form a
+        right-angle in R2
+
+
+        For vectors in R3, vectors can still be visualized geometrically and recognized to be
+        perpendicular in the same manner
+
+
+        However, for vectors in higher dimensional space (R4 and up), this concept
+        becomes more abstract and requires a more mathematical interpretation
+
+
+         Generalizing this concept to 𝑛-dimensional space, it is called orthogonality
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        Two vectors X and Y are orthogonal vectors iff their dot product is zero
+        • Test for orthogonality between two vectors: XTY = 0
+                                                       (assuming XTY is well-defined)
+
+
+        Example:
+                            1         0
+        Are 𝑋 =               and 𝑌 =   orthogonal to each other?
+                            0         1
+
+                        0
+        𝑋𝑇𝑌 = 1 0          = 1 0 + 0 1 =0
+                        1
+        Yes, X and Y are orthogonal vectors
+
+
+        Note that vectors that lie in different vector spaces cannot be orthogonal to each
+        other (e.g. a vector in R2 cannot be orthogonal to a vector in R3)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                    Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        Two vectors X and Y are orthogonal vectors iff their dot product is zero
+        • Test for orthogonality between two vectors: XTY = 0
+                                                       (assuming XTY is well-defined)
+
+
+        Example:
+                           1          2
+        Are 𝑋 =              and 𝑌 =    orthogonal to each other?
+                           2         −1
+
+                         2
+        𝑋𝑇𝑌 = 1 2            = 1 2 + 2 −1 = 0
+                        −1
+        Yes, X and Y are orthogonal vectors
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                    Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        Two vectors X and Y are orthogonal vectors iff their dot product is zero
+        • Test for orthogonality between two vectors: XTY = 0
+                                                       (assuming XTY is well-defined)
+
+
+        Example:
+                  1
+        Is 𝑋 = −1 orthogonal to the zero vector in R3?
+                  3
+                                             0
+        Testing orthogonality: 1 −1 3 0 = 0
+                                             0
+        Yes, X is orthogonal to the zero vector
+
+
+        We can also generally see that the zero vector is orthogonal to any vector in the
+        same vector space
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                    Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        A vector may also be orthogonal to a subspace
+
+
+        A vector is orthogonal to a subspace iff the vector is orthogonal to every vector
+        in the subspace
+
+
+        Example:
+           0                                                       1         0
+        Is 0 orthogonal to the subspace spanned by the vectors 𝑎 = 0 and 𝑏 = 1 ?
+           1                                                       0         0
+
+        An informal way of checking this is by visualizing it geometrically
+
+
+
+                                                            0
+                                                       Yes, 0 is orthogonal to the subspace
+                                                            1
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                   Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        A vector may also be orthogonal to a subspace
+
+
+        A vector is orthogonal to a subspace iff the vector is orthogonal to every vector
+        in the subspace
+
+
+        Example:
+           0                                                       1         0
+        Is 0 orthogonal to the subspace spanned by the vectors 𝑎 = 0 and 𝑏 = 1 ?
+           1                                                       0         0
+
+                                        0
+        More formally, we can show that 0 is orthogonal to any linear comb. of 𝑎 and 𝑏
+                                        1
+           0                   1      0     𝑐1
+        Is 0 orthogonal to 𝑐1 0 + 𝑐2 1 = 𝑐2 ?                              0
+           1                   0      0      0                        Yes, 0 is orthogonal
+                                        𝑐1                                 1
+        Testing orthogonality: 0 0 1 𝑐2 = 0 for any 𝑐1 and 𝑐2         to the subspace
+                                        0
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        Subspaces may also be orthogonal to each other
+
+
+        A subspace S is orthogonal to a subspace T iff every vector in S is orthogonal to
+        every vector in T
+
+
+        We already know of two pairs of orthogonal subspaces (proof omitted)
+        1. The column space and left null space are orthogonal to each other
+                           i.e. C(A) ⊥ N(A)T
+        2. The row space and null space are orthogonal to each other
+                           i.e. C(AT) ⊥ N(A)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Orthogonal complement
+
+        Two subspaces are orthogonal complements of each other iff their dimensions add
+        up to the dimension of the entire vector space for which they are a subspace
+
+
+        We also already know two pairs of orthogonal complements
+        • The row space and null space are orthogonal complements
+        • The column space and left null space are orthogonal complements
+
+
+        Example: Suppose A is 3x5 and C(A) is a 2-dimensional plane in R3. What can we infer
+        about N(A)?
+        • Since C(A) is a 2-dimensional plane in R3, rank(A) = 2
+        • But dim(C(AT)) = rank(A). So dim(C(AT)) = 2.
+        • Both C(AT) and N(A) lie in R5 and these subspaces are orthogonal complements
+        • dim(N(A)) + dim(C(AT)) = 5
+        • Since dim(C(AT)) = 2, dim(N(A)) = 5 – 2 = 3
+        • N(A) is a 3-dimensional hyperplane in R5
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        We can also apply what we know about orthogonal complements among the four
+        fundamental subspaces to answer our previous example
+
+
+        Example:
+           0                                                       1         0
+        Is 0 orthogonal to the subspace spanned by the vectors 𝑎 = 0 and 𝑏 = 1 ?
+           1                                                       0         0
+
+        First set 𝑎 and 𝑏 as the rows of a matrix A
+                                                 1 0 0
+                                           𝐴=
+                                                 0 1 0
+
+
+        C(AT) is the subspace spanned by 𝑎 and 𝑏
+
+
+        Since C(AT) and N(A) are orthogonal complements and C(AT) is the subspace
+                                                          0
+        spanned by 𝑎 and 𝑏, we only need to check whether 0 is in N(A)
+                                                          1
+
+IE 40: Mathematical Methods for Industrial Engineers                       Leonardo Espenilla, UP Diliman
+Orthogonality
+
+        We can also apply what we know about orthogonal complements among the four
+        fundamental subspaces to answer our previous example
+
+
+        Example:
+           0                                                       1         0
+        Is 0 orthogonal to the subspace spanned by the vectors 𝑎 = 0 and 𝑏 = 1 ?
+           1                                                       0         0
+
+        Set 𝑎 and 𝑏 as the rows of A and solve AX = 0
+                    𝑥1
+         1 0 0 𝑥            0
+                     2 =
+         0 1 0 𝑥            0
+                                   3
+                                    Restricted variables: 𝑥1 , 𝑥2
+        𝑥1 = 0                      Free variables: 𝑥3
+        𝑥2 = 0
+
+          𝑥1                        Any vector that follows this form belongs to N(A)
+               0                          0
+          𝑥2 = 0                    Since 0 is in N(A) the vector is orthogonal to 𝑎 and 𝑏
+          𝑥3   𝑥3                         1
+
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+        Mark wants to study how distance (to his house) affects food order delivery time
+        from a restaurant to his house. He has collected the ff. observations:
+
+                                            Distance 𝑥 (km)   Delivery time 𝑦 (mins)
+                                                       1               12
+                                                       2               15
+                                                       3               14
+                                                       4               22
+                                                       5               24
+
+        Understandably, delivery times may be affected by factors other than distance
+        such as traffic, waiting time, and others. However, he would still like to try
+        modelling delivery time as a linear function of distance (𝑦ො = 𝑚𝑥 + 𝑐).
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                   Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+        The hypothesized linear mode (𝑦ො = 𝑚𝑥 + 𝑐) requires determining the value of the
+        model parameters 𝑚 and 𝑐 so that given some distance 𝑥, Mark can predict the
+        delivery time 𝑦. The observed values will be used to determine 𝑚 and 𝑐.
+
+
+        Plugging in the observed values:
+          Distance 𝑥 (km)                Delivery time 𝑦 (mins)                     Rearranging,
+                      1                                12           12 = m(1) + c   m + c = 12
+                      2                                15           15 = m(2) + c   2m + c = 15
+                      3                                14           14 = m(3) + c   3m + c = 14
+                      4                                22           22 = m(4) + c   4m + c = 22
+                      5                                24           24 = m(5) + c   5m + c = 24
+                                        1                         1     12
+                                        2                         1 𝑚   15
+      Equivalently, we have the system: 3                         1 𝑐 = 14 where we are solving for 𝑚 and 𝑐
+                                        4                         1     22
+                                        5                         1     24
+IE 40: Mathematical Methods for Industrial Engineers                                               Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+                  1 1             12
+                  2 1 𝑚           15
+        However, 3 1           = 14 has no exact solution: no specific choice of 𝑚 and 𝑐
+                          𝑐
+                  4 1             22
+                  5 1             24
+        will make the linear model ( 𝑦ො = 𝑚𝑥 + 𝑐 ) work for all observed values
+        simultaneously. This is because the observations do not lie on a straight line
+
+
+                                         30
+
+                                         25
+
+                                         20
+
+                                         15
+
+                                         10
+
+                                           5
+
+                                           0
+                                                0      1   2   3   4   5   6
+
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+        Since no choice of 𝑚 and 𝑐 will make the model exactly consistent with all
+        observed values, we just want the best choice of 𝑚 and 𝑐
+
+        We will define the best choice of 𝑚 and 𝑐 as the ones that yield the closest
+        predicted y values to the actual observed y values
+
+
+
+
+                                         30
+
+                                         25
+
+                                         20
+
+                                         15
+
+                                         10
+
+                                           5
+
+                                           0
+                                                0      1   2   3   4   5   6
+
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+        Let      𝑦𝑖 = actual/observed delivery time for the ith observation
+                 𝑦ෝ𝑖 = predicted delivery time for the ith observation
+
+
+        To make the model’s predicted distance as close as possible to the observed
+        distances, the total squared distance between 𝑦𝑖 and 𝑦ෝ𝑖 for all 𝑖 will be minimized
+        through some choice of 𝑚 and 𝑐. Mathematically:
+                                                           min ෍ 𝑦𝑖 − 𝑦ෝ𝑖 2
+                                                           𝑚,𝑐
+                                                                 𝑖
+                                         30
+
+                                         25
+
+                                         20
+
+                                         15
+
+                                         10
+
+                                           5
+
+                                           0
+                                                0      1    2        3    4   5   6
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+                                                       2
+                 Goal: min
+                       𝑚,𝑐
+                           ෍ 𝑦𝑖 − 𝑦ෝ𝑖                      (this is called the Least Squares Method or LSM)
+                                         𝑖
+
+
+
+
+        Visually, we want the line (in the form 𝑦ෝ𝑖 = 𝑚𝑥𝑖 + 𝑐) corresponding to the linear
+        model that minimizes the (vertical) distance to each observation
+
+                                         30
+
+                                         25
+
+                                         20
+
+                                         15
+
+                                         10
+
+                                             5
+
+                                             0
+                                                 0     1      2      3       4      5       6
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                               Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+        Let 𝑒𝑖 = residual/error of the model for the ith observation
+                     = 𝑦𝑖 − 𝑦ෝ𝑖
+        Goal: min σ𝑖 𝑦𝑖 − 𝑦ෝ𝑖 2 = min ෍ 𝑒𝑖2
+                    𝑚,𝑐                                𝑚,𝑐
+                                                             𝑖
+
+            12                                               𝑚+𝑐
+            15                                              2𝑚 + 𝑐
+        𝑦 = 14                                𝑦ො = 𝑚𝑥 + 𝑐 = 3𝑚 + 𝑐 = 𝐴𝑥     𝑒 = 𝑦 − 𝑦ො = 𝑦 − 𝐴𝑥
+            22                                              4𝑚 + 𝑐            Residuals vector
+            24                                              5𝑚 + 𝑐
+                                                         Predicted values
+        Observed values
+                                                              vector
+            vector
+
+        Since 𝑦ො = 𝐴𝑥, every possible prediction vector 𝑦ො lies in C(A)
+        LSM tries to find the 𝑦ො closest to 𝑦
+        This happens when the residuals vector 𝑒 is orthogonal to every possible 𝑦ො
+        We need 𝑒 orthogonal to C(A) or mathematically, 𝑨𝑻 𝒆 = 𝟎
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+                                                           𝐴𝑇 𝑒 = 0
+
+                                                       𝐴𝑇 𝑦 − 𝐴𝑥 = 0
+
+                                                       𝐴𝑇 𝑦 − 𝐴𝑇 𝐴𝑥 = 0
+
+                                                        𝐴𝑇 𝐴𝑥 = 𝐴𝑇 𝑦
+
+                                                                      𝑚
+        If 𝐴𝑇 𝐴 is invertible, then we can solve for 𝑥 =                using:
+                                                                      𝑐
+
+                                                                  −𝟏 𝑻
+                                                       𝒙 = 𝑨𝑻 𝑨     𝑨 𝒚
+
+
+        Or we can solve for 𝑥 by solving the system:
+
+                                                        𝑨𝑻 𝑨𝒙 = 𝑨𝑻 𝒚
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+        Going back to our example,
+
+                 1                      1     12
+                 2                      1 𝑚   15
+        𝐴𝑥 = 𝑦 → 3                      1 𝑐 = 14 and we wish to solve for 𝑥.
+                 4                      1     22
+                 5                      1     24
+
+        To set up 𝐴𝑇 𝐴𝑥 = 𝐴𝑇 𝑦, first get 𝐴𝑇 𝐴 and 𝐴𝑇 𝑦
+                                    1 1
+                                    2 1
+         𝑇      1 2 3 4 5                      55 15
+        𝐴 𝐴=                        3 1 =
+                1 1 1 1 1                      15 5
+                                    4 1
+                                    5 1
+                                    12
+                                    15
+         𝑇      1 2 3 4 5                   292
+        𝐴 𝑦=                        14 =
+                1 1 1 1 1                    87
+                                    22
+                                    24
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Application
+
+        Example:
+
+
+        Setting up 𝐴𝑇 𝐴𝑥 = 𝐴𝑇 𝑦, we get:
+         55 15 𝑚         292
+                      =
+         15 5 𝑐           87
+
+
+        Solving this system yields
+         𝑚      3.1
+            =
+         𝑐      8.1
+
+
+                            ෝ = 𝟑. 𝟏𝒙 + 𝟖. 𝟏
+        Final linear model: 𝒚
+
+
+        Applying this model to observation #1,
+        • When distance x = 1, predicted delivery time 𝑦ො = 11.2, actual delivery time y = 12
+        • Residual = y - 𝑦ො = 12 – 11.2 = 0.8
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Self-study
+
+        1) Which pairs of the ff. set of vectors are orthogonal?
+                                    1            4          1           1
+                                    2            0         −1           1
+                            𝑣1 =          𝑣2 =        𝑣3 =       𝑣4 =
+                                   −2            4         −1           1
+                                    1            0         −1           1
+
+
+
+        2) Consider the matrix A below.
+                                                    1 2 1
+                                              𝐴= 2 4 3
+                                                    3 6 4
+                  Use elimination on the appropriate matrix to find:
+                      a. a vector X orthogonal to C(AT)
+                      b. a vector Y orthogonal to C(A)
+
+
+        3) Determine the best fit line 𝑦ො = 𝑚𝑥 + 𝑐 for the observations below:
+                                                       x   1   2   3
+                                                       y   2   2   4
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

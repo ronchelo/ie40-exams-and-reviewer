@@ -1,0 +1,545 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                             Lecture 10:
+                                        Row space, left null space, rank-nullity theorem
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                       Leonardo Espenilla, UP Diliman
+Basis
+
+        Recall:
+        The basis of a vector space is a set of vectors 𝑣1, 𝑣2, … 𝑣𝑛 such that:
+        • The vectors are linearly independent
+        • The vectors span the space
+
+
+        Due to linear independence,
+        • # of vectors in a basis = minimum # of vectors needed to span the vector space
+        • every basis of a vector space has the same # of vectors
+
+
+        Formalizing our definition for the dimension of a vector space, it is the number of
+        vectors in any of its bases
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Basis
+
+        Example:
+        Describe what kind of subspace (a point, a line, a 2-dimensional plane, etc.) is
+        spanned by the ff.:
+                              1   −1
+        1. The two vectors 1 , −1
+                            −1     1
+
+        The two vectors are linearly dependent (recognize that 𝑣1 = −𝑣2)
+
+
+        Hence, only one of them is enough to express the subspace they span
+
+
+                       1
+        Take           1         as the basis of the subspace of R3
+                      −1
+
+                                               1
+        The vectors span a line in R3 (through 1 and the origin)
+                                               −1
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Basis
+
+        Example:
+        Describe what kind of subspace (a point, a line, a 2-dimensional plane, etc.) is
+        spanned by the ff.:
+                              0 1 0
+        2. The three vectors 1 , 1 , 0
+                              1 0 0
+
+                                                       0 1   0
+        Checking linear independence:                  1 1   0
+                                                       1 0   0
+
+                                                       1 0   0   2 pivots means that a basis of
+                                                       0 1   0   C(A) has 2 vectors and C(A) spans
+                                                       0 0   0   a 2-dimensional subspace of R3
+
+                                                                    0 1
+        The three vectors span a 2-dimensional plane in R3 (through 1 , 1 , and the
+                                                                    1 0
+        origin)
+
+IE 40: Mathematical Methods for Industrial Engineers                                 Leonardo Espenilla, UP Diliman
+Basis
+
+        Example:
+        Describe what kind of subspace (a point, a line, a 2-dimensional plane, etc.) is
+        spanned by the ff.:
+        3. The columns of a 5 𝑥 3 matrix having 2 pivots in 𝑟𝑒𝑓 form
+
+
+        Since the matrix has 2 pivots when in 𝑟𝑒𝑓 form, every basis of this subspace has 2
+        vectors.
+
+
+        Since the vectors are columns of a 5 𝑥 3 matrix, the subspace is in R5
+
+
+        The column space is a 2-dimensional plane in R5 (through the origin, unable to
+        qualify further due to lack of information)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Basis
+
+        Example:
+        Describe what kind of subspace (a point, a line, a 2-dimensional plane, etc.) is
+        spanned by the ff.:
+        4. All vectors in R2 having only positive components
+
+
+        Although this set of vectors itself is not a subspace, it does span a subspace
+
+
+                                                       1     1
+        Consider two such two-dimensional vectors        and
+                                                       1     2
+
+        These two vectors are linearly independent and both lie in R2
+
+        The minimum number of linearly independent vectors needed to span all of R2 is
+        two
+
+
+        These vectors span all of R2
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Basis
+
+        Recall (example from last meeting):
+                1 1 2 2
+        Let A = 1 2 3 2
+                1 3 4 2
+
+        One procedure to find a basis for C(A): elimination
+
+
+                     1             1 2 2
+                 A = 1             2 3 2
+                     1             3 4 2                                    1 1
+                                                       One basis of C(A):   1 , 2
+                                                                            1 3
+                            1 0           1 2
+                            0 1           1 0          Since a basis of C(A) has 2 vectors, dim(C(A)) = 2
+                            0 0           0 0
+                                                       C(A) lies in a 2-dimensional subspace in 𝑅3
+                                                       (i.e. a 2-dimensional plane in 𝑅3 through the origin)
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                 Leonardo Espenilla, UP Diliman
+Basis
+
+        What if we want a basis for the null space of A?
+
+
+        We can simultaneously obtain it while finding a basis of C(A)
+         Let AX = 0
+
+                                                       𝑥1
+              1 1 2                          2         𝑥2   0
+         AX = 1 2 3                          2         𝑥3 = 0
+              1 3 4                          2         𝑥4   0
+
+
+                                                 𝑥1
+                1 0 1                    2       𝑥2   0         After elimination,
+              = 0 1 1                    0       𝑥3 = 0         Cols with pivots correspond to restricted variables
+                0 0 0                    0       𝑥4   0         Cols without pivots correspond to free variables
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                 Leonardo Espenilla, UP Diliman
+Basis
+
+        What if we want a basis for the null space of A?
+                      𝑥1
+        1 0 1 2 𝑥              0
+                        2
+        0 1 1 0 𝑥 = 0
+                        3
+        0 0 0 0 𝑥              0
+                        4
+
+         Writing back in equation form,
+         x1 + x3 + 2x4 = 0  → x1 = -x3 -2x4            Restricted vars: 𝑥1 , 𝑥2
+         x2 + x3 = 0        → x2 = -x3                 Free vars: 𝑥3 , 𝑥4
+
+
+                                            𝑥1  −𝑥3 − 2𝑥4
+                                            𝑥2    −𝑥3
+        All vectors in N(A) are of the form 𝑥 =
+                                             3     𝑥3
+                                            𝑥4     𝑥4
+
+
+        This is not yet a basis for N(A). The basis should consist of a set of vectors having
+        fixed values.
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Basis
+
+        What if we want a basis for the null space of A?
+                                                   𝑥1    −𝑥3 − 2𝑥4
+                                                  𝑥2       −𝑥3
+        Given every vector in N(A) is of the form 𝑥 =              ,
+                                                    3       𝑥3
+                                                  𝑥4        𝑥4
+
+
+        Assign arbitrary constants 𝑐𝑖 to each free variable
+
+          𝑥1                  −𝑐1 − 2𝑐2
+          𝑥2                                           Plugging in 𝑥3 = 𝑐1 and 𝑥4 = 𝑐2
+                                  −𝑐1
+          𝑥3               =
+                                  𝑐1
+          𝑥4                      𝑐2
+                              −𝑐1      −2𝑐2            Rewriting to separate each 𝑐𝑖 into
+                              −𝑐1        0             its own vector
+                           =        +
+                               𝑐1        0
+                                0        𝑐2                                                 Basis of N(A):
+                                                                                               −1 −2
+                                 −1         −2         Factoring out each 𝑐𝑖 , we              −1      0
+                                 −1          0         obtain a linear combination                   ,
+                           = 𝑐1       + 𝑐2                                                      1      0
+                                  1          0         of vectors.                              0      1
+                                  0          1
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Basis
+
+        Reviewing,
+                                                   𝑥1
+             1               1 2           2       𝑥2   0
+                                                            Basis of C(A) are the cols of the original A matrix
+        AX = 1               2 3           2       𝑥3 = 0   corresponding to the pivot cols
+             1               3 4           2       𝑥4   0
+                                                            → dim(C(A)) = # pivot cols = rank(A) = r
+
+                                               𝑥1           Basis of N(A) is based on the number of non-pivot
+              1          0 1 2                 𝑥2   0
+                                                            cols
+            = 0          1 1 0                 𝑥3 = 0       →dim(N(A)) = # of cols of A − # pivot cols = 𝑛 − 𝑟
+              0          0 0 0                 𝑥4   0
+
+
+           Generally,
+           • dim(C(A)) = 𝒓
+           • dim(N(A)) = 𝒏 − 𝒓
+
+           Based on our formal definition of dimension of a vector space, this must mean that any
+           basis of C(A) has 𝒓 vectors, and any basis of N(A) has 𝒏 − 𝒓 vectors
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                            Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+        Given the system of equations AX=B, we have the two vector spaces so far:
+        1) Column space of A                           C(A)    What outputs can be produced by AX
+        2) Null space of A                             N(A)    All inputs X such that AX = 0
+
+
+        One use of N(A):
+        Let X1 be a solution to AX = B. Thus, AX1 = B.
+        Let X2 be in N(A).                               Thus, AX2 = 0.
+        Suppose we let X3 = a solution vector + any vector from the null space.
+         E.g. X3 = X1 + X2. Is X = X3 a solution to AX = B?
+
+
+        Checking:
+        AX3 = B → A(X1 + X2) = B → AX1 + AX2 = B → AX1 = B (since AX2 = 0).
+
+
+        Thus, if we have one solution and know the null space, we can generate more
+        solution vectors (by taking one solution vector and adding any null space vector)
+
+IE 40: Mathematical Methods for Industrial Engineers                                           Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+        Given the system of equations AX=B, we have the two vector spaces so far:
+        1) Column space of A                           C(A)   What outputs can be produced by AX
+        2) Null space of A                             N(A)   All inputs X such that AX = 0
+
+
+        Aside from C(A) and N(A), there are two more vector spaces associated to AX=B:
+        3) Row space of A
+        4) Left null space of A
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+         3) Row space of A
+                  • All possible linear combinations of the rows of A
+                  • Denoted C(AT)
+
+
+         Recall that each row in AX=B corresponds to one equation in a system of
+         equations
+
+
+         Each equation provides some information (in the form of constraints restricting
+         possible values of input variables in X in relation to each other)
+
+
+         If the rows of A are linearly dependent, there are some redundant
+         constraints/information
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+         3) Row space of A
+             • All possible linear combinations of the rows of A
+             • Denoted C(AT)
+
+
+         If the rows of A are linearly dependent, there are some redundant
+         constraints/information in the system
+                       1 1 𝑥
+                            1
+         E.g. Let AX = 2 2 𝑥
+                            2
+                       3 3
+
+
+         Intuitively, we can tell that the first, second, and third equations are
+         redundant/linearly dependent since x1 + x2 , 2𝑥1 + 2𝑥2 , 3𝑥1 + 3𝑥2 all give the
+         “same kind of information” for solving the system AX=B.
+
+
+                                                1
+         One basis of the row space of A is        . Despite having 3 equations/rows, one
+                                                1
+         equation is enough to provide all necessary information to solve the system.
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+        4) Left null space of A
+                  • All inputs Y such that ATY = 0
+                  • Denoted N(AT)
+
+
+        Consider 𝑚 𝑥 𝑛 matrix A
+
+
+        AT is an 𝑛 𝑥 𝑚 matrix
+
+
+        The null space of AT can be expressed as ATY = 0 (Y is an 𝑚 𝑥 1 matrix)
+
+
+        Taking the transpose of both sides,
+        (ATY)T = 0T → YTA = 0                          (where the zero vector here is a row vector)
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                              Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+        4) Left null space of A
+                  • All inputs Y such that ATY = 0
+                  • Denoted N(AT)
+
+
+        Consider the matrix multiplication YTA where Y is 3 x 1 and A is 3 x 2
+                             𝑎11 𝑎12
+        𝑌 𝑇 𝐴 = 𝑦1 𝑦2 𝑦3 𝑎21 𝑎22
+                             𝑎31 𝑎32
+        One way of solving this is using the dot product way of matrix multiplication
+        𝑌 𝑇 𝐴 = 𝑦1 𝑎11 + 𝑦2 𝑎21 + 𝑦3 𝑎31 𝑦1 𝑎12 + 𝑦2 𝑎22 + 𝑦3 𝑎32
+
+
+        Equivalently, this can be solved using the row way of matrix multiplication
+        𝑌 𝑇 𝐴 = 𝑦1 𝑎11 𝑎12 + 𝑦2 𝑎21 𝑎22 + 𝑦3 𝑎31 𝑎32
+                  = 𝑦1 𝑎11 + 𝑦2 𝑎21 + 𝑦3 𝑎31           𝑦1 𝑎12 + 𝑦2 𝑎22 + 𝑦3 𝑎32
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+        4) Left null space of A
+                  • All inputs Y such that ATY = 0
+                  • Denoted N(AT)
+
+
+        Focusing on the row way of matrix multiplication
+        𝑌 𝑇 𝐴 = 𝑦1 𝑎11 𝑎12 + 𝑦2 𝑎21 𝑎22 + 𝑦3 𝑎31 𝑎32
+
+
+        The left null space is the linear combination of the rows of A that yield the 0 vector
+
+
+        Thus,              linear comb. of cols of A to get 0 : null space
+                           linear comb. of rows of A to get 0: left null space
+
+
+        We will not go into the applications of left null space for this course
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+        Four fundamental subspaces:
+        • Column space C(A)
+        • Null space N(A)
+        • Row space C(AT)
+        • Left null space N(AT)
+
+
+        One way of obtaining a basis for the row space and left null space of A is using the
+        same method as obtaining a basis for C(A) and N(A) respectively but applied to
+        the AT matrix instead of the A matrix
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Rank-nullity theorem
+
+        Rank-Nullity Theorem:
+        For any 𝑚 𝑥 𝑛 matrix A,
+                                                           dim(N(A)) + r(A) = n
+
+
+        The dimension of the null space of A, dim(N(A)), is called the nullity of A
+
+
+        The rank-nullity theorem can also be applied to the 𝑛 𝑥 𝑚 AT matrix to get:
+
+
+                                                           dim(N(AT) + r(AT) = m
+
+
+                                                           *note: r(A) = r(AT) = r
+
+
+        Simplifying rank-nullity,
+                                                dim(N(A)) + r = n   AND dim(N(AT)) + r = m
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+        Consider again the four fundamental subspaces
+
+
+        Given a matrix A is 𝑚 𝑥 𝑛, complete the following table:
+                                                       Lies in the vector space of R_   Dimension
+                                          C(A)                      Rm                      r
+                                          N(A)                      Rn                     n-r
+                                         C(AT)                      Rn                      r
+                                         N(AT)                      Rm                    m-r
+
+        If dim(C(A)) = rank(A), dim(C(AT)) = rank(AT). But rank(A) = rank(AT) = r.
+        By rank-nullity, dim(N(A)) + r(A) = n. r(A) = r → dim(N(A)) = 𝑛 − 𝑟
+        By rank-nullity, dim(N(AT)) + r(AT) = m. r(AT) = r → dim(N(AT)) = 𝑚 − 𝑟
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+        Example 1: If a 7 𝑥 9 matrix W has rank(W) = 5, what are the dimensions of its four
+        subspaces?
+
+                  Column space:            dim(C(W)) = r = 5
+                  C(A) is a 5-dimensional hyperplane in R7
+
+                  Row space: dim(C(WT)) = r = 5
+                  C(AT) is a 5-dimensional hyperplane in R9
+
+                  Null space:    dim(N(A)) + rank(A) = n
+                                 → dim(N(A)) = 9 – 5 = 4
+                  N(A) is a 4-dimensional hyperplane in R9
+
+                  Left null space:        dim(N(AT)) + rank(AT) = m
+                                  → dim(N(AT)) = 7 – 5 = 2
+                  N(AT) is a 2-dimensional plane in R7
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Four fundamental subspaces
+
+
+        Example 2: If the columns of an 𝑚 𝑥 𝑛 matrix B are linearly independent, then:
+        • What is rank(B)?
+        • What type of subspace is spanned by N(B)?
+        • What type of subspace is spanned by C(BT)?
+
+
+        rank(B) = n
+
+
+        Instead of trying to find a basis of N(B), check first if the dimension of this
+        subspace will give us useful information.
+        By rank-nullity, dim(N(B)) = 𝑛 − 𝑛 = 0
+        Since dim(N(B)) = 0, N(B) must consist of only the zero vector in 𝑹𝒏
+
+
+        Similar with N(B), let’s inspect the dimension of C(BT) first.
+        dim(C(BT)) = rank(BT) = rank(B) = n
+        Since vectors in C(BT) lie in Rn and dim(C(BT)) = n, C(BT)) is all of Rn
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Self-study
+
+        Without elimination, find the dimensions and a basis for each of the four
+        subspaces of the ff. matrices:
+
+
+                    0              3 3 3
+        i.       𝐴= 0              0 0 0
+                    0              1 0 1
+
+                1                  1
+        ii. 𝐵 = 4                  4
+                5                  5
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

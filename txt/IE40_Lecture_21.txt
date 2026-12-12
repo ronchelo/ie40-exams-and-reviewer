@@ -1,0 +1,384 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+
+Lecture 21:
+Systems of Differential Equations
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Formulate a system of linear differential equations with constant
+   coefficients and express it in operator or matrix form.
+ • Reduce a system into single-variable linear differential equations
+   using Cramer's rule.
+ • Determine complementary functions using the characteristic
+   equation.
+ • Obtain particular integrals using the Method of Undetermined
+   Coefficients.
+ • Determine the relationships among arbitrary constants to obtain
+   the general solution of the system.
+IE 40: Mathematical Methods for Industrial Engineers
+Solutions to Systems of Linear
+Differential Equations
+
+IE 40: Mathematical Methods for Industrial Engineers
+ (recap) LDEs
+Recall:
+General Form of LDE with CC:
+                                                       ϕ 𝐷 𝑦 = 𝑓(𝑥)
+
+
+Example:
+                                                                 𝑊𝑒 𝑤𝑖𝑙𝑙 𝑔𝑒𝑡 𝑎 𝑠𝑜𝑙𝑢𝑡𝑖𝑜𝑛:
+            𝐷 3 + 4𝐷 2 + 𝐷 + 4 𝑦 = 2𝑒 −4𝑥 − 5 sin 𝑥              𝑦 = 𝑓(𝑥, 𝐶1 , 𝐶2 , … , 𝐶𝑛 )
+Now, we will solve a System of LDE w/ CC:
+                                                 ϕ 𝐷 𝑥 + ϕ12 𝐷 𝑦 = 𝑓1 (𝑡)
+                                                ቊ 11
+                                                 ϕ21 𝐷 𝑥 + ϕ22 𝐷 𝑦 = 𝑓2 (𝑡)
+Example:                                                                                   In our previous lessons, we solved linear
+                                                       𝑊𝑒 𝑤𝑖𝑙𝑙 𝑔𝑒𝑡 𝑎 𝑠𝑜𝑙𝑢𝑡𝑖𝑜𝑛:                differential equations involving one
+                  2𝐷 − 3 𝑥 + 2𝐷𝑦 = 𝑡                                                      dependent variable. We now extend these
+           ቊ                                           𝑥 = 𝑓 𝑡, 𝐶1 , 𝐶2 , … , 𝐶𝑛
+                                                                                            methods to systems where two or more
+               2𝐷 + 3 𝑥 − 2𝐷 + 8 𝑦 = 2                  𝑦 = 𝑓 𝑡, 𝐶1 , 𝐶2 , … , 𝐶𝑛
+                                                                                             dependent variables are interrelated.
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to Systems of LDEs
+The concept of complementary function (yc) and particular integral (yp) can be extended to a
+system of n first-order LDEs where a rate of change may be related to more than one dependent
+variable
+
+
+E.g.
+                                •   The system tracks two distinct states simultaneously: 𝒙 and 𝒚, both
+    𝒅𝒙                              evolving with respect to time 𝑡.
+  2    −𝒙+𝒚=𝑡                                          𝒅𝒙
+    𝒅𝒕                          •   The rate of change is driven by both 𝒙 and 𝒚.
+൞      𝒅𝒚                                             𝒅𝒕
+  5𝒙 + − 2𝒚 = 2                 •
+                                                      𝒅𝒚
+                                    The rate of change is likewise driven by both 𝒙 and 𝒚.
+       𝒅𝒕                                             𝒅𝒕
+                                •   Neither equation can be solved in isolation.
+                                •   Because the rates of change depend on multiple dependent variables,
+                                    they must be solved simultaneously as a coupled system
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure
+1.   Reduce the system of n D.E. into n LDEs                                   Example:
+     with only a single dependent variable                                            𝒅𝒙
+                                                                                    2 𝒅𝒕 − 𝒙 + 𝒚 = 𝑡          2𝐷 − 1 𝑥 + 𝑦 = 𝑡
+     a.    Combine terms of the same dependent variable                         ൞                       =ቊ
+                                                                                           𝒅𝒚                5𝑥 + 𝐷 − 2 𝑦 = 2
+     b.    Express the equations using operator notation                            5𝒙 + 𝒅𝒕 − 2𝒚 = 2
+                        𝑑
+           *note: 𝐷 =        (with respect to independent variable 𝑡)
+                        𝑑𝑡
+     c.    Write the system in matrix form, 𝐴𝑥 = 𝑏                                                 2𝐷 − 1    1
+                                                                               Let          𝐴=
+     d.    Apply Cramer's rule to obtain one DE for each                                              5    𝐷−2
+           dependent variable.                                                                  𝐴 = 2𝐷 − 1 𝐷 − 2 − 5 1
+The objective is to obtain separate equations involving only one                                𝐴 = 2𝐷2 − 5𝐷 − 3
+dependent variable at a time, which allows us to apply the                                      𝐴 = 2𝐷 + 1 𝐷 − 3
+methods learned in previous lessons.
+                                                    = 𝐷−2 𝑡−2                                                                 = 2 2𝐷 − 1 − 5𝑡
+Solve for 𝒙                                         = 𝐷𝑡 − 2𝑡 − 2              Solve for 𝒚                                    = 4𝐷 − 2 − 5𝑡
+                                                                      𝑑                                                                          𝑑
+     𝑡      1                                                    *𝐷 =
+                                                                        𝑑𝑡
+                                                                                    2𝐷 − 1 𝑡                                                *𝐷 =
+                                                                                                                                                  𝑑𝑡
+                 𝐷−2 𝑡−2 1                                                                  2 = 2 2𝐷 − 1 − 5𝑡
+𝑥 = 2 𝐷−2 =                                                                            5
+                                                                 𝑑 𝑡                                                                        𝑑 1
+                                                        *𝐷 𝑡 =      =1         𝑦=                                                  *𝐷 1 =    =0
+                                                                 𝑑𝑡                                                                       𝑑𝑡
+         |𝐴|    (2𝐷 + 1)(𝐷 − 3)                     = 1 − 2𝑡 − 2                        |𝐴|    (2𝐷 + 1)(𝐷 − 3)                = −2 − 5𝑡
+Since 𝐷𝑡 = 1…                                       = −2𝑡 − 1                  Since 𝐷 2 = 0…                                 = −5𝑡 − 2
+    𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒙 = −𝟐𝒕 − 𝟏                                                       𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒚 = −𝟓𝒕 − 𝟐
+                                                                             Note: D works as a differential operator in the numerator (𝐷 acts on 𝑡)
+IE 40: Mathematical Methods for Industrial Engineers                         and as a differential variable in the denominator (𝐷 hasn’t acted on
+                                                                             anything yet; will act on 𝑥 (or 𝑦) when put to the LHS of the equation)
+ General Procedure
+2.   Solve for complementary function of each                       Example:
+     dependent variable                                               𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒙 = −𝟐𝒕 − 𝟏
+                                                                    ቊ
+     a.    Set up auxiliary equation (same for all dependent          𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒚 = −𝟓𝒕 − 𝟐
+           variables) and get roots
+     b.    Set up complementary function for each dependent
+           variable                                                 Solution:
+                                                                    For the complementary functions, set the RHS equal to zero:
+                                                                                            2𝐷 + 1 𝐷 − 3 𝑥 = 0
+                                                                                            2𝐷 + 1 𝐷 − 3 𝑦 = 0
+                                                                    The auxiliary equation is:
+                                                                                           2𝑚 + 1 𝑚 − 3 = 0
+                                                                                                  1
+                                                                                            𝑚 = − ;𝑚 = 3
+                                                                                                  2
+                                                                    Therefore:
+                                                                                          𝑥𝑐 = 𝐶1 𝑒 −𝑡/2 + 𝐶2 𝑒 3𝑡
+                 Note: The same characteristic equation is used for both dependent        𝑦𝑐 = 𝑘1 𝑒 −𝑡/2 + 𝑘2 𝑒 3𝑡
+                 variables. However, we initially use separate arbitrary constants
+                 because we have not yet applied the relationships imposed by the
+                 original system. We we use 𝐶’s for x and 𝑘’s for y
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure
+3.   Solve for particular integral of each                         Solution for 𝒙𝒑 :
+     dependent variable using MUC                                                       𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒙 = −𝟐𝒕 − 𝟏
+                                                                   Expand the operator     2𝐷2 − 5𝐷 − 3 𝑥 = −2𝑡 − 1
+Example:
+  𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒙 = −𝟐𝒕 − 𝟏                                         Assume                 𝑥𝑝 = 𝐴𝑡 + 𝐵
+ቊ
+  𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒚 = −𝟓𝒕 − 𝟐
+                                                                   Derivatives            𝑥 ′𝑝 = 𝐴        𝑥 ′′ 𝑝 = 0
+We have already determined the complementary functions. We
+now need to find the particular integrals of the non-homogeneous   Substitute             2 0 − 5𝐴 − 3 𝐴𝑡 + 𝐵 = −2𝑡 − 1
+equations. Since the right-hand sides are polynomials of degree
+one, we use the Method of Undetermined Coefficients.               Collect like terms     −3𝐴𝑡 − 5𝐴 − 3𝐵 = −2𝑡 − 1
+                                                                   Equate coefficients    −3𝐴 = −2
+                                                                                          −5𝐴 − 3𝐵 = −1
+                                                                                              2                   7
+                                                                   Therefore              𝐴=3             𝐵 = −9
+
+                                                                                                  𝟐   𝟕
+                                                                   Hence                  𝒙𝒑 = 𝟑 𝒕 − 𝟗
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure
+3.   Solve for particular integral of each                         Solution for 𝒚𝒑 :
+     dependent variable using MUC                                                       𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒚 = −𝟓𝒕 − 𝟐
+                                                                   Expand the operator     2𝐷2 − 5𝐷 − 3 𝑦 = −5𝑡 − 2
+Example:
+  𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒙 = −𝟐𝒕 − 𝟏                                         Assume                 𝑦𝑝 = 𝐸𝑡 + 𝐹
+ቊ
+  𝟐𝑫 + 𝟏 𝑫 − 𝟑 𝒚 = −𝟓𝒕 − 𝟐
+                                                                   Derivatives            𝑦 ′𝑝 = 𝐸          𝑦 ′′ 𝑝 = 0
+We have already determined the complementary functions. We
+now need to find the particular integrals of the non-homogeneous   Substitute             2 0 − 5𝐸 − 3 𝐸𝑡 + 𝐹 = −5𝑡 − 2
+equations. Since the right-hand sides are polynomials of degree
+one, we use the Method of Undetermined Coefficients.               Collect like terms     −3𝐸𝑡 − 5𝐸 − 3𝐹 = −5𝑡 − 2
+                                                                   Equate coefficients    −3𝐸 = −5
+                                                                                          −5𝐸 − 3𝐹 = −2
+                                                                                               5                    19
+                                                                   Therefore              E=                𝐵=−
+                                                                                               3                     9
+
+                                                                                                   𝟓   𝟏𝟗
+                                                                   Hence                  𝒚𝒑 = 𝟑 𝒕 − 𝟗
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure
+3.   Solve for particular integral of each             Solution:
+     dependent variable using MUC                      Combine the complementary functions and particular integrals
+
+                   𝑥𝑐 = 𝐶1 𝑒 −𝑡/2 + 𝐶2 𝑒 3𝑡                       𝑥 = 𝑥𝑐 + 𝑥𝑝
+                   𝑦𝑐 = 𝑘1 𝑒 −𝑡/2 + 𝑘2 𝑒 3𝑡                                                    2     7
+                                                                  𝑥 = 𝐶1 𝑒 −𝑡/2 + 𝐶2 𝑒 3𝑡 + 3 𝑡 − 9
+                               2    7
+                        𝑥𝑝 =     𝑡−                               𝑦 = 𝑦𝑐 + 𝑦𝑝
+                               3    9
+                                                                                               5     19
+                            5    19                               𝑦 = 𝑘1 𝑒 −𝑡/2 + 𝑘2 𝑒 3𝑡 + 3 𝑡 − 9
+                        𝑦𝑝 = 𝑡 −
+                            3     9
+                                                       These are solutions of the reduced equations. However, the original
+                                                       system still imposes relationships between the arbitrary constants. We
+                                                       must substitute these expressions back into the original system.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure                                                                                                 Note: The two equations are
+                                                                                                                   coupled, so their constants
+                                                                                                                   are not all independent.
+4. Reduce the number of arbitrary constants as                        Solution:
+   needed                                                                                                      2      7
+     a.   Substitute the solution (to be reduced) into the original
+                                                                                 𝑥 = 𝐶1 𝑒 −𝑡/2 + 𝐶2 𝑒 3𝑡 + 3 𝑡 − 9
+          system.
+                                                                                                               5      19
+     b.   Compare coefficients of like terms to determine the                    𝑦 = 𝑘1 𝑒 −𝑡/2 + 𝑘2 𝑒 3𝑡 + 3 𝑡 − 9
+          relationship of arbitrary constants.
+     c.   Evaluate in terms of 𝐶 in the final answer
+                                                                      We currently have four arbitrary constants. However, the original system
+                                                                      consists of two first-order differential equations. Therefore, the general
+The original system:
+                                                                      solution should contain only two independent arbitrary constants.
+
+                         𝒅𝒙                                           For a system of n first-order LDEs with constant coefficients, there
+                       2    −𝒙+𝒚= 𝑡                                   should be only n arbitrary constants.
+                         𝒅𝒕
+                            𝒅𝒚                                        Since we currently have 4 arbitrary constants and a system of 2 LDEs,
+                       5𝒙 +    − 2𝒚 = 2
+                            𝒅𝒕                                        reduce!
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure
+4. Reduce the number of arbitrary constants as                  Solution:
+   needed                                                                                                    𝟐     𝟕
+     a.   Substitute the solution (to be reduced) into the                   𝒙 = 𝑪𝟏 𝒆−𝒕/𝟐 + 𝑪𝟐 𝒆𝟑𝒕 + 𝟑 𝒕 − 𝟗
+          original system.
+     b.   Compare coefficients of like terms to determine the                                                𝟓    𝟏𝟗
+                                                                             𝒚 = 𝒌𝟏 𝒆−𝒕/𝟐 + 𝒌𝟐 𝒆𝟑𝒕 + 𝟑 𝒕 − 𝟗
+          relationship of arbitrary constants.
+     c.   Evaluate in terms of 𝐶 in the final answer                                                 𝒕
+                                                                                        𝒅𝒙    𝟏    −            𝟐
+                                                                First differentiate 𝑥      = − 𝑪𝟏 𝒆 + 𝟑𝑪𝟐 𝒆𝟑𝒕 +
+                                                                                                    𝟐
+                                                                                        𝒅𝒕    𝟐                 𝟑
+The original system:
+                                                                                            𝒅𝒙
+                                                                Focus on the first LDE: 2      −𝒙+𝒚=𝑡
+                                                                                            𝒅𝒕
+                         𝒅𝒙
+                       2    −𝒙+𝒚= 𝑡                                                                  𝒕
+                         𝒅𝒕                                                                   𝟏     −𝟐           𝟐
+                                                                                        2   − 𝟐 𝑪𝟏 𝒆 + 𝟑𝑪𝟐 𝒆𝟑𝒕 + 𝟑
+                            𝒅𝒚
+                       5𝒙 +    − 2𝒚 = 2
+                            𝒅𝒕                                                                   𝒕
+                                                                                                −𝟐                     𝟐   𝟕
+                                                                                        − 𝑪𝟏 𝒆           + 𝑪𝟐 𝒆𝟑𝒕 + 𝟑 𝒕 − 𝟗
+
+                                                                                                     𝒕
+                                                                                                 −𝟐                    𝟓   𝟏𝟗
+                                                                                        + 𝒌𝟏 𝒆           + 𝒌𝟐 𝒆𝟑𝒕 + 𝟑 𝒕 − 𝟗 = 𝑡
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+    General Procedure
+4. Reduce the number of arbitrary constants as
+   needed
+        a.   Substitute the solution (to be reduced) into the original
+             system.
+        b.   Compare coefficients of like terms to determine the
+             relationship of arbitrary constants.
+        c.   Evaluate in terms of 𝐶 in the final answer
+
+Solution:
+
+                      1     𝑡
+                           −2      3𝑡
+                                      2        𝑡
+                                              −2     3𝑡
+                                                        2   7        𝑡
+                                                                    −2          5    19
+                   2 − 𝐶1 𝑒 + 3𝐶2 𝑒 +   − 𝐶1 𝑒 + 𝐶2 𝑒 + 𝑡 −   + 𝑘1 𝑒 + 𝑘2 𝑒 3𝑡 + 𝑡 −    =𝑡
+                      2               3                 3   9                   3     9
+Comparing coefficients of the like terms on both sides of the equation,
+    𝟏
+ −𝟐𝒕                   1                                                             2   5
+𝒆       :      2    − 2 𝐶1 − 𝐶1 + 𝑘1 = 0 → 𝑘1 = 2𝐶1                       𝒕:     0−3+3 =1             → Validated, ok!
+
+                                                                                     2       7   19
+𝒆𝟑𝒕 :          2 3𝐶2 − 𝐶2 + 𝑘2 = 0                → 𝑘2 = −5𝐶2             𝒕𝟎 :   2       +9− 9 =0     → Validated, ok!
+                                                                                     3
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ General Procedure
+4. Reduce the number of arbitrary constants as                        Solution:
+   needed                                                                        𝑘1 = 2𝐶1                  𝑘2 = −5𝐶2
+     a.   Substitute the solution (to be reduced) into the original
+          system.                                                                            1
+                                                                                            −2𝑡                5     19
+     b.   Compare coefficients of like terms to determine the                    𝑦 = 𝑘1 𝑒         + 𝑘2 𝑒 3𝑡 + 3 𝑡 − 9
+          relationship of arbitrary constants.
+     c.   Evaluate in terms of 𝑪 in the final answer                                           1             5    19
+                                                                                              − 𝑡
+                                                                                   → 𝑦 = 2𝐶1 𝑒 2 − 5𝐶2 𝑒 3𝑡 + 𝑡 −
+                                                                                                                          3       9
+The original system:
+                                                                                                 1
+                                                                                                −2𝑡            2    7
+                         𝒅𝒙                                                            𝑥 = 𝐶1 𝑒     + 𝐶2 𝑒 3𝑡 + 𝑡 −
+                                                                                                                     3        9
+                       2    −𝒙+𝒚= 𝑡
+                         𝒅𝒕
+                            𝒅𝒚                                                                   Note: Cannot simplify 2𝐶 into just 𝐶 due to
+                       5𝒙 +    − 2𝒚 = 2                                                          both 𝑥 and 𝑦 being dependent on the chosen
+                            𝒅𝒕                                                                   arbitrary value of 𝐶1 (and same for 𝐶2 )
+
+                                                                      The system has two independent arbitrary constants, consistent with the
+                                                                      two first-order differential equations.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to Systems of LDEs
+Procedure:
+1. Reduce the system of n D.E. into n LDEs with only a single dependent variable
+2. Solve for complementary function of each dependent variable
+3. Solve for particular integral of each dependent variable using MUC
+4. Reduce the number of arbitrary constants as needed
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+ 𝑑𝑥
+     + 𝑦 = 𝑒 −𝑡 + 1
+൞ 𝑑𝑡     𝑑𝑦
+     𝑥+ =1
+         𝑑𝑡
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+ 𝑑𝑥
+     + 𝑦 = 𝑒 −𝑡 + 1
+൞ 𝑑𝑡     𝑑𝑦
+     𝑥+ =1
+         𝑑𝑡
+
+
+
+
+Answer:
+                                  𝟏             𝟏
+𝒙 = 𝑪𝟏 𝒆−𝒕 + 𝑪𝟐 𝒆𝒕 + 𝒕𝒆−𝒕 + 𝒆−𝒕 + 𝟏
+                                  𝟐             𝟒
+                 𝟏                          𝟏          𝟏
+𝒚 = 𝑪𝟏 +             𝒆−𝒕 − 𝑪𝟐 𝒆𝒕 + 𝒕𝒆−𝒕 + 𝒆−𝒕 + 𝟏
+                 𝟐                          𝟐          𝟒
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

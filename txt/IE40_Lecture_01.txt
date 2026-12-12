@@ -1,0 +1,507 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 1:
+Matrix Definitions, Types, and Properties
+
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Explain the role of matrices in representing and solving
+   engineering problems
+ • Identify the dimensions, elements, and basic types of matrices
+ • Perform basic matrix operations, including addition, scalar
+   multiplication, and matrix multiplication
+ • Apply important properties of matrices and matrix operations
+ • Perform the three types of elementary row operations on a matrix
+ • Explain the basic idea of row equivalence and its connection to
+   elementary row operations
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Example
+ Example:
+ A movie theater sells adult tickets for ₱250 each and child tickets for ₱150 each. One evening,
+ the theater sold a total of 120 tickets, and the total sales amounted to ₱25,500. Determine how
+ many adult tickets and how many child tickets were sold.
+
+ We have a system of linear equations
+              𝑥 + 𝑦 = 120
+       ቊ
+         250𝑥 + 150𝑦 = 25,500
+ A system of m = 2 equations and n = 2 unknowns
+
+ More compactly…
+                                                       Ax = b
+              1        1 𝑥     120                     A → coefficient matrix
+                            =
+             250      150 𝑦   25,500                   x → column matrix of unknowns
+                                                       b → column matrix of RHS values
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Application of Matrices
+ •   Matrices are primarily used to organize, store, and manipulate data, especially
+     in scenarios involving multiple variables or relationships between them.
+
+ • Key uses include:
+    • solving systems of equations
+    • representing and transforming data in computer graphics
+    • analyzing networks in various applications
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Application of Matrices
+ Example:
+                                                           𝑥−𝑧 =2
+                                                        ቐ𝑥 + 𝑦 + 𝑧 = 2
+                                                          𝑥 + 3𝑦 = 2
+
+
+
+                                                       1 0 −1 𝑥  2
+                                                       1 1 1 𝑦 = 2
+                                                       1 3 0 𝑧   2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix
+ A matrix is a rectangular array of numbers or functions arranged in rows and columns.
+
+
+
+
+ In general, denoted by:
+                                                       matrix element, denoted as aij
+
+                                                       where:
+                                                                i is the row where it lies
+                                                                j is the column where it lies
+
+
+                                                       For an element of matrix B in row i
+                                                       and column j, denote this as bij
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix
+ A matrix is a rectangular array of numbers or functions arranged in rows and columns.
+
+
+
+
+ In general, denoted by:
+
+
+                                                       m rows   size (or order) of the
+                                                                matrix, denoted as m x n
+
+
+
+                            n columns
+ Another way to express a matrix A is as [aij] (i.e. A = [aij])
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix equality
+ Two matrices A and B are said to be equal iff:
+ • They have the same size
+ • 𝑎𝑖𝑗 = 𝑏𝑖𝑗 for all 𝑖, 𝑗
+
+ E.g. Given that X and Y are equal, find the value of t, u, v, w, x, y and z.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix operation: Scalar Multiplication
+ Scalar Multiplication
+ • Multiply a matrix by a scalar quantity (say a number or function) by multiplying each
+   matrix element by the scalar. If 𝐴 = [𝑎𝑖𝑗 ], then 𝑐𝐴 = [𝑐𝑎𝑖𝑗 ].
+
+ Example:
+ Consider matrix A below.
+                                                          1 0
+                                                       𝐴= 0 1
+                                                          1 3
+
+ Multiplying A by a scalar c = 2,
+                                                               2   0
+                                                   𝑐𝐴 = 𝑐𝑎𝑖𝑗 = 0   2
+                                                               2   6
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix operation: Matrix Addition
+ Matrix Addition
+ • If 𝐴 = [𝑎𝑖𝑗 ] and 𝐵 = [𝑏𝑖𝑗 ] are both 𝑚 × 𝑛 matrices, then their sum is defined to be the 𝑚 × 𝑛
+   matrix 𝐴 + 𝐵 = [𝑎𝑖𝑗 + 𝑏𝑖𝑗 ].
+
+ Consider matrices A and B below.
+     1 0 −1 2                0 2                       2 1
+ 𝐴= 0 1 1 0             𝐵= 3 1                         0 0
+     1 3 0 1                 0 1                       0 1
+                                                             Notes:
+ 𝐴 + 𝐵 = [𝑎𝑖𝑗 + 𝑏𝑖𝑗 ]                                        • Matrix addition requires matrices to
+                                                                be the same size.
+       1 2              1 3                                  • The resulting matrix of any matrix
+ 𝐴+𝐵 = 3 2              1 0                                     operation is said to be well-defined if
+       1 4              0 2                                     the matrix operation is valid.
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Row matrix and column matrix
+ A matrix having only one row is called a row matrix (or row vector).
+                                        𝐵= 1 2 3
+
+ A matrix having only one column is called a column matrix (or column vector).
+                                                4
+                                           𝐶= 5
+                                                6
+                                                7
+
+ A 1 x 1 matrix is both a row matrix and a column matrix
+                                           𝐷 = [−3]
+
+
+  Notes:
+  • Matrices are composed of row matrices.
+  • Matrices are composed of column matrices.
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix operation: Matrix Multiplication
+ Consider some 3 x 4 matrix A and some 4-dimensional column vector x.
+                                                         1
+                                   1 2 3 4
+                              𝐴 = 5 1 4 −5          𝑥= 0
+                                                         1
+                                   0 0 2 3
+                                                         0
+
+ Let 𝐶 = the matrix resulting from multiplying matrix 𝐴 and column matrix 𝑥 (i.e. 𝐴𝑥)
+
+                       row 1 of A column matri𝑥 𝑥        𝑎11 𝑥11 + 𝑎12 𝑥21 + 𝑎13 𝑥31 + 𝑎14 𝑥41
+            𝐴𝑥 =       row 2 of A column matri𝑥 𝑥      = 𝑎21 𝑥11 + 𝑎22 𝑥21 + 𝑎23 𝑥31 + 𝑎24 𝑥41
+                       row 3 of A column matrix x        𝑎31 𝑥11 + 𝑎32 𝑥21 + 𝑎33 𝑥31 + 𝑎34 𝑥41
+
+ What if the second matrix was not a column matrix?
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix operation: Matrix Multiplication
+ Matrix Multiplication
+ • Let 𝐴 = [𝑎𝑖𝑗] be 𝑚 × 𝑘 and 𝐵 = [𝑏𝑖𝑗] be 𝑘 × 𝑛. Then the product 𝐴𝐵 is the 𝑚 × 𝑛 matrix
+   whose 𝑖, 𝑗 element is
+                                𝑎𝑖1 𝑏1𝑗 + 𝑎𝑖2 𝑏2𝑗 +··· +𝑎𝑖𝑘 𝑏𝑘𝑗
+                                               or
+                                                       𝑘
+
+                                                       ෍ 𝑎𝑖𝑠 𝑏𝑠𝑗
+                                                       𝑠=1
+
+ This is the dot product of row 𝑖 of 𝐴 with column 𝑗 of 𝐵 (both are vectors in 𝑅𝑘 ):
+          𝑖, 𝑗 element of 𝐴𝐵 = 𝑟𝑜𝑤 𝑖 𝑜𝑓𝐴 · 𝑐𝑜𝑙𝑢𝑚𝑛 𝑗 𝑜𝑓 𝐵
+                           = 𝑎𝑖1 , 𝑎𝑖2 ,···, 𝑎𝑖𝑘 · 𝑏1𝑗 , 𝑏2𝑗 ,···, 𝑏𝑘𝑗
+                           = 𝑎𝑖1 𝑏1𝑗 + 𝑎𝑖2 𝑏2𝑗 +··· +𝑎𝑖𝑘 𝑏𝑘𝑗
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix operation: Matrix Multiplication
+ Consider some 3x4 matrix A and some 4x3 matrix B.
+
+
+
+
+                                                           B1   B2   B3
+
+                                              1        2 1 0    0    1 4    −2
+ Example:               Let 𝐶 = 𝐴𝐵 =                               =
+                                             −1        0 0 2    −1   −1 0   0
+
+ If we just want 𝑐𝑖𝑗 , take dot product of row 𝑖 of 1st matrix and col 𝑗 of 2nd matrix
+            e.g.,       𝑐12 = 1 0 + 2 2 = 4
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix operation: Matrix Multiplication
+ Consider some 3x4 matrix A and some 4x3 matrix B.
+
+
+
+
+                                                           B1   B2 B3
+
+                                              1        2 1 0    0    1 4    −2   A is 2 x 2 B is 2 x 3
+ Example:               Let 𝐶 = 𝐴𝐵 =                               =
+                                             −1        0 0 2    −1   −1 0   0    Equal AB is well-defined
+
+ Note the sizes of the matrices involved. C is 2 x 3, A is 2 x 2, B is 2 x 3.
+
+  Notes:
+  • Matrix operation AB requires that # of cols of A = # of rows of B.
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Some matrix properties
+ • Commutative                                 𝐴 + 𝐵 = 𝐵 + 𝐴
+
+
+ • Distributive                                𝐴(𝐵 + 𝐶) = 𝐴𝐵 + 𝐴𝐶 &      (𝐴 + 𝐵)𝐶 = 𝐴𝐶 + 𝐵𝐶
+
+
+ • Distributive (scalar)                       (𝑗 + 𝑘)𝐴 = 𝑗𝐴 + 𝑘𝐴    &   𝑘(𝐴 + 𝐵) = 𝑘𝐴 + 𝑘𝐵
+
+
+ • Associative                                  𝐴𝐵 𝐶 = 𝐴 𝐵𝐶
+
+
+ • Associative (scalar)                        𝑘𝐴𝐵 = (𝑘𝐴)𝐵 = 𝐴(𝑘𝐵)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Zero matrix
+ A zero matrix (or null matrix) is a matrix where every element is zero.
+
+
+ 𝑶𝒏𝒎 notation may explicitly define the size (n x m) of the zero matrix
+                                                                   0 0     0
+                       0 0                0 0 0 0
+                𝑂22 =             𝑂24 =                     𝑂33 = 0 0      0
+                       0 0                0 0 0 0
+                                                                   0 0     0
+
+ Properties of zero matrix:
+       •   𝐴+𝑂 =𝐴                              (Additive Identity)
+       •   𝐴 + (− 𝐴) = 𝑂                       (Additive Inverse)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Upper/lower triangular matrix
+ The main diagonal (or principal diagonal) of a matrix A is the set of elements 𝑎𝑖𝑗 where i = j
+
+
+ A matrix is upper triangular when its only nonzero elements lie at or above the main diagonal.
+                                                                 0 1 1
+                        2 0             3 2 1 −5
+                                                                 0 0 1
+                        0 1             0 4 1 −2
+                                                                 0 0 0
+
+ A matrix is lower triangular when its only nonzero elements lie at or below the main diagonal.
+                                            0 0 0 0                3 0
+                          2 0
+                                            0 4 0 0                2 4
+                          0 1
+                                           −1 5 1 0                0 5
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Square matrix
+ A matrix is a square matrix if it has an equal number of rows and columns.
+                                                            5 2 3
+                                             2 0
+                           3                                0 4 1
+                                             0 1
+                                                           −1 5 1
+
+ •   The principal diagonal of a square matrix consists of elements 𝑎𝑖𝑗 where 𝑖 = 𝑗.
+                                             5 2 3
+                                        𝐴= 0 4 1
+                                            −1 5 1
+
+ •   The trace of a square matrix is the sum of the elements along the principal diagonal. This
+     is only defined for square matrices.
+
+                                            𝑡𝑟𝑎𝑐𝑒 𝐴 = 𝑡𝑟 𝐴 = 5 + 4 + 1 = 10
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Diagonal matrix, Scalar matrix
+ A matrix is diagonal iff:
+       •   It is both upper triangular and lower triangular at the same time
+       •   It is square
+                                                       1 0  0
+                                                       0 −2 0
+                                                       0 0 −5
+
+ A scalar matrix is a diagonal matrix where all elements along the principal diagonal are
+ equal.
+                                       −2 0       0
+                                        0 −2 0
+                                        0   0 −2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Identity matrix
+ An identity matrix is a matrix where:
+       •   It is diagonal
+       •   Each element on the main diagonal is equal to 1
+
+
+ 𝑰𝒏 notation may explicitly define the size (n x n) of the identity matrix
+                                                                       1 0 0
+                                            1 0
+                   𝐼1 = [1]           𝐼2 =                        𝐼3 = 0 1 0
+                                            0 1
+                                                                       0 0 1
+
+ Properties of Identity Matrix:
+       •   If 𝐴 is 𝑛 × 𝑚:          𝐼𝑛 𝐴 = 𝐴𝐼𝑚 = 𝐴
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix Operation: Transposition
+                                      1 0              −1 2
+ Consider matrix A:                𝐴= 0 1              1 0
+                                      1 3              0 1
+
+                                                                              𝑇
+ The transpose of the matrix A is given by 𝐴𝑇 = 𝑎𝑗𝑖 . The elements of 𝐴𝑇 are 𝑎𝑖𝑗 .
+
+                                                                   1   0   1
+                                               1 0 −1         2𝑇
+                                          𝐴𝑇 = 0 1 1               0   1   3
+                                                              0 =      1
+                                                                  −1       0
+                                               1 3 0          1
+                                                                   2   0   1
+
+
+ If 𝐴 is 𝑚 × 𝑛, then 𝐴𝑇 is 𝑛 × 𝑚. For any 𝑖, 𝑗 in matrix, 𝑎𝑖𝑗 = 𝑎𝑗𝑖𝑇
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix Properties for Transposition
+ Properties of the Transpose:
+       •    (𝐼𝑛 )𝑇 = 𝐼𝑛
+
+
+       •      𝐴𝑇 𝑇 = 𝐴
+
+       •      𝐴 + 𝐵 𝑇 = 𝐴𝑇 + 𝐵𝑇
+
+       •    𝑘 𝐴 𝑇 = 𝑘𝐴 𝑇
+
+       •      𝐴𝐵 𝑇 = 𝐵𝑇𝐴𝑇          &       (𝐴1𝐴2𝐴3𝐴4)𝑇 = 𝐴4𝑇𝐴3𝑇𝐴2𝑇𝐴1𝑇
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Symmetric matrix, Skew symmetric matrix
+ A square matrix A is symmetric if 𝑎𝑖𝑗 = 𝑎𝑗𝑖 for all i, j
+                                                             2 0  4
+                                                       3 0
+                                          5                  0 3 −1
+                                                       0 1
+                                                             4 −1 1
+
+ A square matrix is skew symmetric if 𝑎𝑖𝑗 = −1 𝑎𝑗𝑖 for all i, j
+                                                      0 0 −4
+                                       0 2
+                             0                        0 0 −1
+                                      −2 0
+                                                      4 1 0
+
+ Notes:
+ • Symmetric and skew symmetric matrices are necessarily square.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Types of elementary row operations
+ 1. Multiply a row by a nonzero scalar
+          1 2 3                                            −2 −4     −6
+          4 5 6           R1’ = (-2)R1                 →    4  5     6
+          7 8 9                                             7  8     9
+
+ 2. Add/subtract a multiple of row to/from another row
+         1 2 3                                   1 2 3
+         4 5 6           R2’ = R2 – 2R1 →        2 1 0
+         7 8 9                                   7 8 9
+
+ 3. Swap two rows
+         1 2 3                                             4 5   6
+         4 5 6                     R1  R2             →   1 2   3
+         7 8 9                                             7 8   9
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Row equivalence
+ A matrix A is row equivalent to a matrix B if B can be obtained from A by applying a
+ finite sequence of elementary row operations.
+
+ Row equivalence theorem:
+ • Every matrix is row equivalent to a matrix in row echelon form
+ • Every matrix is row equivalent to a matrix in reduced row echelon form
+ • If [A:B] is row equivalent to [C:D], then the corresponding systems of linear equations are
+   equivalent (i.e. they have the same solutions)
+
+ Solving a system of linear equations by:
+ • reducing it to row-echelon form is called Gaussian elimination or Gaussian
+   elimination method (GEM)
+ • reducing it to reduced row-echelon form is called Gauss-Jordan elimination or Gauss-
+   Jordan reduction method (GJRM)
+
+ We will learn about GEM and GJRM next meeting
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+              1 −1 3          −4 0 0
+ 1. Given 𝐶 = 2  −4 6 and 𝐷 = −2 −1 6 , find 2𝐶 − 3𝐷.
+              −1 1 2          8 15 4
+
+ 2. Which of 𝐴𝐵, 𝐵𝐴, 𝐵 + 𝐴, 3𝐵𝑇𝐴𝑇, 𝐵𝐴𝑇, 𝐵𝑇𝐴𝑇 𝑇 is/are defined?
+
+                −4 6              2         −2 4 6     12   5
+            𝐴 = −2 −2             3 and 𝐵 = −3 −3 1     1   4
+                1   1             8         0  0 1      6   −9
+
+ 3.    Construct two 2 x 2 nonzero matrices A and B such that AB = O22
+
+ 4. Construct three 2 x 2 nonzero matrices A, B, and C such that BA = CA but B ≠ C.
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

@@ -1,0 +1,557 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                                  Lecture 12:
+                                                   Introduction to linear transformations
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+Transformations
+
+
+        A transformation is a rule that takes an input (column) vector and produces an
+        output (column) vector
+
+
+        Transformations can be thought of as functions that act on vectors
+
+
+        A transformation 𝑇 can be written as
+                                                       𝑇(input vector) = output vector
+
+
+        Example:
+                                                                        𝑥
+        Consider a transformation 𝑇 such that 𝑇                         𝑦   = 𝑠𝑖𝑛𝑥 + 𝑠𝑖𝑛𝑦 + 𝑠𝑖𝑛𝑧
+                                                                        𝑧
+                      1                                    1
+        Applying T to 2 , we get 𝑇                         2   = 𝑠𝑖𝑛1 + 𝑠𝑖𝑛2 + 𝑠𝑖𝑛3
+                      3                                    3
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                               Leonardo Espenilla, UP Diliman
+Transformations
+
+
+        A transformation is a rule that takes an input (column) vector and produces an
+        output (column) vector
+
+
+        Transformations can be thought of as functions that act on vectors
+
+
+        A transformation 𝑇 can be written as
+                                                       𝑇(input vector) = output vector
+
+
+        Example:
+                                                                       𝑥       2𝑥 + 𝑦
+        Consider a transformation 𝑇 such that 𝑇                        𝑦   =
+                                                                                −𝑦
+                                      −1                    −1        2 −1 + (−1)   −3
+        Applying T to                    , we get 𝑇               =               =
+                                      −1                    −1           −(−1)       1
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Transformations
+
+
+        Given a transformation T, let 𝑢 = input vector to 𝑇
+                                                           𝑣 = output vector of 𝑇
+
+
+        The set of allowable input vectors 𝒖 is called the domain of T
+        The vector space where all output vectors 𝒗 lie is called the codomain of T
+
+
+        Example:
+                                                                          𝑥
+        Consider the transformation 𝑇 such that 𝑇                         𝑦    = 𝑠𝑖𝑛𝑥 + 𝑠𝑖𝑛𝑦 + 𝑠𝑖𝑛𝑧
+                                                                          𝑧
+                                                                                            Codomain: R1
+                      Domain: R3                                     𝑇
+                                                       𝑢                            𝑣Ԧ
+                      The domain and codomain of T may be expressed here as 𝑻: 𝑹𝟑 → 𝑹𝟏
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                  Leonardo Espenilla, UP Diliman
+Transformations
+
+
+        Given a transformation T, let 𝑢 = input vector to 𝑇
+                                                           𝑣 = output vector of 𝑇
+
+
+        The set of allowable input vectors 𝒖 is called the domain of T
+        The vector space where all output vectors 𝒗 lie is called the codomain of T
+
+
+        Example:
+                                   𝑥              2𝑥 + 𝑦
+        Consider 𝑇                 𝑦       =
+                                                   −𝑦
+
+                                                                                         Codomain: R2
+                      Domain: R2                                     𝑇
+                                                       𝑢         𝑻: 𝑹𝟐 → 𝑹𝟐         𝑣Ԧ
+
+IE 40: Mathematical Methods for Industrial Engineers                                           Leonardo Espenilla, UP Diliman
+Linear transformations
+
+
+         We are specifically interested transformations that satisfy the ff. properties:
+
+
+         1) Additivity
+                                    𝑇(𝑢1 + 𝑢2) = 𝑇(𝑢1) + 𝑇(𝑢2) for all vectors 𝑢1 and 𝑢2
+
+
+         2) Homogeneity
+                                              𝑇(𝑐𝑢) = 𝑐𝑇(𝑢) for all vectors 𝑢 and scalars 𝑐
+
+
+         A transformation that satisfies both Additivity and Homogeneity properties is
+         called a linear transformation
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Linear transformations
+
+        Example:
+        Verify that the following transformation T: R2 → R2 is linear:
+
+                                                                𝑥       𝑥−𝑦
+                                                            𝑇   𝑦   =
+                                                                         3𝑥
+
+
+        Satisfies additivity?
+        Testing using two arbitrary input vectors,
+                                 𝑎      𝑏        𝑎+𝑏
+        Plugging in directly, 𝑇     +       =𝑇
+                                  0     𝑐           𝑐
+                                               𝑎+𝑏−𝑐
+                                            =
+                                               3𝑎 + 3𝑏
+                                          𝑎        𝑏    𝑎−0   𝑏−𝑐   𝑎+𝑏−𝑐
+        Alternatively distributing 𝑇, 𝑇       +𝑇      =     +     =
+                                          0        𝑐     3𝑎    3𝑏   3𝑎 + 3𝑏
+
+                            𝑎   𝑏                      𝑎        𝑏
+        Thus, 𝑇               +                 =𝑇         +𝑇       Yes, satisfies additivity
+                            0   𝑐                      0        𝑐
+
+IE 40: Mathematical Methods for Industrial Engineers                                            Leonardo Espenilla, UP Diliman
+Linear transformations
+
+        Example:
+        Verify that the following transformation T: R2 → R2 is linear:
+
+                                                           𝑥       𝑥−𝑦
+                                                       𝑇   𝑦   =
+                                                                    3𝑥
+
+
+        Satisfies homogeneity?
+        Testing using an arbitrary input vector and arbitrary scalar
+             𝑐𝑎     𝑐𝑎 − 𝑐𝑏
+        𝑇         =
+             𝑐𝑏       3𝑐𝑎
+                      𝑎−𝑏
+                  =𝑐
+                       3𝑎
+                          𝑎       Yes, satisfies homogeneity
+                  =c 𝑇
+                          𝑏
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                     Leonardo Espenilla, UP Diliman
+Matrix representation
+
+
+        Previously, we have been using 𝐴 to solve systems of equations. Today, we try to
+        start looking at 𝐴 from another perspective: an operation that transforms vectors
+
+
+        Consider the matrix equation 𝐴𝑋 = 𝐵 below
+                                        2 1 𝑥      5
+                                                 =
+                                        1 2 𝑦      4
+
+
+        We usually proceed here by solving for 𝑋 given all values in 𝐴 and 𝐵 ,
+        corresponding to solving a system of equations
+
+
+        Instead of finding 𝑋 that yields a specific 𝐵 matrix, allow 𝑋 to be any vector and
+        the output B will depend on X
+
+                      2      1 𝑥   2𝑥 + 𝑦
+        Thus,                    =
+                      1      2 𝑦   𝑥 + 2𝑦
+
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Matrix representation
+
+
+                                                       2 1 𝑥   2𝑥 + 𝑦
+                                                             =
+                                                       1 2 𝑦   𝑥 + 2𝑦
+
+
+        By allowing 𝐵 to vary, we shift from the perspective of solving a particular system
+        of equations into another perspective
+
+
+        Now, we can view 𝐴 as a matrix that transforms an input vector into an output
+        vector according to a fixed rule
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Matrix representation
+
+
+        Let                𝑇 denote the transformation
+                           𝐴 represents the rule of transformation 𝑇
+                           𝐴𝑋 is the output when transformation 𝑇 is applied to 𝑋
+
+
+        General rule:
+                                                                𝑇(𝑋) = 𝐴𝑋
+
+
+        Explicitly written out:
+                                                       𝑇(input vector) = output vector
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Matrices and linear transformations
+
+
+        Recall that matrix multiplication preserves both vector addition and scalar
+        multiplication
+
+
+        It follows from 𝑇(𝑋) = 𝐴𝑋 that every matrix A defines a linear transformation
+
+
+        Quick check
+        ✓ Additivity:                         𝑇 𝑢1 + 𝑢2 = 𝐴 𝑢1 + 𝑢2 = 𝐴𝑢1 + 𝐴𝑢2 = 𝑇 𝑢1 + 𝑇 𝑢2
+        ✓ Homogeneity:                        𝑇 𝑐𝑢 = 𝐴 𝑐𝑢 = 𝑐𝐴 𝑢 = 𝑐𝑇(𝑢)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                      Leonardo Espenilla, UP Diliman
+Matrices and linear transformations
+
+
+        Consider the transformation 𝑇: 𝑅2 → 𝑅2 defined by 𝑇 𝑋 = 𝐴𝑋.
+                           3      0
+        Let 𝐴 =
+                           0      3
+
+
+                                                                                     1
+        What does this transformation do to an input vector X =                        ?
+                                                                                     1
+                                                              3     0 1   3
+                                                       𝐴𝑋 =             =
+                                                              0     3 1   3
+
+
+
+                                                                  Transformation 𝑇
+                                                                  stretched the input vector
+                                                                  to thrice its length
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                           Leonardo Espenilla, UP Diliman
+Matrices and linear transformations
+
+
+        Consider the transformation 𝑇: 𝑅2 → 𝑅2 defined by 𝑇 𝑋 = 𝐴𝑋.
+                           0      −1
+        Let 𝐴 =
+                           1      0
+
+
+                                                                                 2
+        What does this transformation do to an input vector X =                    ?
+                                                                                 1
+                                                              0 −1 2   −1
+                                                       𝐴𝑋 =          =
+                                                              1 0 1     2
+
+
+                                                               Transformation 𝑇 rotated
+                                                               the input vector
+                                                               counterclockwise by 90
+                                                               degrees
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                      Leonardo Espenilla, UP Diliman
+Matrices and linear transformations
+
+
+        Consider the transformation 𝑇: 𝑅2 → 𝑅2 defined by 𝑇 𝑋 = 𝐴𝑋.
+                           0      1
+        Let 𝐴 =
+                           1      0
+
+
+                                                                                     2
+        What does this transformation do to an input vector X =                        ?
+                                                                                     1
+                                                              0     1 2   1
+                                                       𝐴𝑋 =             =
+                                                              1     0 1   2
+
+
+                                                                  Transformation 𝑇
+                                                                  reflected the input vector
+                                                                  about the line x = y
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                           Leonardo Espenilla, UP Diliman
+Matrices and linear transformations
+
+
+        All matrices correspond to linear transformations, which describe some geometric
+        action on vectors
+
+
+        Examples of:
+                  3 0                                              0 −1                   0 1
+            𝐴=                                                𝐴=                     𝐴=
+                  0 3                                              1 0                    1 0
+             stretching                                         rotating             reflecting
+
+
+        In general, geometric actions however may be more complicated than simple
+        stretching, rotation, and reflection
+
+
+        Any linear transformation can be represented as a transformation matrix 𝑨
+
+
+                                                       But how can we construct A?
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                              Leonardo Espenilla, UP Diliman
+Linear transformation
+
+
+        In the transformation,
+                                                       𝑇 𝑋 = 𝐴𝑋
+        the columns of transformation matrix 𝑨 completely describe the actions of the
+        transformation on the input vectors
+
+
+        Conversely if we know how the transformation 𝑇 affects every possible input
+        vector in its domain, we can construct the corresponding transformation matrix 𝐴
+
+
+        The domain of 𝑇 is a vector space, so every input vector to 𝑇 also belongs to that
+        space
+
+
+        By linearity, knowing how 𝑻 acts on a basis of its domain determines how 𝑻 acts
+        on every possible input vector
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Linear transformation
+
+
+        Consider the transformation
+                                                         𝑇 𝑋 = 𝐴𝑋
+        and domain of 𝑇 is 𝑅2
+
+
+                                                       1 0
+        Recall: standard basis of 𝑅2 :                  ,
+                                                       0 1
+
+                     1            0
+        Letting 𝑒1 =     and 𝑒2 =   , any vector 𝑣 in 𝑅2 can be expressed as a linear
+                     0            1
+        combination of 𝑒1 and 𝑒2
+                                       𝑣 = 𝑐1 𝑒1 + 𝑐2 𝑒2
+        Applying 𝑇 to 𝑣,
+        𝑇(𝑣) = 𝐴𝑣
+                                                        Thus if we know 𝐴𝑒1 and 𝐴𝑒2 , we know how
+                 = 𝐴 𝑐1 𝑒1 + 𝑐2 𝑒2                      𝐴 transforms any vector 𝑣 in 𝑅2
+                   = 𝑐1 (𝐴𝑒1 ) + 𝑐2 (𝐴𝑒2 )
+
+IE 40: Mathematical Methods for Industrial Engineers                                      Leonardo Espenilla, UP Diliman
+Linear transformation
+
+
+        Continuing from 𝑇(𝑣) = 𝑐1 (𝐴𝑒1 ) + 𝑐2 (𝐴𝑒2 ), we want to know 𝐴𝑒1 and 𝐴𝑒2
+
+
+                                                                      1           0
+        Since standard basis vectors have a specific structure (𝑒1 =     and 𝑒2 =   for
+                                                                      0           1
+        𝑅2 ) something special happens when 𝐴 is multiplied to these vectors
+
+
+                                                                     1   𝑎11
+                                                             𝐴𝑒1 = 𝐴   = 𝑎    = 1st col of the A matrix
+                                                                     0     21
+                                                                     0   𝑎12
+                                                             𝐴𝑒2 = 𝐴   = 𝑎       nd
+                                                                     1     22 = 2 col of the A matrix
+
+                   |                        |
+        Thus, 𝐴 = 𝐴𝑒1                      𝐴𝑒2
+                   |                        |
+
+                             |                          |          |
+                                                                          where 𝒆𝒊 is the basis vector of 𝑹𝒏
+           or generally 𝑨 = 𝑨𝒆𝟏                        𝑨𝒆𝟐    …   𝑨𝒆𝒏
+                                                                          having 1 in the nth component
+                             |                          |          |
+IE 40: Mathematical Methods for Industrial Engineers                                                 Leonardo Espenilla, UP Diliman
+Linear transformation
+
+
+        Example:
+        Suppose we are given an unknown transformation 𝑇. The only information known
+                          1      2        0     1                  −3
+        about 𝑇 is that 𝑇    =     and 𝑇      =   . Determine 𝑇         .
+                          0      1        1     2                   5
+
+
+                                                           1     2
+                                                       𝑇       =
+                                                           0     1
+                                                           0     1
+                                                       𝑇       =
+                                                           1     2
+        Domain of 𝑇: 𝑅2
+        Since we know how 𝑇 affects the vectors of a basis of 𝑅2 , we should know how 𝑇
+        would affect any vector in 𝑅2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                         Leonardo Espenilla, UP Diliman
+Linear transformation
+
+
+        Example:
+        Suppose we are given an unknown transformation 𝑇. The only information known
+                          1      2        0     1                  −3
+        about 𝑇 is that 𝑇    =     and 𝑇      =   . Determine 𝑇         .
+                          0      1        1     2                   5
+
+
+        We can construct 𝐴 and compute 𝑇 𝑋 = 𝐴𝑋
+
+             |   |
+                                  1             0
+        𝐴 = 𝐴𝑒1 𝐴𝑒2 where 𝐴𝑒1 = 𝐴   and 𝐴𝑒2 = 𝐴
+                                  0             1
+             |   |
+            2 1
+        𝐴=
+            1 2
+        Plugging in,
+               2 1 −3
+        𝐴𝑋 =
+               1 2 5
+                      −1
+               =
+                      7
+
+IE 40: Mathematical Methods for Industrial Engineers                      Leonardo Espenilla, UP Diliman
+Linear transformation
+
+
+        Example:
+        Suppose we are given an unknown transformation 𝑇. The only information known
+                          1      2        0     1                  −3
+        about 𝑇 is that 𝑇    =     and 𝑇      =   . Determine 𝑇         .
+                          0      1        1     2                   5
+                                    −3
+        Alternatively, we can 𝑇            directly by expressing the vector being
+                                     5
+        transformed in terms of vectors whose transformations we know
+         −3        1       0
+              = 𝑐1   + 𝑐2
+          5        0       1
+        Solving this, we get 𝑐1 = −3, 𝑐2 = 5
+            −3             1       0
+        𝑇         = 𝑇 𝑐1      + 𝑐2
+             5             0       1
+                                             1                  0
+                            = 𝑐1 𝑇                     + 𝑐2 𝑇
+                                             0                  1
+                                             2       1
+                            = (−3)             + (5)
+                                             1       2
+                                  −1
+                            =
+                                   7
+IE 40: Mathematical Methods for Industrial Engineers                      Leonardo Espenilla, UP Diliman
+Self-study
+
+
+                           1              1            0       1               10
+        1) If 𝑇                    =        and 𝑇          =     , what is 𝑇            ?
+                           0              4            1       5                2
+                           1              1            0       1               3
+        2) If 𝑇                    =        and 𝑇          =     , what is 𝑇        ?
+                           0              4            1       5               4
+                            𝑥
+                                            2𝑥 − 𝑦 + 𝑧
+        3) If 𝑇             𝑦        =                 , specify the associated transformation matrix A.
+                                           𝑥 + 3𝑦 − 2𝑧
+                            𝑧
+        4) Determine the single transformation matrix A that corresponds to first
+           rotating a vector clockwise by 45 degrees then taking its reflection about the
+           line x = y.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                             Leonardo Espenilla, UP Diliman
+Reminders and announcements
+
+
+        Problem Set 2 (part 1) is already posted on UVLE. Deadline: Oct. 14
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

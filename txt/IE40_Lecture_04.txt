@@ -1,0 +1,258 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 4:
+Solving Systems of Linear Equations:
+LU Decomposition (cont.), Determinants
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Apply LU decomposition in solving a given system of linear
+   equations
+ • Understand permutations, inversions, and determinants
+ • Compute the determinant of matrices
+ • Compute the determinant of 3x3 matrices (and 2x2 matrices)
+   using the Sarrus’s rule
+ • Relate determinant and invertibility
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+LU Decomposition (cont.)
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Any square matrix A with nonzero determinant may be decomposed into the product of a lower
+ triangular matrix L and upper triangular matrix U.
+
+ When all elements of the principal diagonal of U are set to 1, L and U are unique
+                                             A = LU
+                                                                              9 equations, 9 unknowns
+                                   𝑎11     𝑎12     𝑎13   𝑙11   0     0     1 𝑢12   𝑢13
+                                   𝑎21     𝑎22     𝑎23 = 𝑙21   𝑙22   0     0 1     𝑢23
+                                   𝑎31     𝑎32     𝑎33   𝑙31   𝑙32   𝑙33   0 0      1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+   Procedure:                                                                               Takes advantage of having
+                                                   A = LU                                   many zeroes in triangular
+                                                                                            matrices → break down
+                                                                                            original harder problem into
+                𝑎11    𝑎12     𝑎13                     𝑙11   0     0     1 𝑢12        𝑢13   easier equations
+                𝑎21    𝑎22     𝑎23             =       𝑙21   𝑙22   0     0 1          𝑢23
+                𝑎31    𝑎32     𝑎33                     𝑙31   𝑙32   𝑙33   0 0           1
+   Once we’ve solved for the L and U matrices, we can use this to solve for X
+                                                   AX = B
+   where...               Let A = LU
+   A is m x m
+   x is m x 1                                    (LU)X = B             substitution
+   b is m x 1
+                                                 L(UX) = B             associative property
+   L is m x m             Let UX = Y
+   U is m x m
+   Y is m x 1                                      LY = B              substitution
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+                                                                              List of all equations:
+                                                                                               𝑙11 = 𝑎11
+                                                                                               𝑙21 = 𝑎21
+                                                                                               𝑙31 = 𝑎31
+                                                                                                      𝑎12
+ Procedure:                                                                                    𝑢12 =
+                                                                                                       𝑙
+                                                                                                      𝑎11
+ • Transform system to matrix form AX = B                                                      𝑢13 =
+                                                                                                         13
+                                                                                                       𝑙11
+ • Decompose the A matrix to L and U                                                      𝑙22 = 𝑎22 − 𝑙21𝑢12
+                                                                                           𝑙32 = 𝑎32 – 𝑙31𝑢12
+ • Solve for Y in LY=B using forward substitution                                                 𝑎23 – 𝑙21𝑢13
+                                                                                           𝑢23 =
+ • Solve for X in UX=Y using backward substitution                                                     𝑙22
+                                                                                      𝑙33 = 𝑎33 – 𝑙31𝑢13 – 𝑙32𝑢23
+
+ Example:
+  1   2     1 𝑎   1                                       1    2 1   1    0    0 1 2           1
+  3   3     1 𝑏 = 2                                    A= 3    3 1 = 3   −3    0 0 1          2/3 = LU
+  1   2    −1 𝑐   3                                       1    2 −1  1    0   −2 0 0           1
+             1 0  0 𝑦1   1                                  1
+ LY = B      3 −3 0 𝑦2 = 2                             Y = 1/3
+             1 0 −2 𝑦3   3                                 −1
+             1 2       1 𝑎     1                           0
+ UX = Y      0 1      2/3 𝑏 = 1/3                      X= 1
+             0 0       1  𝑐   −1                          −1
+
+IE 40: Mathematical Methods for Industrial Engineers
+Determinants
+Sarrus’ rule and Cramer’s rule
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Sarrus’s rule
+ Shortcut for det(3x3 matrix): duplicate cols 1 & 2 after 3rd column. Multiply entries along
+ the six diagonals like below. Add up diagonal products with signs as shown.
+
+
+
+
+ det(A) =
+
+
+ Example:                                              𝟏   𝟐
+ Find det(A) where                                     𝟒   𝟓
+                                                       𝟕   𝟖
+
+ det(A) = (1)(5)(10) + (2)(6)(7) + (3)(4)(8) – (3)(5)(7) – (1)(6)(8) – (2)(4)(10)
+ det(A) = -3
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Diagonal method for 2x2 matrices
+  The Diagonal Method can also work for finding the determinant of 2x2 matrices.
+
+
+  E.g.                              Determinant = (1)(4) – (2)(3) = -2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Diagonal method for 2x2 matrices
+  The Diagonal Method can also work for finding the determinant of 2x2 matrices.
+
+
+  E.g.                              Determinant = (1)(4) – (2)(3) = -2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinant and Invertibility
+  Given a matrix A, if there exists a matrix A-1 such that:
+                                                       AA-1 = I or I = A-1A
+  then it is called the inverse of A
+  And if A-1 exists, A is considered invertible/non-singular
+
+
+
+   Determinant and Invertibility
+   • A matrix is invertible (or has an inverse) if and only if its determinant is NOT zero.
+   • If the determinant of a square matrix is zero, the matrix is singular and does not have an
+     inverse.
+
+  Example:
+          1         2
+  Let 𝐴 =             . 𝐴 = 1 4 − 2 2 = 0. Thus, Matrix 𝐴 is non-invertible or is singular.
+          2         4
+
+IE 40: Mathematical Methods for Industrial Engineers
+Cramer’s Rule
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Cramer’s Rule
+ Let A be the coefficient matrix for a system of n linear equations with n unknowns and B be the
+ RHS matrix. If |A| ≠ 0 then the solution is given by:
+
+                                                            |𝑨𝒊 |
+                                                       𝒙𝒊 =
+                                                            |𝑨|
+
+ where Ai is matrix A whose ith column is replaced by B
+
+
+ In linear algebra, Cramer’s rule is a specific formula used for solving a system of linear
+ equations containing as many equations as unknowns, efficient whenever the system of
+ equations has a unique solution. This rule is named after Gabriel Cramer (1704–1752), who
+ published the rule for an arbitrary number of unknowns in 1750.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Cramer’s Rule
+ Procedure:
+ 1. Transform to matrix form AX = B
+ 2. Solve for |A|
+                           |𝐴 |
+ 3. Solve for X where 𝑥𝑖 = 𝑖 where Ai is A whose ith column is replaced by B
+                                        |𝐴|
+
+
+ Example:
+  1 2 1 𝑎   1
+  3 3 1 𝑏 = 2                      AX = B
+  1 2 −1 𝑐  3
+
+    1        2 1                                  1            ⇒ |A| = 6
+ A= 3        3 1                               B= 2              |A1| = 0   |A2| = 6   |A3| = -6
+    1        2 −1                                 3
+
+      1 2          1                                1 1   1                1 2     1
+ A1 = 2 3          1                           A2 = 3 2   1           A3 = 3 3     2
+      3 2          −1                               1 3   −1               1 2     3
+IE 40: Mathematical Methods for Industrial Engineers
+ Cramer’s Rule
+ Procedure:
+ 1. Transform to matrix form AX = B
+ 2. Solve for |A|
+                           |𝐴 |
+ 3. Solve for X where 𝑥𝑖 = 𝑖 where Ai is A whose ith column is replaced by B
+                                        |𝐴|
+
+
+ Example:
+  1 2 1 𝑎   1
+  3 3 1 𝑏 = 2                      AX = B
+  1 2 −1 𝑐  3
+
+ a = x1 = = 0
+             0                     6
+                        b = x2 = = 1           c = x3 =
+                                                          −6
+                                                             = -1   ⇒ |A| = 6
+             6                     6                      6           |A1| = 0   |A2| = 6   |A3| = -6
+    𝑎   0
+ X= 𝑏 = 1
+    𝑐   −1
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+
+ 1. Solve using Cramer’s rule.
+                                                       3 1    2 𝑥     3
+                                                       2 −3   −1 𝑦 = −3
+                                                       1 2    1 𝑧     4
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+
+ Answer: x = 1, y = 2, z = -1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

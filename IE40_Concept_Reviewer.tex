@@ -1,0 +1,1151 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array,booktabs,tabularx,multicol,needspace}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usetikzlibrary{arrows.meta}
+\hypersetup{pdftitle={IE 40 Concept Reviewer: Lectures 1-21}}
+
+% ---------- colours ----------
+\definecolor{maroon}{HTML}{7B1113}
+\definecolor{forest}{HTML}{014421}
+\definecolor{ink}{HTML}{3A3A3A}
+\definecolor{amber}{HTML}{B35900}
+
+% ---------- layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.5em,topsep=2pt}
+\allowdisplaybreaks
+\raggedbottom
+\makeatletter\setlength{\normallineskip}{3pt}\setlength{\normallineskiplimit}{3pt}
+\setlength{\lineskip}{3pt}\setlength{\lineskiplimit}{3pt}
+% start a new page only when the remaining space is really too small
+\@secpenalty=0
+\newcommand{\need}[1]{\par\penalty0\begingroup\dimen0=#1\relax\dimen2=\pagegoal
+  \advance\dimen2 by -\pagetotal\ifdim\dimen0>\dimen2\ifdim\dimen2>0pt\vfil\break\fi\fi\endgroup}
+\makeatother
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}IE 40 Concept Reviewer}
+\fancyhead[R]{\small\sffamily\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\titleformat{\section}{\Large\bfseries\sffamily\color{maroon}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{forest}}{}{0em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\renewcommand{\subsectionmark}[1]{}
+\let\oldsection\section\renewcommand{\section}{\need{13\baselineskip}\oldsection}
+\let\oldsubsection\subsection\renewcommand{\subsection}{\need{10\baselineskip}\oldsubsection}
+\newcommand{\lec}[1]{{\small\sffamily\color{ink}\itshape #1}\par\nopagebreak}
+
+\newcommand{\partpage}[2]{\clearpage
+  \phantomsection\addcontentsline{toc}{part}{#1: #2}%
+  \markright{#1}%
+  \begin{tcolorbox}[enhanced,colback=maroon,colframe=maroon,arc=0pt,boxrule=0pt,
+    left=12pt,right=12pt,top=9pt,bottom=9pt]
+  {\sffamily\bfseries\color{white}\LARGE #1\hfill\large #2}
+  \end{tcolorbox}}
+
+% ---------- boxes ----------
+\tcbset{base/.style={enhanced,frame hidden,arc=0pt,boxrule=0pt,
+  left=9pt,right=7pt,top=5pt,bottom=5pt,before skip=6pt,after skip=6pt,
+  fonttitle=\sffamily\bfseries\small,attach title to upper={\par\setlength{\parskip}{3pt}\smallskip}}}
+\newtcolorbox{idea}{base,colback=maroon!5,borderline west={3pt}{0pt}{maroon},coltitle=maroon,title={The big idea}}
+\newtcolorbox{why}[1]{base,colback=forest!6,borderline west={3pt}{0pt}{forest},coltitle=forest,title={Why #1}}
+\newtcolorbox{sumup}[1]{base,colback=black!4,borderline west={3pt}{0pt}{black!45},coltitle=black!75,title={#1}}
+\newtcolorbox{mix}{base,colback=amber!8,borderline west={3pt}{0pt}{amber},coltitle=amber,title={Easy to mix up}}
+\newtcolorbox{answers}[1]{base,breakable,colback=black!4,borderline west={3pt}{0pt}{black!45},coltitle=black!75,title={#1}}
+\newcommand{\beyond}{{\footnotesize\sffamily\color{ink}[not in the slides]}}
+% text on the left, figure on the right
+\newcommand{\sidefig}[3][.4]{\par\smallskip\noindent\begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1.2em\relax}\setlength{\parskip}{4pt}#2\end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}\centering #3\end{minipage}\par\smallskip}
+
+% ---------- maths shorthands ----------
+\newcommand{\m}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\dt}[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand{\aug}[2]{\left[\begin{array}{#1}#2\end{array}\right]}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\T}{^{T}}
+\newcommand{\dd}[2]{\dfrac{d#1}{d#2}}
+\newcommand{\pd}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\rk}{\operatorname{r}}
+\newcommand{\nul}{\operatorname{dim}}
+\newcommand{\so}{\;\Rightarrow\;}
+\newcommand{\ans}[1]{\textbf{\color{forest}#1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{tcolorbox}[enhanced,colback=maroon,colframe=maroon,arc=0pt,boxrule=0pt,left=16pt,right=16pt,top=16pt,bottom=14pt]
+{\sffamily\color{white}{\Huge\bfseries IE 40 Concept Reviewer}\\[5pt]
+{\large Mathematical Methods for Industrial Engineers: the ``why'' behind each topic}\\[3pt]
+{\normalsize Covers Lectures 1--21 (LE 1, LE 2 and LE 3), AY 2026--2027}}
+\end{tcolorbox}
+
+\textbf{How to use this.} This reviewer explains what each idea means and why each method works. Calculations are kept small. For step-by-step procedures and problem drills, use the first IE 40 Reviewer. Each part ends with a true-or-false and explain-why quiz, and the last page is a self-test on every key term.
+
+\begin{center}\small\sffamily
+\begin{tabular}{@{}l@{\hskip 1.2em}l@{\hskip 1.2em}l@{\hskip 1.2em}l@{}}
+\textcolor{maroon}{\rule{6pt}{8pt}} The big idea & \textcolor{forest}{\rule{6pt}{8pt}} Why it works & \textcolor{black!45}{\rule{6pt}{8pt}} Example or summary & \textcolor{amber}{\rule{6pt}{8pt}} Easy to mix up
+\end{tabular}
+\end{center}
+
+A few explanations go past the slides because they make an idea click. Those are marked \beyond.
+
+{\setlength{\parskip}{0pt}\small\setcounter{tocdepth}{1}
+\makeatletter\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2em}}\makeatother
+\tableofcontents}
+
+\begin{sumup}{The whole course in three questions}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{LE 1} & Does $A\mathbf x=\mathbf b$ have a solution, is it the only one, and how do we find it?\\
+\textbf{LE 2} & What does a matrix \emph{do}? Which outputs can it reach, what does it lose, and which directions does it leave alone?\\
+\textbf{LE 3} & If we only know how something changes, can we recover the thing itself?
+\end{tabularx}
+\end{sumup}
+
+% ============================================================ LE 1
+\partpage{LE 1}{Matrices, systems and determinants}
+
+\section{What a matrix really is}
+\lec{Lecture 1}
+\begin{idea}
+A matrix holds the rules of a system in one object. Writing $A\mathbf x=\mathbf b$ separates the \textbf{rules} ($A$), the \textbf{unknowns} ($\mathbf x$) and the \textbf{target} ($\mathbf b$), so we can study the rules on their own.
+\end{idea}
+
+\subsection{One system, two pictures}
+Take $x+y=3$ and $x-y=1$. There are two ways to look at it, and both give $(x,y)=(2,1)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[->,black!50](-.6,0)--(4.2,0) node[right]{$x$};\draw[->,black!50](0,-1.6)--(0,3.4) node[above]{$y$};
+\draw[maroon,thick](-.2,3.2)--(4,-1) node[right]{$x+y=3$};
+\draw[forest,thick](-.4,-1.4)--(3.9,2.9) node[right]{$x-y=1$};
+\fill(2,1) circle(3pt) node[above=4pt]{$(2,1)$};
+\node[font=\small\sffamily\bfseries] at (1.9,-2.4){Row picture: where do the lines meet?};
+\begin{scope}[xshift=9.6cm]
+\draw[->,black!50](-.6,0)--(4.2,0);\draw[->,black!50](0,-1.6)--(0,3.4);
+\draw[->,maroon,very thick](0,0)--(1,1) ;\draw[->,maroon,very thick](1,1)--(2,2) ;
+\draw[->,forest,very thick](2,2)--(3,1);
+\draw[->,black,dashed,thick](0,0)--(3,1) node[right]{$\mathbf b=\left[\begin{smallmatrix}3\\1\end{smallmatrix}\right]$};
+\node[maroon,left] at (.8,1.6){$2\left[\begin{smallmatrix}1\\1\end{smallmatrix}\right]$};
+\node[forest,right] at (2.5,2.0){$1\left[\begin{smallmatrix}1\\-1\end{smallmatrix}\right]$};
+\node[font=\small\sffamily\bfseries] at (1.9,-2.4){Column picture: which mix makes $\mathbf b$?};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+LE 1 mostly uses the row picture (each row is an equation). LE 2 mostly uses the column picture ($A\mathbf x$ is a mix of the columns of $A$). Being able to switch between them is the most useful skill in the course.
+
+\subsection{Why matrix multiplication looks the way it does}
+\begin{why}{rows times columns}
+We want $AB$ to mean ``do $B$ first, then do $A$'', so that $(AB)\mathbf x=A(B\mathbf x)$. The row-times-column rule is the only rule that makes this true. Everything else follows from it:
+\begin{itemize}
+\item \textbf{Inner sizes must match.} Whatever $B$ outputs must be something $A$ can accept.
+\item \textbf{Order matters.} Doing $B$ then $A$ is usually different from doing $A$ then $B$, so $AB\ne BA$ in general.
+\item \textbf{Undoing reverses the order.} You put on socks, then shoes; you take off shoes, then socks. So $(AB)\inv=B\inv A\inv$. Transposes reverse too: $(AB)\T=B\T A\T$.
+\end{itemize}
+\end{why}
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{$AB=O$ does not mean one of them is zero.} It only means everything $B$ outputs gets sent to zero by $A$. Example: $\m{1&0\\0&0}\m{0&0\\0&1}=O$.
+\item \textbf{$BA=CA$ does not mean $B=C$.} It only says $B$ and $C$ agree on the outputs of $A$. You may cancel $A$ only if it is invertible, because then you can multiply by $A\inv$.
+\end{itemize}
+\end{mix}
+
+\subsection{Special matrices, by what makes them useful}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Type} & \textbf{Why we care}\\\midrule
+Identity $I$ & The ``do nothing'' matrix: $AI=IA=A$. It plays the role of the number 1.\\
+Scalar & Multiplies every component by the same number.\\
+Diagonal & Multiplies each component by its own number, so nothing gets mixed. This is the easiest matrix to work with, and it is the goal of diagonalization in LE 2.\\
+Triangular & Its system can be solved one unknown at a time. This is the goal of GEM and LU.\\
+Symmetric & $A=A\T$. Its eigenvectors turn out to be perpendicular (Lecture 14).\\
+Skew-symmetric & $A=-A\T$. On the diagonal $a_{ii}=-a_{ii}$, and only 0 equals its own negative, so the diagonal must be all zeros.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Row operations: same solutions, easier system}
+\lec{Lecture 2}
+\begin{idea}
+GEM and GJRM never solve the hard system directly. They trade it for an easier system that has \textbf{exactly the same solutions}.
+\end{idea}
+
+\begin{why}{elementary row operations do not change the solution}
+Every ERO can be \textbf{undone} by another ERO. Swap back, divide by the scalar, or subtract what was added. So no solution is lost and no fake solution is created: if $\mathbf x$ solves the old system it solves the new one, and the reverse is also true.
+
+This is also why the scalar must be \textbf{nonzero}. Multiplying a row by 0 erases an equation, and you cannot get it back.
+\end{why}
+
+\subsection{What the reduced matrix is telling you}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{What you see} & \textbf{What it means}\\\midrule
+A pivot & This equation pins down that variable.\\
+A column of $A$ with no pivot & A \textbf{free variable}. Nothing pins it down, so it can be anything.\\
+A row $[\,0\;0\;0\;|\;0\,]$ & A \textbf{repeated} equation. It said nothing new ($0=0$).\\
+A row $[\,0\;0\;0\;|\;c\,]$ with $c\neq0$ & A \textbf{contradiction} ($0=c$). No solution.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{REF or RREF?} REF is a staircase: the bottom equation has the fewest unknowns, so you solve from the bottom up. RREF goes further and leaves each pivot variable alone in its column, so you read the answer off. GEM does less row work and more substitution; GJRM is the opposite. The answer is the same.
+
+\begin{mix}
+\begin{itemize}
+\item A matrix has \textbf{many} REFs but only \textbf{one} RREF. Two classmates can both be right with different REFs.
+\item When solving a system, use \textbf{row} operations only. Columns stand for the unknowns, so mixing columns changes what the unknowns mean. (For determinants, column operations are fine.)
+\end{itemize}
+\end{mix}
+
+\section{Inverses and LU: undoing a matrix}
+\lec{Lectures 3 and 4}
+\begin{idea}
+If $A$ turns $\mathbf x$ into $\mathbf b$, then $A\inv$ turns $\mathbf b$ back into $\mathbf x$. An inverse exists only when $A$ \textbf{loses no information}.
+\end{idea}
+
+\begin{why}{$A$ is singular when $A\mathbf x=\mathbf 0$ has a nonzero solution}
+Suppose $\mathbf x\ne\mathbf 0$ and $A\mathbf x=\mathbf 0$. We also know $A\mathbf 0=\mathbf 0$. So two different inputs give the same output. If someone hands you the output $\mathbf 0$, you cannot tell which input it came from. No ``undo'' rule can exist.
+\end{why}
+
+\begin{why}{$[A\,|\,I\,]$ becomes $[\,I\,|\,A\inv]$}
+Finding $A\inv$ means solving $AX=I$. Each column of $X$ is its own system, and all of them have the same $A$, so we row-reduce them all at once. When the left side becomes $I$, each right-hand column is the solution of its system, which is exactly a column of $A\inv$.
+\end{why}
+
+\subsection{Why LU helps}
+Solving with a full matrix is hard because every equation has every unknown. Solving with a triangular matrix is easy. LU splits one hard problem into two easy ones: $A\mathbf x=\mathbf b$ becomes $L(U\mathbf x)=\mathbf b$. Call the inside $\mathbf y$, solve $L\mathbf y=\mathbf b$ from the top down, then $U\mathbf x=\mathbf y$ from the bottom up.
+
+\begin{why}{the diagonal of $U$ is set to 1}
+For a $3\times3$ matrix, $A$ gives us 9 equations, but $L$ and $U$ together have $6+6=12$ unknowns. That is 3 too many, so there would be many answers. Fixing the three diagonal entries of $U$ leaves 9 equations and 9 unknowns, which makes the split unique.
+\end{why}
+
+\begin{sumup}{Which solving method, and why that one?}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\textbf{GEM / GJRM} & Works on \emph{any} system, even non-square or singular. The safe default.\\
+\textbf{Inverse or LU} & Best when the same $A$ is used with many different $\mathbf b$'s: do the hard work on $A$ once and reuse it. Needs $A$ square with $|A|\ne0$.\\
+\textbf{Cramer's rule} & Best when you want just one unknown, or when entries are symbols. Needs $A$ square with $|A|\neq0$.
+\end{tabularx}
+\end{sumup}
+
+\section{Determinants: one number that detects trouble}
+\lec{Lectures 4, 5 and 6}
+\begin{idea}
+The determinant answers one yes-or-no question about a square matrix: \textbf{does it lose information?} If $|A|\neq0$, $A$ is invertible and $A\mathbf x=\mathbf b$ has one solution. If $|A|=0$, it is singular.
+\end{idea}
+
+\sidefig[.40]{\textbf{The picture} \beyond. For a $2\times2$ matrix, $|A|$ is the area (up to sign) of the parallelogram made by its columns.
+
+If the columns point along the \textbf{same line}, the parallelogram is flat and the area is 0. The columns are then multiples of each other, the matrix squashes the plane onto a line, and you cannot undo a squash.}
+{\begin{tikzpicture}[scale=.82,>={Stealth[length=5pt]},font=\footnotesize]
+\fill[maroon!12](0,0)--(2,.5)--(2.6,2)--(.6,1.5)--cycle;
+\draw[->,maroon,very thick](0,0)--(2,.5);\draw[->,forest,very thick](0,0)--(.6,1.5);
+\draw[black!40](2,.5)--(2.6,2)--(.6,1.5);
+\node at (1.3,-.8){area $=|A|\ne0$};
+\begin{scope}[xshift=4.6cm]
+\draw[->,maroon,very thick](0,0)--(2.6,1.3);\draw[->,forest,very thick](0,0)--(1.4,.7);
+\node at (1.3,-.8){area $=|A|=0$};
+\end{scope}
+\end{tikzpicture}}
+
+\subsection{Three definitions, one number}
+\begin{itemize}
+\item \textbf{Permutation definition.} Choose one entry from each row and each column, multiply them, attach a sign, and add up all $n!$ choices. The sign counts how out of order the choice is (even inversions $+$, odd $-$).
+\item \textbf{Cofactor expansion} is the same sum, but grouped by which entry of one row (or column) was chosen. That is why picking a row full of zeros saves work: those groups vanish.
+\item \textbf{Sarrus' rule} is the same sum for $3\times3$, where there are only $3!=6$ choices. A $4\times4$ has $4!=24$ choices, but the diagonals would give only 8, so \textbf{Sarrus fails beyond $3\times3$}.
+\end{itemize}
+
+\subsection{Why the determinant theorems are true}
+You do not have to memorize these separately. Almost all follow from ``each term uses \textbf{exactly one} entry from every row and every column''.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Theorem} & \textbf{Reason}\\\midrule
+A zero row gives $|A|=0$ & Every term must use an entry from that row, so every term is 0.\\
+Scaling one row by $k$ gives $k|A|$ & Every term contains exactly one entry from that row, so exactly one $k$.\\
+$|kA|=k^n|A|$ & All $n$ rows were scaled, so each term picks up $n$ copies of $k$.\\
+Swapping two rows flips the sign & Every choice changes from even to odd or from odd to even.\\
+Two identical rows give $|A|=0$ & Swapping them changes the sign but not the matrix, so $|A|=-|A|$.\\
+Adding a multiple of a row to another changes nothing & Split the new row: $|A|$ plus $k$ times a determinant with two identical rows, which is 0.\\
+Triangular: multiply the diagonal & Every other choice is forced to use a zero somewhere.\\
+$|A\inv|=1/|A|$ & $|A|\,|A\inv|=|AA\inv|=|I|=1$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{why}{Cramer's rule works}
+Write $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2+x_3\mathbf a_3$, where the $\mathbf a$'s are the columns of $A$. To get $|A_1|$, put this in place of column 1 and split the determinant. The $x_2\mathbf a_2$ and $x_3\mathbf a_3$ pieces each repeat a column already there, so they give 0. What is left is $|A_1|=x_1|A|$, so $x_1=|A_1|/|A|$.
+\end{why}
+
+\begin{mix}
+\begin{itemize}
+\item $|A+B|$ is \textbf{not} $|A|+|B|$. Splitting works only one row (or column) at a time, with everything else unchanged.
+\item $|A|=0$ does \textbf{not} mean ``no solution''. It means ``not exactly one'': either none or infinitely many. Use ranks to find out which.
+\end{itemize}
+\end{mix}
+
+\section{Rank: how many equations really count}
+\lec{Lecture 7}
+\begin{idea}
+Rank is the number of equations that say something \textbf{new}. Compare it with the number of unknowns $n$ to know what kind of solution you have, before solving anything.
+\end{idea}
+
+The slides define $\rk(A)$ as the order of the largest square submatrix with a nonzero determinant. After reducing to REF, this is simply the \textbf{number of nonzero rows}, which is also the number of pivots.
+
+\begin{center}
+\begin{tikzpicture}[scale=.75,font=\footnotesize]
+\foreach \x in {0,7,14}{\draw[black!25](\x-1.6,-1.4) rectangle (\x+1.6,1.4);}
+\draw[maroon,thick](-1.4,-.9)--(1.4,.9);\draw[forest,thick](-1.4,.9)--(1.4,-.9);\fill(0,0)circle(3pt);
+\draw[maroon,line width=2.4pt](5.6,-.9)--(8.4,.9);\draw[forest!60!white,line width=.9pt,dashed](5.6,-.9)--(8.4,.9);
+\draw[maroon,thick](12.6,-.4)--(15.4,1.2);\draw[forest,thick](12.6,-1.2)--(15.4,.4);
+\node[align=center] at (0,-2.5){\textbf{Unique}\\$\rk(A)=\rk(A{:}B)=n$\\lines cross once};
+\node[align=center] at (7,-2.5){\textbf{Infinitely many}\\$\rk(A)=\rk(A{:}B)<n$\\same line twice};
+\node[align=center] at (14,-2.5){\textbf{No solution}\\$\rk(A)<\rk(A{:}B)$\\parallel lines};
+\end{tikzpicture}
+\end{center}
+
+\begin{why}{comparing the two ranks works}
+$\rk(A)$ counts the independent statements about the unknowns. $\rk(A{:}B)$ counts them again with the right-hand sides included.
+\begin{itemize}
+\item \textbf{If adding $B$ raises the rank}, some row became $[\,0\;0\;0\,|\,c\,]$ with $c\ne0$: the left sides agree but the right sides do not. Contradiction.
+\item \textbf{If the rank stays the same}, the system is consistent. Then $r$ variables are pinned down and $n-r$ are free. Zero free variables means one solution; any free variable means infinitely many.
+\end{itemize}
+\end{why}
+
+\begin{mix}
+\begin{itemize}
+\item $n$ is the number of \textbf{unknowns}, not the number of equations.
+\item More unknowns than equations can \textbf{never} give a unique solution, since $r\le m<n$. (It may still have none.)
+\item $A\mathbf x=\mathbf 0$ always has at least one solution, $\mathbf x=\mathbf 0$. So for homogeneous systems the only question is unique or infinitely many.
+\end{itemize}
+\end{mix}
+
+\begin{sumup}{One idea, many disguises: for a square $n\times n$ matrix, these all say the same thing}
+\begin{multicols}{2}
+\begin{itemize}
+\item $A$ is invertible (non-singular)
+\item $|A|\neq0$
+\item $\rk(A)=n$
+\item The RREF of $A$ is $I$
+\item $A\mathbf x=\mathbf b$ has one solution for every $\mathbf b$
+\item $A\mathbf x=\mathbf 0$ only when $\mathbf x=\mathbf 0$
+\item \textit{(LE 2)} Columns are linearly independent
+\item \textit{(LE 2)} Columns form a basis of $\R^n$
+\item \textit{(LE 2)} $N(A)=\{\mathbf 0\}$
+\item \textit{(LE 2)} $0$ is not an eigenvalue
+\end{itemize}
+\end{multicols}
+If one is true, all are true. If one fails, all fail. Many ``prove or explain'' questions are just asking you to walk from one line to another.
+\end{sumup}
+
+\section*{LE 1 concept quiz}
+\addcontentsline{toc}{section}{LE 1 concept quiz}
+\markright{LE 1 quiz}
+\textbf{True or false? Say why.}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt,leftmargin=2.1em]
+\item For square matrices, $(A+B)^2=A^2+2AB+B^2$.
+\item Multiplying a row by 0 is a valid row operation.
+\item If $|A|=0$, then $A\mathbf x=\mathbf b$ has no solution.
+\item A system with 3 equations and 5 unknowns can have exactly one solution.
+\item $A\mathbf x=\mathbf 0$ can have no solution.
+\item If $A$ is $3\times3$ and $|A|=2$, then $|3A|=6$.
+\item Replacing $R_2$ with $2R_2+R_1$ keeps the determinant the same.
+\item If $A$ is invertible, so is $A\T$.
+\item If $\rk(A)=\rk(A{:}B)=2$ and there are 3 unknowns, exactly one variable is free.
+\item If $A$ and $B$ are $n\times n$ and $AB$ is invertible, then both $A$ and $B$ are invertible.
+\end{enumerate}
+\textbf{Explain in one or two sentences.}
+\begin{enumerate}[resume*]
+\item Why is $|A|=0$ when one row is 5 times another?
+\item A company solves $A\mathbf x=\mathbf b$ every day with the same $A$ but a new $\mathbf b$. Why is LU better than GEM?
+\item Two students reduce the same matrix to REF and get different results. Can both be right?
+\item Three equations in three unknowns reduce to a last row $[\,0\;0\;k-2\,|\,k-2\,]$. The rest has two pivots. What happens when $k=2$?
+\end{enumerate}
+
+\clearpage
+\begin{answers}{Answers: LE 1 concept quiz}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt,leftmargin=2.1em]
+\item \textbf{False.} It is $A^2+AB+BA+B^2$, and $AB\ne BA$ in general.
+\item \textbf{False.} It erases an equation and cannot be undone.
+\item \textbf{False.} It has none or infinitely many, depending on $\mathbf b$.
+\item \textbf{False.} Rank is at most 3, so at least 2 variables are free (or there is no solution).
+\item \textbf{False.} $\mathbf x=\mathbf 0$ always works.
+\item \textbf{False.} All three rows are tripled: $3^3\cdot2=54$.
+\item \textbf{False.} Adding $R_1$ changes nothing, but the $2R_2$ doubles it.
+\item \textbf{True.} $|A\T|=|A|\neq0$.
+\item \textbf{True.} $n-r=3-2=1$.
+\item \textbf{True.} $|A||B|=|AB|\neq0$, so neither factor is 0.
+\item Factor out the 5. Two rows are now identical, and identical rows give 0.
+\item The expensive part ($A=LU$) is done once. Each new $\mathbf b$ needs only two quick triangular solves.
+\item Yes. REF is not unique. They will agree on the pivot positions and on the RREF.
+\item The row becomes all zeros, so $\rk(A)=\rk(A{:}B)=2<3$: infinitely many solutions. (For $k\neq2$, divide the row by $k-2$: the third unknown is 1 and the solution is unique.)
+\end{enumerate}
+\end{answers}
+
+% ============================================================ LE 2
+\partpage{LE 2}{Vector spaces, orthogonality and eigenvalues}
+
+\begin{sumup}{The shift from LE 1 to LE 2}
+In LE 1, $A$ was a list of equations and we hunted for $\mathbf x$. In LE 2, $A$ is a \textbf{machine}: feed it $\mathbf x$, it outputs $A\mathbf x$. The new questions are: what can come out, what gets lost, and what stays on its own line?
+\end{sumup}
+
+\section{Vector spaces: sets you cannot escape}
+\lec{Lecture 8}
+\begin{idea}
+A vector space is a set of vectors where \textbf{adding} any two members or \textbf{scaling} any member always keeps you inside. A subspace is a vector space inside a bigger one.
+\end{idea}
+
+\sidefig[.42]{\textbf{Why must it contain $\mathbf 0$?} Scaling by 0 must keep you inside, and $0\cdot\mathbf v=\mathbf 0$. So a set that misses the origin fails at once. This is the fastest test.
+
+Geometrically, subspaces are the \textbf{flat things through the origin}: in $\R^3$, just $\{\mathbf 0\}$, lines, planes, and $\R^3$ itself.}
+{\begin{tikzpicture}[scale=.78,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[->,black!40](-1.5,0)--(2,0);\draw[->,black!40](0,-1)--(0,1.9);
+\draw[forest,very thick](-1.4,-.7)--(2,1);\fill(0,0)circle(2.5pt);
+\node[align=center] at (.2,-1.7){\textbf{subspace}};
+\begin{scope}[xshift=4.8cm]
+\draw[->,black!40](-1.5,0)--(2,0);\draw[->,black!40](0,-1)--(0,1.9);
+\draw[maroon,very thick](-1.4,.2)--(2,1.9);\fill[white,draw=black](0,0)circle(2.5pt);
+\node[align=center] at (.2,-1.7){\textbf{not a subspace}};
+\end{scope}
+\end{tikzpicture}}
+
+\begin{mix}
+Containing $\mathbf 0$ is \textbf{necessary but not enough}. The $x$-axis and $y$-axis together contain $\mathbf 0$, but $\m{1\\0}+\m{0\\1}=\m{1\\1}$ is on neither axis. If $\mathbf 0$ is missing, stop: not a subspace. If it is there, still check adding and scaling.
+\end{mix}
+
+\subsection{The two spaces hiding in every matrix}
+The key fact is the \textbf{column way} of multiplying: $A\mathbf x=x_1(\text{col }1)+x_2(\text{col }2)+\cdots$. So $A\mathbf x$ is always a mix of the columns of $A$.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Column space $C(A)$} & \textbf{Null space $N(A)$}\\\midrule
+Question it answers & Which outputs can the machine make? & Which inputs does the machine turn into $\mathbf 0$?\\
+Made of & Outputs, so it lives in $\R^m$ & Inputs, so it lives in $\R^n$\\
+What it controls & Whether $A\mathbf x=\mathbf b$ \textbf{has} a solution (is $\mathbf b$ in $C(A)$?) & Whether the solution is \textbf{unique} (is $N(A)$ just $\{\mathbf 0\}$?)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{why}{$N(A)$ is a subspace but the solutions of $A\mathbf x=\mathbf b$ are not (when $\mathbf b\neq\mathbf 0$)}
+If $A\mathbf x=\mathbf 0$ and $A\mathbf y=\mathbf 0$, then $A(\mathbf x+\mathbf y)=\mathbf 0$ and $A(c\mathbf x)=\mathbf 0$, so you stay inside. But if $A\mathbf x=\mathbf b$ and $A\mathbf y=\mathbf b$, then $A(\mathbf x+\mathbf y)=2\mathbf b$. You escaped. Also, $\mathbf 0$ is not a solution.
+\end{why}
+
+\section{Span, independence and basis}
+\lec{Lectures 9 and 10}
+\begin{idea}
+\textbf{Span} asks ``how far can these vectors reach?'' \textbf{Independence} asks ``is any vector wasted?'' A \textbf{basis} does both jobs: it reaches everything with nothing wasted.
+\end{idea}
+
+\sidefig[.42]{If two vectors point along the same line, the second adds nothing: mixing them never leaves that line. They are \textbf{dependent} and span only a line.
+
+If they point in different directions, mixing them reaches the whole plane. They are \textbf{independent}, and they are a basis of $\R^2$.}
+{\begin{tikzpicture}[scale=.78,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[black!30,dashed](-1.2,-.6)--(2.4,1.2);
+\draw[->,maroon,very thick](0,0)--(2,1);\draw[->,forest,very thick](0,0)--(-1,-.5);
+\node[align=center] at (.5,-1.6){\textbf{dependent}\\span: a line};
+\begin{scope}[xshift=4.8cm]
+\fill[forest!8](-1.2,-.8)rectangle(2.3,1.7);
+\draw[->,maroon,very thick](0,0)--(2,.5);\draw[->,forest,very thick](0,0)--(.4,1.5);
+\node[align=center] at (.5,-1.6){\textbf{independent}\\span: all of $\R^2$};
+\end{scope}
+\end{tikzpicture}}
+
+\begin{why}{the independence test uses $c_1\mathbf v_1+\dots+c_n\mathbf v_n=\mathbf 0$}
+Suppose this works with some nonzero coefficient, say $c_1\ne0$. Then divide by it: $\mathbf v_1=-\frac{c_2}{c_1}\mathbf v_2-\cdots$. So $\mathbf v_1$ can be built from the others and is \textbf{wasted}. If the only way to get $\mathbf 0$ is all zero coefficients, no vector can be built from the others.
+
+In matrix form, with the vectors as columns of $A$, this is just $A\mathbf c=\mathbf 0$. So: \textbf{independent columns $\iff N(A)=\{\mathbf 0\}\iff$ every column has a pivot}.
+\end{why}
+
+\subsection{The tug-of-war}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& \textbf{Spanning} & \textbf{Independence}\\\midrule
+Add a vector & can only help & can only hurt\\
+Remove a vector & can only hurt & can only help\\
+In $\R^m$ you need & at least $m$ vectors & at most $m$ vectors\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two requirements meet at exactly $m$ vectors. That is why \textbf{every basis of a space has the same number of vectors}, and that number is the \textbf{dimension}. If you have exactly $m$ vectors in $\R^m$, you only need to check one property; the other comes free.
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{Having enough vectors is not the same as spanning.} Four vectors in $\R^3$ can all lie on one plane. But four vectors in $\R^3$ are \textbf{always} dependent, since there are at most 3 pivots.
+\item \textbf{Any set containing $\mathbf 0$ is dependent}, because $1\cdot\mathbf 0=\mathbf 0$ uses a nonzero coefficient.
+\item \textbf{Components are not dimension.} A plane in $\R^5$ is 2-dimensional (two basis vectors), although each vector in it has 5 components.
+\end{itemize}
+\end{mix}
+
+\section{The four fundamental subspaces}
+\lec{Lecture 10}
+\begin{idea}
+The rank $r$ splits the \textbf{inputs} into ``what matters'' (row space) and ``what gets lost'' (null space), and the \textbf{outputs} into ``reachable'' (column space) and ``unreachable direction'' (left null space).
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=6pt]}]
+\draw[black!40,rounded corners](-.2,-2.5)rectangle(4.6,1.9);\draw[black!40,rounded corners](8.2,-2.5)rectangle(13,1.9);
+\node[font=\small\sffamily\bfseries] at (2.2,2.2){Inputs: $\R^n$};\node[font=\small\sffamily\bfseries] at (10.6,2.2){Outputs: $\R^m$};
+\node[fill=forest!12,draw=forest,minimum width=4cm,minimum height=1.35cm,align=center](row) at (2.2,.9){\textbf{Row space $C(A\T)$}\\dimension $r$};
+\node[fill=maroon!10,draw=maroon,minimum width=4cm,minimum height=1.35cm,align=center](nul) at (2.2,-1.5){\textbf{Null space $N(A)$}\\dimension $n-r$};
+\node[fill=forest!12,draw=forest,minimum width=4cm,minimum height=1.35cm,align=center](col) at (10.6,.9){\textbf{Column space $C(A)$}\\dimension $r$};
+\node[fill=maroon!10,draw=maroon,minimum width=4cm,minimum height=1.35cm,align=center](lnul) at (10.6,-1.5){\textbf{Left null space $N(A\T)$}\\dimension $m-r$};
+\draw[->,forest,thick](row)--(col) node[midway,above]{$A$ sends these to $C(A)$};
+\draw[->,maroon,thick](nul.east)--(7.0,-.35) node[midway,below right]{$A$ sends these to $\mathbf 0$};\fill[maroon](7.1,-.3)circle(2pt) node[above]{$\mathbf 0$};
+\node at (2.2,-.3){$\perp$};\node at (10.6,-.3){$\perp$};
+\end{tikzpicture}
+\end{center}
+
+\begin{why}{the rank--nullity theorem, $\dim N(A)+\rk(A)=n$}
+$A$ has $n$ columns. Each one either has a pivot ($r$ of them) or does not ($n-r$ of them, the free variables). Each free variable gives one basis vector of $N(A)$. So pivots plus free variables equals columns. That is the whole theorem.
+\end{why}
+
+\begin{why}{the basis of $C(A)$ comes from the \emph{original} matrix}
+Row operations change the columns themselves, so the columns of the RREF usually span a \textbf{different} space. What row operations keep is the \textbf{relationships} among columns: if column 3 $=$ column 1 $+$ column 2 in the RREF, the same holds in $A$. So the RREF tells you \emph{which} columns to pick; $A$ gives you the actual vectors.
+\end{why}
+
+\begin{sumup}{All solutions $=$ one solution $+$ the null space}
+If $A\mathbf x_p=\mathbf b$ and $A\mathbf x_n=\mathbf 0$, then $A(\mathbf x_p+\mathbf x_n)=\mathbf b+\mathbf 0=\mathbf b$. So once you have one solution, adding anything from $N(A)$ gives another. And any two solutions differ by something in $N(A)$.
+
+Remember this. The same sentence returns in LE 3 as $y=y_p+y_c$.
+\end{sumup}
+
+\textbf{What does the left null space mean?} It holds the combinations of \emph{rows} that cancel out to zero. Each one exposes a redundant equation. If $m-r=0$, no equation is redundant.
+
+\section{Orthogonality and least squares}
+\lec{Lecture 11}
+\begin{idea}
+When $A\mathbf x=\mathbf y$ has no solution, do not give up. Find the reachable output $\hat{\mathbf y}$ that is \textbf{closest} to $\mathbf y$. The closest point is found by dropping a perpendicular.
+\end{idea}
+
+\subsection{Orthogonal means ``nothing in common''}
+Two vectors are orthogonal when $\mathbf x\T\mathbf y=0$. In two or three dimensions this means perpendicular; in higher dimensions it is the definition.
+
+\begin{why}{the null space is orthogonal to the row space}
+Read $A\mathbf x=\mathbf 0$ one row at a time. It says (row 1)$\cdot\mathbf x=0$, (row 2)$\cdot\mathbf x=0$, and so on. So $\mathbf x$ is perpendicular to every row, and therefore to every mix of rows. Apply the same argument to $A\T$ to get $N(A\T)\perp C(A)$.
+\end{why}
+
+\textbf{Orthogonal complements} need two things: the subspaces are orthogonal \emph{and} their dimensions add up to the whole space. Row space and null space qualify, because $r+(n-r)=n$.
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{Orthogonal is not automatically complementary.} In $\R^3$, the $x$-axis and $y$-axis are orthogonal, but $1+1\neq3$. The complement of the $x$-axis is the whole $yz$-plane.
+\item \textbf{Two walls meeting at a corner are not orthogonal subspaces.} The $xy$-plane and $yz$-plane share the $y$-axis, and a nonzero vector is never orthogonal to itself. Orthogonal subspaces can share only $\mathbf 0$.
+\end{itemize}
+\end{mix}
+
+\subsection{Least squares}
+\sidefig[.42]{Real data rarely fall on one line, so $A\mathbf x=\mathbf y$ has no exact solution: $\mathbf y$ is \textbf{outside} $C(A)$.
+
+Every prediction $\hat{\mathbf y}=A\mathbf x$ lies \textbf{in} $C(A)$. The closest one is directly below $\mathbf y$, where the error $\mathbf e=\mathbf y-\hat{\mathbf y}$ is perpendicular to $C(A)$.}
+{\begin{tikzpicture}[scale=.8,>={Stealth[length=5pt]},font=\footnotesize]
+\fill[forest!10](0,0)--(4,0)--(5.1,1.4)--(1.1,1.4)--cycle;\node[forest] at (4.2,.3){$C(A)$};
+\coordinate(O)at(.9,.4);\coordinate(P)at(3.2,.95);\coordinate(Y)at(3.2,2.9);
+\draw[->,forest,very thick](O)--(P) node[midway,below]{$\hat{\mathbf y}=A\mathbf x$};
+\draw[->,black,very thick](O)--(Y) node[midway,above left]{$\mathbf y$};
+\draw[maroon,thick,dashed](P)--(Y) node[midway,right]{$\mathbf e$};
+\draw[black!70](3.2,1.18)--(2.98,1.13)--(2.98,.9);
+\end{tikzpicture}}
+
+\begin{why}{the normal equations are $A\T A\,\mathbf x=A\T\mathbf y$}
+The error must be perpendicular to $C(A)$, so to every column of $A$. In one line: $A\T\mathbf e=\mathbf 0$. Substitute $\mathbf e=\mathbf y-A\mathbf x$ to get $A\T(\mathbf y-A\mathbf x)=\mathbf 0$, which rearranges to $A\T A\,\mathbf x=A\T\mathbf y$.
+\end{why}
+
+\textbf{Why square the errors?} If you just added them, a $+5$ and a $-5$ would cancel and a bad line would look perfect. Squaring makes every miss count.
+
+\begin{mix}
+\begin{itemize}
+\item The least squares $\mathbf x$ usually does \textbf{not} satisfy $A\mathbf x=\mathbf y$. It satisfies $A\T A\,\mathbf x=A\T\mathbf y$. The two agree only when $\mathbf y$ was reachable all along.
+\item The error measured is the \textbf{vertical} distance from each point to the line, not the shortest distance.
+\end{itemize}
+\end{mix}
+
+\section{Linear transformations: the matrix as a machine}
+\lec{Lecture 12}
+\begin{idea}
+A transformation is \textbf{linear} if it respects adding and scaling: $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$ and $T(c\mathbf u)=c\,T(\mathbf u)$. Every matrix is a linear transformation, and every linear transformation is a matrix.
+\end{idea}
+
+\sidefig[.46]{\textbf{Two perspectives on $A\mathbf x=\mathbf b$.}
+\begin{itemize}
+\item \emph{Solving:} $A$ and $\mathbf b$ are fixed; find $\mathbf x$.
+\item \emph{Transforming:} $A$ is fixed; put in any $\mathbf x$ and watch where it goes.
+\end{itemize}
+The figure shows $A=\m{2&1\\1&2}$. Its columns are exactly where $\mathbf e_1$ and $\mathbf e_2$ land.}
+{\begin{tikzpicture}[scale=.78,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[->,black!40](-.3,0)--(1.8,0);\draw[->,black!40](0,-.3)--(0,1.8);
+\fill[black!10](0,0)rectangle(1,1);
+\draw[->,maroon,very thick](0,0)--(1,0) node[below]{$\mathbf e_1$};\draw[->,forest,very thick](0,0)--(0,1) node[left]{$\mathbf e_2$};
+\draw[->,thick](2,.9)--(3.2,.9) node[midway,above]{$A$};
+\begin{scope}[xshift=3.9cm]
+\draw[->,black!40](-.3,0)--(3.4,0);\draw[->,black!40](0,-.3)--(0,3.4);
+\fill[black!10](0,0)--(2,1)--(3,3)--(1,2)--cycle;
+\draw[->,maroon,very thick](0,0)--(2,1) node[right]{$(2,1)$};\draw[->,forest,very thick](0,0)--(1,2) node[above]{$(1,2)$};
+\end{scope}
+\end{tikzpicture}}
+
+\begin{why}{the columns of $A$ are $T(\mathbf e_1),T(\mathbf e_2),\dots$, and that is all you need}
+Any vector is a mix of the standard basis: $\mathbf v=v_1\mathbf e_1+v_2\mathbf e_2$. Because $T$ respects adding and scaling, $T(\mathbf v)=v_1T(\mathbf e_1)+v_2T(\mathbf e_2)$. So knowing what $T$ does to a \textbf{basis} tells you what it does to \textbf{everything}. Put those outputs side by side and you have $A$.
+\end{why}
+
+\textbf{Doing two transformations.} ``First $A$, then $B$'' is $B(A\mathbf x)=(BA)\mathbf x$. The first one applied sits on the \textbf{right}, next to $\mathbf x$.
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{$y=mx+c$ is not linear here} (unless $c=0$). Its graph is a straight line, but $T(0)=c\neq0$. A linear transformation must send $\mathbf 0$ to $\mathbf 0$.
+\item \textbf{$T(\mathbf 0)=\mathbf 0$ alone proves nothing.} $T(x)=x^2$ passes that check but $T(2x)=4x^2\neq2T(x)$. Failing the check disproves linearity; passing it does not prove it.
+\end{itemize}
+\end{mix}
+
+\section{Eigenvalues and eigenvectors}
+\lec{Lecture 13}
+\begin{idea}
+Most vectors get turned by a transformation. \textbf{Eigenvectors} are the special ones that stay on their own line and only get stretched, shrunk or flipped. The \textbf{eigenvalue} $\lambda$ is the scaling factor: $A\mathbf x=\lambda\mathbf x$.
+\end{idea}
+
+\sidefig[.40]{For $A=\m{2&1\\1&2}$:
+\begin{itemize}
+\item $(1,1)\to(3,3)$. Same line, three times as long, so it is an \textbf{eigenvector} with $\lambda=3$.
+\item $(1,0)\to(2,1)$. It \textbf{turned}, so it is not an eigenvector.
+\end{itemize}
+Eigenvectors matter because along them a complicated transformation behaves like plain multiplication.}
+{\begin{tikzpicture}[scale=.72,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[->,black!40](-.4,0)--(3.8,0);\draw[->,black!40](0,-.4)--(0,3.6);
+\draw[black!30,dashed](0,0)--(3.5,3.5);
+\draw[->,forest!55!white,line width=2.2pt](0,0)--(3,3) node[right,forest]{$A\mathbf x=3\mathbf x$};
+\draw[->,forest,line width=1.1pt](0,0)--(1,1) node[above left]{$\mathbf x$};
+\draw[->,maroon,very thick](0,0)--(1,0) node[below]{$\mathbf u$};\draw[->,maroon!60!white,very thick](0,0)--(2,1) node[right,maroon]{$A\mathbf u$ (turned)};
+\end{tikzpicture}}
+
+\begin{why}{we solve $|A-\lambda I|=0$}
+We want a nonzero $\mathbf x$ with $A\mathbf x=\lambda\mathbf x$. Move everything to one side: $(A-\lambda I)\mathbf x=\mathbf 0$. From LE 1, a nonzero solution exists only if the matrix $A-\lambda I$ is \textbf{singular}, that is, its determinant is 0. This is clever because it finds $\lambda$ without knowing $\mathbf x$. Then each $\lambda$ gives its eigenvectors as a null space: $E_\lambda=N(A-\lambda I)$.
+\end{why}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{\hskip 3em}ll@{}}
+\toprule
+$\lambda>1$ & stretched & $\lambda<0$ & flipped (and scaled)\\
+$0<\lambda<1$ & shrunk & $\lambda=0$ & collapsed to $\mathbf 0$, so $A$ is singular\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Algebraic and geometric multiplicity}
+\textbf{AM} counts how many times $\lambda$ is a root. \textbf{GM} counts how many independent directions it actually gives ($\dim E_\lambda$). Always $1\le\text{GM}\le\text{AM}$.
+
+Compare $\m{2&0\\0&2}$ and $\m{2&1\\0&2}$. Both have $\lambda=2$ twice (AM $=2$). The first scales \emph{every} vector by 2, so GM $=2$. The second slants things sideways, and only vectors along $(1,0)$ stay on their line, so GM $=1$. It is \textbf{missing} an eigenvector direction.
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{$\lambda=0$ is allowed; $\mathbf x=\mathbf 0$ is not.} The zero vector satisfies $A\mathbf 0=\lambda\mathbf 0$ for every $\lambda$, so it tells you nothing.
+\item \textbf{There is no ``the'' eigenvector.} Any nonzero multiple also works. That is why we report a \emph{basis} of the eigenspace.
+\item \textbf{Real eigenvectors may not exist.} A $90^\circ$ rotation turns every vector, so its eigenvalues are $\pm i$.
+\end{itemize}
+\end{mix}
+
+\section{Diagonalization}
+\lec{Lecture 14}
+\begin{idea}
+In the right coordinates, a complicated transformation is just scaling. Use the \textbf{eigenvectors as your axes} and $A$ becomes a diagonal matrix: $A=CDC\inv$.
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=6pt]},box/.style={draw=black!50,minimum width=3.5cm,minimum height=.95cm,align=center,fill=black!3}]
+\node[box](a)at(0,0){$\mathbf x$\\normal coordinates};\node[box](b)at(9,0){$A\mathbf x$\\normal coordinates};
+\node[box](c)at(0,-2.2){eigenvector\\coordinates of $\mathbf x$};\node[box](d)at(9,-2.2){eigenvector\\coordinates of $A\mathbf x$};
+\draw[->,maroon,thick](a)--(b) node[midway,above]{$A$: the hard way};
+\draw[->,forest,thick](a)--(c) node[midway,left]{1. translate in: $C\inv$};
+\draw[->,forest,thick](c)--(d) node[midway,below]{2. just scale each axis: $D$};
+\draw[->,forest,thick](d)--(b) node[midway,right]{3. translate back: $C$};
+\end{tikzpicture}
+\end{center}
+
+Read $CDC\inv\mathbf x$ from \textbf{right to left}, since the matrix nearest $\mathbf x$ acts first. The columns of $C$ are the eigenvectors and $D$ holds the matching eigenvalues \textbf{in the same order}.
+
+\begin{why}{powers become easy}
+$A^3=(CDC\inv)(CDC\inv)(CDC\inv)$. Every inner $C\inv C$ is ``translate out, then straight back in'', which cancels. What is left is $CD^3C\inv$, and powering a diagonal matrix just powers each entry. This answers long-run questions: in $\mathbf x_k=A^k\mathbf x_0$, directions with $|\lambda|<1$ fade away and directions with $|\lambda|>1$ grow.
+\end{why}
+
+\begin{why}{you need $n$ independent eigenvectors}
+The eigenvectors must work as a full set of axes for $\R^n$, i.e.\ a basis. With too few, $C$ is not square and invertible, so you cannot translate in and out. That is why the test is GM $=$ AM for every $\lambda$: no eigenvector direction may be missing.
+\end{why}
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{Diagonalizable and invertible are unrelated.} $\m{1&0\\0&0}$ is diagonalizable but not invertible. $\m{1&1\\0&1}$ is invertible but not diagonalizable. Invertible asks ``is 0 an eigenvalue?'' Diagonalizable asks ``are there enough eigenvectors?''
+\item \textbf{Distinct eigenvalues guarantee diagonalizable, but are not required.} $I$ has one repeated eigenvalue and is already diagonal.
+\end{itemize}
+\end{mix}
+
+\textbf{Why symmetric matrices are special.} If $A=A\T$, you can always choose eigenvectors that are perpendicular. Scale each to length 1 and the matrix $Q$ has $Q\inv=Q\T$, so the inverse costs nothing: $A=QDQ\T$.
+
+\clearpage
+\section*{LE 2 concept quiz}
+\addcontentsline{toc}{section}{LE 2 concept quiz}
+\markright{LE 2 quiz}
+\textbf{True or false? Say why.}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt,leftmargin=2.1em]
+\item Any set that contains the zero vector is a subspace.
+\item Four vectors in $\R^3$ always span $\R^3$.
+\item If $A$ is $3\times5$, then $A\mathbf x=\mathbf 0$ has a nonzero solution.
+\item If $A$ is $5\times3$ with rank 3, then $N(A)=\{\mathbf 0\}$.
+\item A 2-dimensional subspace of $\R^5$ is the same thing as $\R^2$.
+\item The pivot columns of the RREF of $A$ always form a basis of $C(A)$.
+\item If $\mathbf x$ is perpendicular to every row of $A$, then $A\mathbf x=\mathbf 0$.
+\item $T(x,y)=(x+1,\,y)$ is linear.
+\item If 0 is an eigenvalue of $A$, then $|A|=0$.
+\item Every invertible matrix is diagonalizable.
+\item If $\mathbf x$ is an eigenvector of $A$ for $\lambda$, then it is an eigenvector of $A^2$ for $\lambda^2$.
+\item A matrix must have $n$ different eigenvalues to be diagonalizable.
+\end{enumerate}
+\textbf{Explain in one or two sentences.}
+\begin{enumerate}[resume*]
+\item If $\mathbf x_1$ and $\mathbf x_2$ both solve $A\mathbf x=\mathbf b$, where does $\mathbf x_1-\mathbf x_2$ live?
+\item $A$ is $4\times6$ with rank 4. Without computing, describe the solutions of $A\mathbf x=\mathbf b$ for any $\mathbf b$.
+\item Why is the least squares error perpendicular to the column space?
+\item $A\mathbf x=\lambda\mathbf x$ and $A$ is invertible. What does $A\inv$ do to $\mathbf x$?
+\end{enumerate}
+
+\begin{answers}{Answers: LE 2 concept quiz}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt,leftmargin=2.1em]
+\item \textbf{False.} It must also be closed under adding and scaling (the two axes together are not).
+\item \textbf{False.} They may all lie on one plane or line. (They are always \emph{dependent}, though.)
+\item \textbf{True.} Nullity $=5-r\ge5-3=2$, so there are free variables.
+\item \textbf{True.} Nullity $=3-3=0$.
+\item \textbf{False.} Both are 2-dimensional, but its vectors have 5 components; $\R^2$'s have 2.
+\item \textbf{False.} Use those positions, but take the columns from the original $A$.
+\item \textbf{True.} Each entry of $A\mathbf x$ is a row dotted with $\mathbf x$.
+\item \textbf{False.} $T(0,0)=(1,0)\neq(0,0)$.
+\item \textbf{True.} $|A-0I|=|A|=0$. The determinant is the product of the eigenvalues.
+\item \textbf{False.} $\m{1&1\\0&1}$ is invertible, but GM $=1<2=$ AM.
+\item \textbf{True.} $A(A\mathbf x)=A(\lambda\mathbf x)=\lambda(A\mathbf x)=\lambda^2\mathbf x$.
+\item \textbf{False.} It needs $n$ independent \emph{eigenvectors}. $I$ has one eigenvalue and is diagonal.
+\item In $N(A)$, because $A(\mathbf x_1-\mathbf x_2)=\mathbf b-\mathbf b=\mathbf 0$.
+\item $C(A)$ has dimension 4 in $\R^4$, so every $\mathbf b$ is reachable. The null space has dimension $6-4=2$, so there are always infinitely many solutions.
+\item If it were not, part of the error would lie along $C(A)$, and we could move $\hat{\mathbf y}$ that way to get closer. Perpendicular means no improvement is possible.
+\item It scales $\mathbf x$ by $1/\lambda$. Undoing a stretch by $\lambda$ is a shrink by $\lambda$. ($\lambda\neq0$ since $A$ is invertible.)
+\end{enumerate}
+\end{answers}
+
+% ============================================================ LE 3
+\partpage{LE 3}{Differential equations}
+
+\begin{sumup}{What every method in LE 3 is trying to do}
+We can only undo a derivative by integrating, and we can only integrate what is in the right form. So each method is a trick for \textbf{rearranging the equation until it can be integrated}, or for turning calculus into algebra.
+\smallskip
+
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Method} & \textbf{What is in the way} & \textbf{The trick}\\\midrule
+Separable & $x$'s and $y$'s are mixed & Move each variable to its own side\\
+FOLDE & Left side is not one derivative & Multiply by $\Phi$ so it becomes $\frac{d}{dx}(\Phi y)$\\
+Exact & Nothing; it is already a total differential & Find the hidden $F$ and set $F=C$\\
+Integrating factor & It \emph{was} exact, but a factor got cancelled & Multiply the factor back in\\
+SHODE & Too many derivatives & Integrate $n-1$ times to reach first order\\
+Roots & Higher order, $f(x)=0$ & Try $y=e^{mx}$; calculus becomes algebra\\
+MUC & Higher order, $f(x)\neq0$ & Guess $y_p$ with the same form as $f(x)$\\
+Systems & Two unknowns are tangled together & Use Cramer's rule to untangle them\\
+\bottomrule
+\end{tabularx}
+\end{sumup}
+
+\section{What a differential equation is}
+\lec{Lecture 15}
+\begin{idea}
+In algebra the unknown is a \textbf{number}. In a differential equation the unknown is a \textbf{function}, and the equation only tells you how that function changes.
+\end{idea}
+
+\sidefig[.40]{\textbf{Why are there so many solutions?} The DE $\frac{dy}{dx}=2x$ tells you the slope everywhere but not where to start. Every curve $y=x^2+C$ has the right slopes.
+
+A \textbf{condition} such as $y(0)=1$ picks one curve out of the family. That is the particular solution.}
+{\begin{tikzpicture}[scale=.75,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[->,black!40](-2,0)--(2.2,0) node[right]{$x$};\draw[->,black!40](0,-1.3)--(0,3.4) node[above]{$y$};
+\foreach \c in {-1,0,2}{\draw[black!35,thick,domain=-1.15:1.15,samples=30] plot(\x,{\x*\x+\c});}
+\draw[maroon,very thick,domain=-1.4:1.4,samples=40] plot(\x,{\x*\x+1});
+\fill[maroon](0,1)circle(2.8pt);\node[maroon,right] at (1.4,2.9){$y=x^2+1$};
+\end{tikzpicture}}
+
+\begin{why}{an $n$th-order DE has $n$ arbitrary constants}
+Undoing $n$ derivatives takes $n$ integrations, and each integration adds one constant. So the \textbf{complete} solution has $n$ constants, and you need $n$ conditions to pin them all down. It is the same counting as LE 1: $n$ unknowns need $n$ independent equations.
+\end{why}
+
+\subsection{The vocabulary, and what each word is really asking}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Type} & How many independent variables? One: ordinary. Two or more: partial.\\
+\textbf{Order} & How many derivatives deep? This tells you how many constants to expect.\\
+\textbf{Degree} & What is the exponent of the highest-order derivative, after clearing fractional exponents?\\
+\textbf{Linearity} & Do $y$ and its derivatives appear only to the first power, with coefficients that are constants or functions of $x$? \\
+\textbf{Steadiness} & Is time the independent variable? Yes: unsteady. No: steady.\\
+\midrule
+\textbf{Complete solution} & All $n$ constants are still there.\\
+\textbf{General solution} & At least one constant is still there. (Every complete solution is general, but not the reverse.)\\
+\textbf{Particular solution} & No constants left.\\
+\textbf{IVP or BVP} & Are all conditions at \emph{one} value of $x$ (initial) or at \emph{different} values (boundary)?\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{mix}
+\begin{itemize}
+\item \textbf{Linearity is about $y$, not $x$.} $x^2y''+(\sin x)y=0$ \emph{is} linear. $yy'+x=0$ and $y''+\sin y=0$ are \emph{not}.
+\item \textbf{Order and degree are different.} In $(y'')^3+y'=0$ the order is 2 and the degree is 3.
+\item \textbf{Constants may be merged only if they appear as one unit.} $2C$ or $e^C$ can be renamed. But $C_1$ shared by two equations cannot be renamed in just one of them.
+\end{itemize}
+\end{mix}
+
+\section{Variable separable}
+\lec{Lecture 15}
+\begin{idea}
+If every $x$ can go with $dx$ and every $y$ with $dy$, each side has only one variable and can be integrated on its own.
+\end{idea}
+
+\begin{why}{you cannot just integrate both sides right away}
+Try it on $\frac{dy}{dx}=xy$. The right side becomes $\int xy\,dx$, but $y$ is an \textbf{unknown function of $x$}, so you cannot do that integral. Dividing by $y$ first gives $\frac{dy}{y}=x\,dx$, and now each side is a normal integral.
+\end{why}
+
+\textbf{How to spot it:} the right side must be a \emph{product}, (something in $x$)$\times$(something in $y$). So $x+xy=x(1+y)$ and $e^{x+y}=e^xe^y$ work. $x+y$ does not factor, so it is not separable.
+
+\begin{mix}
+Dividing by something that contains $y$ assumes it is not zero, so you can lose a solution. For $y'=y^2$, dividing by $y^2$ gives $y=\frac{-1}{x+C}$, and no $C$ ever gives $y=0$, which is also a solution. \beyond
+\end{mix}
+
+\section{First-order linear DEs (FOLDE)}
+\lec{Lecture 16}
+\begin{idea}
+$y'+P\,y$ looks almost like the result of a product rule. Multiply by the right function $\Phi$ and it \textbf{becomes} one: $(\Phi y)'$. One derivative can be undone by one integral.
+\end{idea}
+
+\begin{why}{the integrating factor is $\Phi=e^{\int P\,dx}$}
+Multiply $y'+Py=Q$ by $\Phi$ and compare with the product rule:
+\[
+\underbrace{\Phi y'+\Phi P\,y}_{\text{what we have}}\qquad\text{and}\qquad(\Phi y)'=\underbrace{\Phi y'+\Phi'\,y}_{\text{what we want}} .
+\]
+They match if $\Phi'=P\Phi$. That is a separable DE, and its solution is $\Phi=e^{\int P\,dx}$. Now the equation reads $(\Phi y)'=\Phi Q$, so $\Phi y=\int\Phi Q\,dx+C$.
+\end{why}
+
+Three rules that students memorize, and where they come from:
+\begin{itemize}
+\item \textbf{``Make the coefficient of $y'$ equal to 1 first.''} The match above assumed it. Otherwise you read off the wrong $P$.
+\item \textbf{``Skip the constant when finding $\Phi$.''} It would multiply both sides by the same number, which cancels.
+\item \textbf{``Add $C$ before dividing by $\Phi$.''} After dividing, it becomes $C/\Phi$, which is a \emph{function}, not a constant.
+\end{itemize}
+
+\section{Exact DEs}
+\lec{Lecture 16}
+\begin{idea}
+An exact DE is the statement ``some hidden quantity $F(x,y)$ \textbf{does not change}''. So the solution is $F(x,y)=C$.
+\end{idea}
+
+\sidefig[.36]{\textbf{Picture a hill}, where $F(x,y)$ is your height. The total differential $dF=\pd Fx\,dx+\pd Fy\,dy$ is how much your height changes after a tiny step.
+
+The DE says $dF=0$: walk without going up or down. You must be following a \textbf{contour line}, where $F=C$.}
+{\begin{tikzpicture}[scale=.55,font=\footnotesize]
+\foreach \r/\c in {.5/60,1/45,2/20}{\draw[black!\c,thick](0,0)ellipse({1.5*\r} and \r);}
+\draw[maroon,very thick](0,0)ellipse(2.25 and 1.5);
+\fill[maroon](1.59,1.06)circle(4pt);
+\node[maroon] at (0,-2.75){walk along $F=C$};
+\end{tikzpicture}}
+
+\begin{why}{the test is $\pd My=\pd Nx$}
+If the DE is exact, then $M=\pd Fx$ and $N=\pd Fy$. Differentiate $M$ by $y$ and $N$ by $x$: both give the mixed second derivative of $F$, and the order of mixing does not matter. So the two must be equal. This tests for a hidden $F$ \textbf{without having to find it}.
+\end{why}
+
+\begin{why}{we add $g(y)$ instead of $C$}
+When you integrate $M$ with respect to $x$, $y$ is treated as a constant. So the ``constant'' of integration could secretly contain $y$. We call it $g(y)$ and use $N$ to find out what it is. If an $x$ is left over in $g'(y)$, then either you made a mistake or the DE was not exact.
+\end{why}
+
+\begin{mix}
+\begin{itemize}
+\item The answer is the equation $F(x,y)=C$, not just the expression $F$.
+\item In Method 1, terms that show up in both integrals are written \textbf{once}. Both integrals are views of the same $F$, so you are combining two lists, not adding them.
+\item Every separable DE is also exact: with $M(x)\,dx+N(y)\,dy=0$, both test derivatives are 0.
+\end{itemize}
+\end{mix}
+
+\section{Integrating factors for non-exact DEs}
+\lec{Lecture 17}
+\begin{idea}
+A DE can lose its exactness when a common factor is cancelled. The integrating factor $\Phi$ \textbf{puts the factor back}.
+\end{idea}
+
+\begin{sumup}{See it happen}
+Start from $d(xy^2)=0$, which is $y^2\,dx+2xy\,dy=0$. This is exact, since both test derivatives are $2y$. Now divide by $y$: $\;y\,dx+2x\,dy=0$. It has the same solutions, but the test gives $1\neq2$, so it is \textbf{no longer exact}. Multiply by $\Phi=y$ and exactness returns. The method's job is to find that missing $y$ when nobody tells you what it was.
+\end{sumup}
+
+\begin{why}{the formula for $\Phi(x)$ looks the way it does}
+We want $\Phi M\,dx+\Phi N\,dy=0$ to pass the test. If $\Phi$ depends only on $x$, the test says $\Phi M_y=\Phi'N+\Phi N_x$. Rearranged:
+\[\frac{\Phi'}{\Phi}=\frac{M_y-N_x}{N}.\]
+The left side has only $x$, so this works \textbf{only if the right side also has only $x$}. That is the check you do first. Integrating gives $\Phi=e^{\int\frac{M_y-N_x}{N}dx}$. The $\Phi(y)$ version is the same argument with the roles swapped, which is where the minus sign comes from.
+\end{why}
+
+\textbf{FOLDE is a special case.} Write $y'+Py=Q$ as $(Py-Q)\,dx+dy=0$. Then $\frac{M_y-N_x}{N}=P$, so $\Phi=e^{\int P\,dx}$. It is the same integrating factor.
+
+\section{SHODE and modelling with rates}
+\lec{Lecture 18}
+\begin{idea}
+A reducible higher-order DE is peeled one derivative at a time until it is first order. In applications, almost every model is one sentence: \textbf{rate of change $=$ rate in $-$ rate out}.
+\end{idea}
+
+\begin{mix}
+\textbf{Each integration adds its own constant, and later integrations act on it too.} After two integrations you have $C_1x+C_2$, not $C_1+C_2$. Adding one $C$ at the very end loses part of the solution.
+\end{mix}
+
+\subsection{Turning words into a DE}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{The problem says} & \textbf{You write}\\\midrule
+``replenished at 100 units per day'' & $+100$ (does not depend on the amount)\\
+``10\% of the stock is lost per day'' & $-0.1\,I$ (depends on how much there is)\\
+``processed at a rate proportional to the backlog'' & $-kB$\\
+``decreases at a rate proportional to the square of $T$'' & $-kT^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The main question to ask is: \textbf{does this rate depend on how much there is right now?}
+
+\sidefig[.46]{\textbf{Find the long run without solving.} For $\frac{dI}{dt}=100-0.1I$, the level stops changing when in $=$ out: $100=0.1I$, so $I=1000$.
+
+Below 1000, more comes in than goes out, so $I$ rises. Above 1000, it falls. So \textbf{every} starting level drifts to 1000.
+
+The full solution $I=1000+(I_0-1000)e^{-0.1t}$ says the same: a long-run level plus a part that fades.}
+{\begin{tikzpicture}[xscale=.13,yscale=.24,>={Stealth[length=5pt]},font=\footnotesize]
+\draw[->,black!50](0,0)--(38,0) node[below left]{$t$ (days)};\draw[->,black!50](0,0)--(0,16.5) node[above]{$I$ (units)};
+\draw[black!60,dashed](0,10)--(36,10);\node[left] at (0,10){1000};\node[left] at (0,5){500};\node[left] at (0,14){1400};
+\draw[maroon,very thick,domain=0:36,samples=60] plot(\x,{10-5*exp(-.1*\x)});
+\draw[forest,very thick,domain=0:36,samples=60] plot(\x,{10+4*exp(-.1*\x)});
+\end{tikzpicture}}
+
+\textbf{Always judge the model.} In the learning-curve example, $T\to0$ as $n\to\infty$. A unit cannot be made in zero time, so the model is only reasonable for a limited range.
+
+\section{Linear DEs with constant coefficients: roots}
+\lec{Lecture 19}
+\begin{idea}
+To solve $\Phi(D)y=0$, try $y=e^{mx}$. Differentiating it only multiplies by $m$, so the DE turns into a \textbf{polynomial equation} in $m$.
+\end{idea}
+
+\begin{why}{$e^{mx}$ is the right guess}
+We need $y$, $y'$, $y''$, \dots\ to cancel and leave 0, so they must be \textbf{like terms}. Only exponentials keep exactly the same form when differentiated. For example, $y''-y'-2y=0$ becomes
+\[(m^2-m-2)\,e^{mx}=0.\]
+Since $e^{mx}$ is never 0, we need $m^2-m-2=0$. That is the auxiliary equation.
+\end{why}
+
+\subsection{What each kind of root looks like}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4pt]}]
+\foreach \s/\t/\u in {0/{\textbf{Real, $m<0$}}/{fades away: $e^{-x}$},4.3/{\textbf{Real, $m>0$}}/{blows up: $e^{x}$},8.6/{\textbf{Imaginary, $\pm bi$}}/{repeats forever: $\cos bx$},12.9/{\textbf{Complex, $a\pm bi$, $a<0$}}/{repeats and fades: $e^{ax}\cos bx$}}{
+\begin{scope}[xshift=\s cm]
+\draw[->,black!40](0,0)--(3.3,0);\draw[->,black!40](0,-.9)--(0,1.15);
+\node[align=center] at (1.55,-1.55){\t\\\u};
+\end{scope}}
+\draw[maroon,very thick,domain=0:3,samples=40] plot(\x,{exp(-1.1*\x)});
+\begin{scope}[xshift=4.3cm]\draw[maroon,very thick,domain=0:2.2,samples=40] plot(\x,{.12*exp(\x)});\end{scope}
+\begin{scope}[xshift=8.6cm]\draw[maroon,very thick,domain=0:3,samples=80] plot(\x,{.8*cos(360*\x/1.2)});\end{scope}
+\begin{scope}[xshift=12.9cm]\draw[maroon,very thick,domain=0:3,samples=80] plot(\x,{exp(-.9*\x)*cos(360*\x/.9)});\end{scope}
+\end{tikzpicture}
+\end{center}
+In a complex root $a\pm bi$, the \textbf{real part} $a$ controls growth or decay, and the \textbf{imaginary part} $b$ controls how fast it repeats. Sines and cosines appear because of Euler's formula, $e^{\pm i\theta}=\cos\theta\pm i\sin\theta$.
+
+\begin{why}{a repeated root needs an extra $x$}
+If $m=2$ twice, writing $C_1e^{2x}+C_2e^{2x}$ is really just $(C_1+C_2)e^{2x}$, which is \emph{one} constant. A second-order DE needs two \textbf{independent} solutions. Multiplying by $x$ gives $xe^{2x}$, which also satisfies the DE and is not a multiple of $e^{2x}$.
+\end{why}
+
+\begin{sumup}{This is LE 2 in disguise}
+\begin{itemize}
+\item The solutions of $\Phi(D)y=0$ form a \textbf{vector space}: add two or scale one and it still equals 0. Its dimension is $n$, the order.
+\item So $y_c$ is all combinations of a \textbf{basis} of $n$ independent solutions. That is why we worry about repeated roots.
+\item $D\,e^{mx}=m\,e^{mx}$ has the same form as $A\mathbf x=\lambda\mathbf x$. Exponentials are the ``eigenvectors'' of differentiation. \beyond
+\end{itemize}
+\end{sumup}
+
+\begin{mix}
+``Homogeneous'' does not mean $y=0$. It means the \textbf{right-hand side} is 0.
+\end{mix}
+
+\section{Method of undetermined coefficients (MUC)}
+\lec{Lecture 20}
+\begin{idea}
+To get $f(x)$ out, guess something of the \textbf{same form} going in, with unknown coefficients. Then let the DE tell you the coefficients.
+\end{idea}
+
+\begin{why}{the solution is $y=y_c+y_p$}
+$\Phi(D)(y_c+y_p)=\Phi(D)y_c+\Phi(D)y_p=0+f(x)$. The particular integral $y_p$ produces $f(x)$. The complementary function $y_c$ adds 0, so it is free to carry all the arbitrary constants. This is exactly ``one solution $+$ the null space'' from Lecture 10.
+\end{why}
+
+\begin{why}{the guesses in the table look the way they do}
+MUC works when $f(x)$ belongs to a family that stays in the family when differentiated.
+\begin{itemize}
+\item $x^2$ gives $2x$ and $2$, so the guess must include \textbf{all lower powers}.
+\item $\sin kx$ gives $\cos kx$, so the guess needs \textbf{both}.
+\item $e^{mx}$ only ever gives $e^{mx}$, so one term is enough.
+\item $\tan x$, $\ln x$ and $\frac1x$ keep producing new kinds of terms, so no finite guess works. \textbf{MUC fails.}
+\end{itemize}
+\end{why}
+
+\begin{why}{a duplicate of $y_c$ must be multiplied by $x$}
+Take $y'-2y=e^{2x}$, where $y_c=C_1e^{2x}$. Guess $y_p=Ae^{2x}$ and the left side gives $2Ae^{2x}-2Ae^{2x}=0$. It can never equal $e^{2x}$, because the DE \textbf{destroys} anything in $y_c$. Guess $y_p=Axe^{2x}$ instead. The product rule gives $Ae^{2x}+2Axe^{2x}-2Axe^{2x}=Ae^{2x}$. Something survives, and $A=1$.
+
+This is also why you must find $y_c$ \textbf{before} guessing $y_p$.
+\end{why}
+
+\begin{mix}
+\textbf{$A,B$ and $C_1,C_2$ are different kinds of constants.} $A$ and $B$ are found from the \emph{DE itself}. $C_1$ and $C_2$ are found only from \emph{initial or boundary conditions}. Apply those conditions to the full $y=y_c+y_p$, never to $y_c$ alone.
+\end{mix}
+
+\section{Systems of linear DEs}
+\lec{Lecture 21}
+\begin{idea}
+Two quantities affect each other, so neither equation can be solved alone. Treat $D$ like a number, use Cramer's rule to get \textbf{one equation per unknown}, solve each, then restore the link between them.
+\end{idea}
+
+\begin{why}{Cramer's rule works even with $D$ inside}
+Constant-coefficient operators add, multiply and commute just like ordinary polynomials. So the same determinant steps are valid. The one difference is that $D$ is still an \textbf{instruction to differentiate}: in $|A_x|$ and $|A_y|$ it acts on the right-hand sides, so $D(t)=1$ and $D(2)=0$.
+\end{why}
+
+\begin{why}{both unknowns share the same roots}
+After Cramer's rule you get $|A|\,x=|A_x|$ and $|A|\,y=|A_y|$. The left operator is the same $|A|$ in both, so the auxiliary equation is the same. The two quantities are locked together, so they grow, fade or oscillate together.
+\end{why}
+
+\begin{why}{four constants must be cut down to two}
+Two first-order equations allow only two constants in total. By separating the unknowns, we \textbf{threw away the link} between $x$ and $y$, so the method gives four. Substituting back into an original equation restores the link and writes the $k$'s in terms of the $C$'s.
+
+This is also why you cannot rename $2C_1$ as a new constant: $C_1$ also appears in $x$, and changing it in one place breaks the link.
+\end{why}
+
+\begin{sumup}{Connection: the roots are eigenvalues \textnormal{\beyond}}
+The lecture's system can be rewritten as $x'=\frac12x-\frac12y+\cdots$ and $y'=-5x+2y+\cdots$. The eigenvalues of $\m{\frac12&-\frac12\\[2pt]-5&2}$ are $3$ and $-\frac12$, exactly the roots of the auxiliary equation $(2m+1)(m-3)=0$.
+\end{sumup}
+
+\clearpage
+\section*{LE 3 concept quiz}
+\addcontentsline{toc}{section}{LE 3 concept quiz}
+\markright{LE 3 quiz}
+\textbf{True or false? Say why.}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt,leftmargin=2.1em]
+\item $x^2y''+y=0$ is linear.
+\item A particular solution may still contain an arbitrary constant.
+\item $\frac{dy}{dx}=x+y$ is separable.
+\item If you multiply the FOLDE integrating factor by 5, the final answer changes.
+\item When solving an exact DE, $g'(y)$ may contain $x$.
+\item If the roots are $m=2,2$, then $y_c=C_1e^{2x}+C_2e^{2x}$.
+\item Solutions of $y''+4y=0$ oscillate forever.
+\item For $y''-y=e^x$, the correct guess is $y_p=Ae^x$.
+\item MUC works for $y''+y=\tan x$.
+\item For $f(x)=3\sin2x$, it is safe to always guess $y_p=A\sin2x$.
+\item A system of two first-order linear DEs has four independent constants.
+\item If $\frac{dI}{dt}=100-0.1I$ and $I(0)=1000$, the inventory stays at 1000.
+\end{enumerate}
+\textbf{Explain in one or two sentences.}
+\begin{enumerate}[resume*]
+\item Why can you not solve $\frac{dy}{dx}=x+y$ by integrating both sides with respect to $x$?
+\item You solved a second-order DE and were given only one condition. What kind of solution do you have?
+\item Why must $y_c$ be found before $y_p$?
+\item For $\frac{dB}{dt}=40-kB$, what is the long-run backlog? Find it without solving.
+\end{enumerate}
+
+\begin{answers}{Answers: LE 3 concept quiz}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt,leftmargin=2.1em]
+\item \textbf{True.} $y$ and $y''$ are to the first power; the coefficient $x^2$ depends only on $x$.
+\item \textbf{False.} Any remaining constant makes it general, not particular.
+\item \textbf{False.} $x+y$ cannot be factored into a product. But $y'-y=x$ is a FOLDE.
+\item \textbf{False.} The 5 multiplies both sides and cancels.
+\item \textbf{False.} A leftover $x$ means a mistake, or the DE was not exact.
+\item \textbf{False.} Those are the same function. Use $C_1e^{2x}+C_2xe^{2x}$.
+\item \textbf{True.} $m=\pm2i$ has zero real part, so no growth or decay.
+\item \textbf{False.} $m=\pm1$, so $e^x$ is already in $y_c$. Use $Axe^x$.
+\item \textbf{False.} Derivatives of $\tan x$ keep producing new kinds of terms.
+\item \textbf{False.} The derivative brings in $\cos2x$. Use both (times $x$ if they are already in $y_c$).
+\item \textbf{False.} Two. The extra ones are tied to the first two by the original system.
+\item \textbf{True.} $\frac{dI}{dt}=100-100=0$: in and out balance.
+\item The right side would need $\int y\,dx$, but $y$ is the unknown function you are looking for.
+\item A general solution with one constant left. Two conditions are needed for a particular one.
+\item If a guess repeats a term in $y_c$, the DE turns it into 0. You need to know $y_c$ to see the overlap.
+\item Set the rate to 0: $40=kB$, so $B=40/k$ units. Orders in equal orders out.
+\end{enumerate}
+\end{answers}
+
+% ============================================================ connections
+\partpage{Wrap-up}{Connections and self-test}
+
+\section*{The ideas that keep coming back}
+\addcontentsline{toc}{section}{The ideas that keep coming back}
+\markright{Connections}
+Linear algebra and differential equations look like two subjects, but the same few ideas run through both.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Idea} & \textbf{In LE 1 and LE 2} & \textbf{In LE 3}\\\midrule
+Linearity & $A(\mathbf x+\mathbf y)=A\mathbf x+A\mathbf y$ & $\Phi(D)(y_1+y_2)=\Phi(D)y_1+\Phi(D)y_2$\\
+One solution $+$ all the ``zero'' solutions & $\mathbf x=\mathbf x_p+\mathbf x_n$, with $\mathbf x_n$ in $N(A)$ & $y=y_p+y_c$, with $\Phi(D)y_c=0$\\
+Counting & $n$ unknowns need $n$ independent equations & Order $n$ needs $n$ conditions\\
+Independence & A basis has no wasted vectors & Repeated roots need an extra $x$\\
+Only scaling & $A\mathbf x=\lambda\mathbf x$ & $D\,e^{mx}=m\,e^{mx}$\\
+Finding the special number & $|A-\lambda I|=0$ & $\Phi(m)=0$\\
+Undoing & Multiply by $A\inv$ & Integrate\\
+Trade hard for easy & EROs, LU, $CDC\inv$ & Integrating factors, operators, $e^{mx}$\\
+Long-run behavior & $|\lambda|<1$ fades, $|\lambda|>1$ grows (powers $A^k$) & Real part of $m<0$ fades, $>0$ grows\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Say it in one sentence}
+\label{sec:self}
+\addcontentsline{toc}{section}{Say it in one sentence (self-test)}
+\markright{Self-test}
+Cover the right column. If you can explain each term in your own words, you know the concepts.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\rowcolors{1}{black!4}{white}
+\begin{tabularx}{\linewidth}{@{\hskip 4pt}>{\bfseries\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X@{\hskip 4pt}}
+Row equivalent & One matrix can be turned into the other by EROs, so their systems have the same solutions.\\
+Pivot & The leading 1 of a row; it marks a variable that is pinned down.\\
+Singular & Loses information, so it cannot be undone; $|A|=0$.\\
+Determinant & One number that is zero exactly when the square matrix is singular.\\
+Cofactor & A signed smaller determinant, left after deleting one row and one column.\\
+Rank & The number of equations that say something new.\\
+Subspace & A set through the origin that you cannot leave by adding or scaling.\\
+Column space & All the outputs $A\mathbf x$ can produce.\\
+Null space & All the inputs that $A$ sends to $\mathbf 0$.\\
+Span & Everything you can reach by mixing the given vectors.\\
+Linearly independent & No vector can be built from the others.\\
+Basis & The smallest set of vectors that still reaches the whole space.\\
+Dimension & How many vectors are in any basis.\\
+Rank--nullity & Pivot columns plus free columns equals all columns.\\
+Orthogonal complement & Everything perpendicular to a subspace; the dimensions add up to the whole space.\\
+Least squares & The closest you can get when there is no exact solution.\\
+Linear transformation & A rule that respects adding and scaling.\\
+Eigenvector & A nonzero vector that stays on its own line when transformed.\\
+Eigenvalue & How much that eigenvector gets scaled.\\
+Diagonalizable & Has enough eigenvectors to use them as axes.\\
+Complete solution & A solution of an $n$th-order DE that still has all $n$ constants.\\
+Integrating factor & What you multiply by so the equation can be integrated.\\
+Exact & The DE says that some hidden $F(x,y)$ stays constant.\\
+Auxiliary equation & The polynomial you get by trying $y=e^{mx}$.\\
+Complementary function & The part of the solution that the DE turns into 0; it holds the constants.\\
+Particular integral & The part of the solution that produces $f(x)$.\\
+Coupled system & Equations where each unknown affects the other's rate of change.\\
+\end{tabularx}
+\end{center}
+\end{document}

@@ -1,0 +1,516 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 15:
+Introduction to Differential Equations (DEs),
+Variable Separable DEs
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Define a differential equation (DE) and classify DEs according to their type,
+   order, degree, linearity, and steadiness.
+ • Explain the concept of solutions to differential equations, including
+   complete, general, and particular solutions.
+ • Apply fundamental integration techniques (substitution, partial fractions,
+   integration by parts) in solving DEs.
+ • Recognize and solve first-order variable separable differential equations by
+   rearranging and integrating appropriately.
+ • Differentiate between initial value and boundary value problems and obtain
+   particular solutions given specific conditions.
+
+IE 40: Mathematical Methods for Industrial Engineers
+Differential Equations
+Definition, Properties and Classifications,
+Solutions to DEs
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Differential Equations
+Differential Equations (DEs)
+• Equation which contains at least one derivative
+
+
+                                Dependent variable = var in numerator of derivative
+                             Independent variable = var in denominator of derivative
+
+
+Examples:
+𝑑𝑦                                         x = independent variable       EXPLICIT
+   + 2𝑦 = 𝑥
+𝑑𝑥
+
+
+                                           cannot tell which var is       IMPLICIT
+𝑑𝑦 + 2𝑦 − 𝑥 𝑑𝑥 = 0
+                                           dependent/ independent
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type
+2. Order
+3. Degree
+4. Linearity
+5. Steadiness
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type                           - based on the number of independent variables
+2. Order
+3. Degree
+                                                                                                 Ordinary
+4. Linearity                      Dependent variable = var in numerator of derivative
+                                                                                          Type
+                                Independent variable = var in denominator of derivative
+5. Steadiness                                                                                     Partial
+
+
+
+Ordinary DEs contain only one independent variable
+E.g.
+                                               y = dependent variable
+                                               x = independent variable
+
+                                               y = dependent variable
+                                               t = independent variable
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type                           - based on the number of independent variables
+2. Order
+3. Degree
+                                                                                                 Ordinary
+4. Linearity                      Dependent variable = var in numerator of derivative     Type
+                                Independent variable = var in denominator of derivative
+5. Steadiness                                                                                     Partial
+
+
+
+Partial DEs contain two or more independent variables
+E.g.
+                                               V = dependent variable
+                                               x, y, z = independent variable
+
+                                               P = dependent variable
+                                               q, r = independent variable
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type               - based on the number of independent variables
+2. Order              - highest nth derivative
+3. Degree
+4. Linearity
+5. Steadiness
+
+                           Order = highest derivative in the DE (e.g. first, second, third, etc.)
+E.g.
+                                                1st order DE
+
+
+                                                3rd order DE
+
+
+                                                2nd order DE
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type                   - based on the number of independent variables
+2. Order                  - highest nth derivative
+3. Degree                 - exponent of highest-ordered derivative (no fractional expon.)
+4. Linearity
+5. Steadiness
+               Degree = exponent of highest-ordered derivative after clearing fractional exponents
+                                                       Highest-ordered derivative = 3rd
+                                                       Exponent of highest-ordered derivative = 2
+E.g.                                                   → Degree = 2
+                      2
+               𝑑3𝑦              𝑑𝑦
+                          =3
+               𝑑𝑥 3             𝑑𝑥                     Square both sides to clear fractional exponents
+                                                       Highest-ordered derivative = 3rd
+               𝑑3𝑦
+                      4
+                               𝑑𝑦                      Exponent of highest-ordered derivative = 4
+               𝑑𝑥 3
+                          =9
+                               𝑑𝑥
+                                                       → Degree = 4
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type               - based on the number of independent variables
+2. Order              - highest nth derivative
+3. Degree             - exponent of highest-ordered derivative (no fractional expon.)
+4. Linearity          - based on the degree of the dependent variables
+5. Steadiness
+                                                   A DE is linear when both are true:
+                                                   • The dependent variable and its derivatives are 1st degree only
+                                                     (i.e. no exponent)
+E.g.                       Linear DE               • Coefficients of the dependent variable and coefficients of its
+                                                     derivatives are only constants or functions of other variables
+                           Linear DE
+                                                                                       Linear
+                           Non-linear DE
+                                                                       Linearity
+                                                                                     Nonlinear
+                           (DV has exponent = 2)
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Properties and Classifications of DEs
+Differential equations can be classified based on their properties
+1. Type               - based on the number of independent variables
+2. Order              - highest nth derivative
+3. Degree             - exponent of highest-ordered derivative (no fractional expon.)
+4. Linearity          - based on the degree of the dependent variables
+5. Steadiness - based on the time-dependency of the variables
+
+
+E.g.                                     • A DE is steady if the dependent variable is time-independent (i.e.
+                           steady          with respect to the dependent variable, the independent variable IS NOT
+                                           time)
+                                         • A DE is unsteady if the dependent variable is time-dependent (i.e.
+                           unsteady        with respect to the dependent variable, the independent variable IS time)
+                                                                                Steady
+                                                                 Steadiness
+                                                                               Unsteady
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to DEs
+A function is a solution to a differential equation if it satisfies all of the ff.:
+• No derivatives
+• Functional dependence (i.e. relates the variables via an equation)
+• Satisfies the equation
+
+                       𝑑𝑦
+E.g. Show that 𝑥          = 2𝑦 has the solution 𝑦 = 2𝑥 2
+                       𝑑𝑥
+
+    𝑑𝑦
+𝑥      = 2𝑦    and 𝑦 = 2𝑥 2              Condition 1: No derivatives → satisfied
+    𝑑𝑥
+                                         Condition 2: Functional dependence (y is a function of x) → satisfied
+    𝑑𝑦
+→      = 4𝑥
+    𝑑𝑥
+Substituting,
+→ x(4x) = 2(2x2)                         Condition 3: Satisfies the equation
+→ 4x2 = 4x2      ok!
+
+IE 40: Mathematical Methods for Industrial Engineers
+ (review) Integration techniques
+Review the ff. integration techniques:
+• Integration by Substitution
+    o Usually used when there is an obscure denominator
+• Partial Fractions
+   o Usually used when the denominator is factorable
+• Integration by Parts (IBP)
+    o Usually used for products of factors
+    o We can use IBP if an integral can be rewritten as
+                                                       න 𝑢𝑑𝑣 = 𝑢𝑣 − න 𝑣𝑑𝑢
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Variable Separable
+Form, Procedure, Solutions to DEs
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Variable Separable
+General Form of a first-order ordinary differential equation (ODE):
+
+
+
+
+Variable Separable (VS)
+ An ODE where M and N may be factored in forms of some functions of x alone and y alone such
+ that:
+                                                Function                       Function
+                                                of y alone                     of y alone
+                     𝑀 𝑥, 𝑦 = 𝑃 𝑥 𝑄(𝑦)                       N 𝑥, 𝑦 = 𝑅 𝑥 𝑆(𝑦)
+                                Function                              Function
+                                of x alone                            of x alone
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Variable Separable
+
+ 𝑀 𝑥, 𝑦 𝑑𝑥 + 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+
+
+ 𝑃 𝑥 𝑄 𝑦 𝑑𝑥 + 𝑅 𝑥 𝑆(𝑦)𝑑𝑦 = 0                           Factor M and N into fxns of x and y
+
+
+ 𝑃 𝑥 𝑄 𝑦 𝑑𝑥 + 𝑅 𝑥 𝑆 𝑦 𝑑𝑦
+                         =0                              Divide both sides by R(x)Q(y)
+        𝑅 𝑥 𝑄(𝑦)
+
+
+ 𝑃 𝑥      𝑆 𝑦
+     𝑑𝑥 +      𝑑𝑦 = 0                                         Solve by integration!
+ 𝑅 𝑥      𝑄(𝑦)
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Variable Separable
+ Procedure:
+  1. Check if the DE can be expressed in General Form:
+                                                𝑀 𝑥, 𝑦 𝑑𝑥 + 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+
+  2.     Check if VS
+                                          𝑃 𝑥 𝑄(𝑦)𝑑𝑥 + 𝑅 𝑥 𝑆 𝑦 𝑑𝑦 = 0
+
+  3.     Rearrange all functions of x in one term, y in another
+                                                  𝑃 𝑥      𝑆 𝑦
+                                                      𝑑𝑥 +      𝑑𝑦 = 0
+                                                  𝑅 𝑥      𝑄(𝑦)
+
+  4.     Integrate
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Variable Separable
+ E.g.       Solve 𝑥𝑦 − 4𝑥 𝑑𝑥 + 2𝑥 2 + 4 𝑑𝑦 = 0
+
+ 1. Check if in General Form: 𝑀 𝑥, 𝑦 𝑑𝑥 + 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+                                        𝑀 𝑥, 𝑦 = 𝑥𝑦 − 4𝑥
+                                        𝑁 𝑥, 𝑦 = 2𝑥 2 + 4
+
+ 2. Check if VS: 𝑃 𝑥 𝑄(𝑦)𝑑𝑥 + 𝑅 𝑥 𝑆 𝑦 𝑑𝑦 = 0
+        𝑃(𝑥) = 𝑥                       𝑄 𝑦 =𝑦−4
+        𝑅 𝑥 = 2𝑥 2 + 4                 𝑆 𝑦 =1
+
+ 3. Rearrange all functions of x in one term, y in another
+                                    𝑥𝑦 − 4𝑥 𝑑𝑥 + 2𝑥 2 + 4 𝑑𝑦 = 0
+                               ( 𝑥 (𝑦 − 4))𝑑𝑥 + (2𝑥 2 + 4)(1) 𝑑𝑦 = 0
+                                          𝑥           1
+                                         2
+                                              𝑑𝑥  +      𝑑𝑦 = 0
+                                      2𝑥 + 4        𝑦−4
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Variable Separable
+ E.g.         Solve 𝑥𝑦 − 4𝑥 𝑑𝑥 + 2𝑥 2 + 4 𝑑𝑦 = 0
+
+ 4. Integrate
+               𝑥            1                                                                        𝑥
+            න 2     𝑑𝑥 + න     𝑑𝑦 = 0                       Working on the remaining integral ‫ ׬‬2 𝑑𝑥:
+             2𝑥 + 4        𝑦−4                                                                 2𝑥 +4
+                                                            Let            2
+                                                                   𝑢 = 2𝑥 + 4
+                𝑥                                                  𝑑𝑢 = 4𝑥𝑑𝑥 ⇒ 𝑥𝑑𝑥 = 𝑑𝑢/4
+        න            𝑑𝑥 + (ln 𝑦 − 4 + 𝐶) = 𝐶
+            2𝑥 2 + 4                                                   𝑥           1
+                                                                   ‫ ׬‬2𝑥2+4 𝑑𝑥 = ‫ ׬‬4𝑢 𝑑𝑢
+                    𝑥                                                            1
+            න            𝑑𝑥 + ln 𝑦 − 4 = 𝐶                                      = ln 𝑢 + 𝐶
+                2𝑥 2 + 4                                                         4
+                                                                                 1
+                                                                                = ln 2x 2 + 4   +C
+                                                                                 4
+    1
+ ⇒ 4 ln 2x 2 + 4 + C + ln 𝑦 − 4 = 𝐶
+ 𝟏
+   𝐥𝐧 𝟐𝒙𝟐 + 𝟒        + 𝒍𝒏 𝒚 − 𝟒 = 𝑪              collecting all arbitrary constants on
+ 𝟒                                               the right and combining
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to DEs
+ Note on the solution to a DE
+ • In the previous example,
+                                                𝑥𝑦 − 4𝑥 𝑑𝑥 + 2𝑥 2 + 4 𝑑𝑦 = 0
+            𝟏       𝟐+𝟒
+            𝟒
+              𝐥𝐧 𝟐𝒙          + 𝒍𝒏 𝒚 − 𝟒 = 𝑪 was determined to be a solution.
+ • Since C is an arbitrary constant, it is reasonable to assume other solutions exist.
+ • Consider the result of VS when we let
+         𝑃(𝑥) = 𝑥           𝑄 𝑦 =𝑦−4
+         𝑅 𝑥 = 𝑥2 + 2                 𝑆 𝑦 =2
+                                            𝑥           2
+                                       න 2      𝑑𝑥 + න      𝑑𝑦 = න 0
+                                          𝑥 +2         𝑦−4
+                                     𝟏      𝟐 + 𝟐| + 𝟐𝐥𝐧|𝒚 − 𝟒| = 𝑪
+                                       𝐥𝐧|𝒙                           is also a solution.
+                                     𝟐
+ •   Thus,
+                                   1       2 + 4 + ln 𝑦 − 4 = 𝐶
+            Solution 1:            4
+                                     ln 2x
+                                   1      2 + 2| + 2ln|𝑦 − 4| = 𝐶 and other solutions exist!
+            Solution 2:              ln|𝑥
+                                   2
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to DEs
+ Note on the solution to a DE
+                                               1        2 + 4 + ln y − 4 = C
+ •   Consider            Solution 1:             ln  2x
+                                               4
+                                                1       2 + 2| + 2ln |y − 4| = C
+                         Solution 2:              ln |x
+                                                2
+
+
+ • Working on solution 1:
+          1
+       → 2 ln 2x 2 + 4 + 2 ln 𝑦 − 4 = 𝐶                            (multiply 2 to both sides)
+          1
+       → 2 ln (2) x 2 + 2 + 2 ln 𝑦 − 4 = 𝐶                         (factor inside of ln of 1st term)
+          1
+       → 2 (ln 2 + ln|x 2 + 2|) + 2 ln 𝑦 − 4 = 𝐶                   (rewrite 1st term using ln rules)
+          1          1
+       → 2 ln 2 + 2 ln|x 2 + 2| + 2 ln 𝑦 − 4 = C                   (simplify 1st term)
+                                                                                   1
+ • This is equivalent to the original solution 1. But since the 1st term (2 ln 2 ) is a constant, this can be
+                                                               1
+   combined with the arbitrary constant C, yielding 2 ln x 2 + 2 + 2 ln y − 4 = C, which is the same as
+   the form of Solution 2.
+ • Thus, by some choice of C in solution 1, we can end up with the same solution 2.
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to DEs
+ Types of solutions to DEs
+ • Complete solution
+    o # of arbitrary constants = order of DE
+ • General solution
+    o contains at least one arbitrary constant
+ • Particular solution
+    o does not contain any arbitrary constants
+            𝑑2𝑦
+ E.g.            =4
+            𝑑𝑥 2
+              𝑑2𝑦                              𝑑𝑦
+            ‫𝑥𝑑 ׬‬2 = ‫ ׬‬4                           = 4𝑥 + 𝐶1           Be careful when integrating! Do not forget
+                                               𝑑𝑥
+              𝑑𝑦                                                      arbitrary constants! These are also
+            ‫ ׬ = 𝑥𝑑 ׬‬4𝑥 + 𝐶1                   𝑦 = 2𝑥 2 + 𝐶1 𝑥 + 𝐶2   included when integrating!
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to DEs
+ Types of solutions to DEs
+ • Complete solution
+    o # of arbitrary constants = order of DE
+ • General solution
+    o contains at least one arbitrary constant
+ • Particular solution
+    o does not contain any arbitrary constants
+            𝑑2𝑦
+ E.g.            =4
+            𝑑𝑥 2                               # arbitrary constants = 2, order of the original DE = 2
+            𝑦 = 2𝑥 2 + 𝐶1 𝑥 + 𝐶2               → Complete sol’n
+ Let 𝐶1 = 2
+                                               # arbitrary constants = 1, order of the original DE = 2
+            𝑦 = 2𝑥 2 + 2𝑥 + 𝐶2                 → General sol’n (*note: all complete sol’n are general sol’n)
+ Let 𝐶1 = 2, 𝐶2 = 3
+                                               No arbitrary constants
+            𝑦 = 2𝑥 2 + 2𝑥 + 3                  → Particular sol’n
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to DEs
+ • Values may be assigned to the arbitrary constants of a complete solution to obtain a general
+   or particular solution
+
+
+ • Given an nth ordered DE, n conditions are required to obtain a particular solution
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Initial and boundary conditions
+Initial value
+• One value of the independent variable is given
+E.g.
+                  t=0                                         𝑑2𝑦
+                                 Acceleration due to gravity = 2 = −10
+                                                              𝑑𝑡
+                                 If t = time & y = vertical displacement, then at t = 0, we know the ff:
+                        2
+                                 At t = 0, y = 2       dy/dt = 0
+Derive a relationship between time t and vertical displacement y.
+                                                                    At t = 0, we know that y = 2.
+                                                                    → C2 = 2
+
+
+At t = 0, we know that dy/dt = 0.                                   Particular solution!
+→ C1 = 0                                                            (we can check if it is correct by substituting
+                                                                    into the original DE)
+IE 40: Mathematical Methods for Industrial Engineers
+ Initial and boundary conditions
+ Boundary value
+ • Two or more values of independent variable are given
+ E.g.
+                                                       At x = 0, y = 1
+                                                       At x = 1, y = 3
+
+
+
+                                             At x = 0, y = 1.
+                                             → C2 = 1
+
+                                             At x = 1, y = 3.
+                                             → C1 = 4/3
+
+                                             Particular solution!
+                                             (we can check if it is correct by substituting into the original DE)
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+ 1. Answer the following given the DE:
+                                                       𝑤𝑑 2 𝑧 3       2
+                                                             +  𝑤 = 𝑧
+                                                       𝑑𝑤 2
+       a)   What is the DV and the IV?
+       b)   What is the type, order, and degree of the DE?
+       c)   Is the DE linear?
+       d)   Is the DE steady?
+
+
+              𝑑𝑦
+ 2. Solve:       =     𝑥 + 1 𝑒 −𝑥 𝑦 2
+              𝑑𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

@@ -1,0 +1,620 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                                Lecture 16:
+                                               First Order Linear DEs (FOLDE), Exact DEs
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                       Leonardo Espenilla, UP Diliman
+FOLDE
+
+        A method exists for quickly solving First-Order, Linear DEs (FOLDE).
+
+        First check if the DE can be rewritten into FOLDE Standard Form
+
+        FOLDE Standard form:                                         Function of
+                                                                       x alone
+
+                                                                     Function of
+                                                                       x alone
+
+        Generally, P(x) and Q(x) must be continuous functions over the interval of
+        interest. For IE 40, we will only be dealing with intervals of this case.
+
+        Once in this form, the solution is given by:
+
+                                                       where
+                                                          This is
+                                                        called the
+                                                       Integrating
+                                                          factor
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+FOLDE
+
+        Consider
+                                                             𝑑𝑦
+                                                                + 𝑦𝑃 𝑥 = 𝑄(𝑥)
+                                                             𝑑𝑥
+
+        Let 𝜙 𝑥 = 𝑒 ‫𝑥𝑑 𝑥 𝑃 ׬‬
+
+
+        Note that 𝜙 ′ (𝑥) = 𝑃 𝑥 𝑒 ‫𝑥 𝜙)𝑥(𝑃 = 𝑥𝑑 𝑥 𝑃 ׬‬
+
+        When 𝜙 𝑥 is multiplied to both sides of the DE, we get:
+
+                                                       𝑑𝑦
+                                                          𝜙 𝑥 + 𝑦𝑃 𝑥 𝜙 𝑥 = 𝑄(𝑥)𝜙 𝑥
+                                                       𝑑𝑥
+
+        But since 𝜙 ′ (𝑥) = 𝑃(𝑥)𝜙 𝑥 ,
+
+                                                        𝑑𝑦
+                                                           𝜙 𝑥 + 𝑦𝜙′ 𝑥 = 𝑄(𝑥)𝜙 𝑥
+                                                        𝑑𝑥
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                 Leonardo Espenilla, UP Diliman
+FOLDE
+
+                                                       𝑑𝑦
+                                                          𝜙 𝑥 + 𝑦𝜙′ 𝑥 = 𝑄(𝑥)𝜙 𝑥
+                                                       𝑑𝑥
+
+        But recognize that the left side is the same as
+                                  𝑑                     𝑑𝑦
+                                       𝑦𝜙 𝑥 = 𝑦𝜙′ 𝑥 +      𝜙 𝑥
+                                 𝑑𝑥                     𝑑𝑥
+
+        Thus,
+                                                         𝑑
+                                                            𝑦𝜙 𝑥    = 𝑄(𝑥)𝜙 𝑥
+                                                         𝑑𝑥
+
+        Integrating with respect to x,
+                                                         𝑦𝜙 𝑥   = න 𝑄(𝑥)𝜙 𝑥 𝑑𝑥
+
+                                                                   or             *note: FOLDE is not
+                                                            1                     applicable when the IF is
+                                                        𝑦=         න 𝑄(𝑥)𝜙 𝑥 𝑑𝑥
+                                                           𝜙 𝑥                    zero. In such cases, other
+                                                                                  methods must be used
+IE 40: Mathematical Methods for Industrial Engineers                                             Leonardo Espenilla, UP Diliman
+FOLDE
+
+        Procedure:
+        1. Check if in FOLDE Standard Form:
+
+
+
+
+        2. Find the Integrating Factor Φ
+
+
+
+
+        3. Integrate
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+FOLDE
+
+        Example 1:
+                                                           ;𝒙 > 𝟏
+
+        1. Check if in standard form
+                           𝑑𝑦
+                              + 𝑦𝑃 𝑥 = 𝑄(𝑥)
+                           𝑑𝑥
+                                𝑑𝑦
+                           𝑥𝑙𝑛𝑥 𝑑𝑥 + 𝑦 − 𝑙𝑛𝑥 = 0
+                           𝑑𝑦     𝑦     −1
+                              +       +     =0
+                           𝑑𝑥   𝑥𝑙𝑛𝑥     𝑥
+                           𝑑𝑦         1      1
+                              +𝑦           =
+                           𝑑𝑥       𝑥𝑙𝑛𝑥     𝑥
+                                     1
+                           𝑃 𝑥 = 𝑥𝑙𝑛𝑥          𝑄 𝑥 = 1/𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                Leonardo Espenilla, UP Diliman
+FOLDE
+
+        Example 1:
+                                                                                           ;𝒙 > 𝟏
+
+        2. Find the Integrating Factor Φ
+                                              1
+                           𝑃 𝑥 = 𝑥𝑙𝑛𝑥                         𝑄 𝑥 = 1/𝑥
+
+                                                                     1
+                                              ‫𝑥𝑑 𝑥 𝑃 ׬‬             ‫𝑥𝑑𝑥𝑛𝑙𝑥׬‬
+                           Φ x =e                             =𝑒
+                                                                      1
+                           Let u = ln x                        du = 𝑥 𝑑𝑥
+                                                        1
+                                                       ‫𝑢𝑑𝑢׬‬
+                           Φ x               =𝑒
+                                              = 𝑒 ln 𝑢
+                                              = 𝑢
+                                              = 𝑙𝑛𝑥
+                                              = 𝑙𝑛𝑥            (can remove absolute value symbol since result is
+                                                               always positive over the interval 𝑥 > 1)
+        *note: if sign cannot be determined, the absolute value must be retained
+
+IE 40: Mathematical Methods for Industrial Engineers                                                      Leonardo Espenilla, UP Diliman
+FOLDE
+
+        Example 1:
+                                                                        ;𝒙 > 𝟏
+
+        3. Integrate
+                                                                          Φ x = 𝑙𝑛𝑥
+
+                                                        1
+                           𝑦𝑙𝑛𝑥 = ‫ 𝑥𝑑 𝑥 𝑥𝑛𝑙 ׬‬+ 𝐶
+                                                            1
+                           Evaluating ‫ 𝑥𝑑 𝑥 𝑥𝑛𝑙 ׬‬+ 𝐶:
+                                                                1
+                                              Let u = ln x, du = 𝑥 𝑑𝑥
+                                              = ‫𝑢𝑑𝑢 ׬‬
+                                                   𝑢2
+                                              = 2
+                                                   (𝑙𝑛𝑥)2
+                                              =       2
+                                                  𝑙𝑛𝑥 2
+                           → 𝑦𝑙𝑛𝑥 −                     =𝐶
+                                                    2
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+FOLDE
+
+        A note on solving the FOLDE Integrating Factor (IF)
+        Technically, there is an arbitrary constant that is added when taking the integral
+                                            𝜙 𝑥 = 𝑒 ‫𝑥𝑑 𝑥 𝑃 ׬‬
+        E.g.
+                                   1
+                                  ‫𝑢𝑑𝑢׬‬
+        Φ x                =𝑒
+                           = 𝑒 ln 𝑢 +𝐶
+                           = 𝑒 ln 𝑢 𝑒 𝐶
+                           = 𝑢 𝑒𝐶
+                           =𝐾𝑢                         (letting K = eC for simplicity since C is arbitrary)
+                           = 𝐾 𝑙𝑛𝑥
+                           = 𝐾(𝑙𝑛𝑥)
+        Since the IF is multiplied to both sides of the DE when solving and IF cannot be
+        zero, K (or the expression containing C) in the IF can always be omitted0
+        Φ x                = 𝑙𝑛𝑥
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                   Leonardo Espenilla, UP Diliman
+FOLDE
+
+        Example 2:
+                                                                   𝑦
+                                                       𝑦 ′ = 3𝑥 2 − ; 𝑦 1 = 5
+                                                                   𝑥
+
+        We are given a DE and an initial condition at x = 1, y = 5.
+
+                                                           𝑑𝑦     2
+                                                                     𝑦
+                                                              = 3𝑥 −
+                                                           𝑑𝑥        𝑥
+
+                                                                  𝑦
+                                                                  2
+                                                         𝑑𝑦 = 3𝑥 − 𝑑𝑥
+                                                                  𝑥
+
+        In General Form (Mdx +Ndy = 0),
+
+                                                        𝑦
+                                                          − 3𝑥 2 𝑑𝑥 + 𝑑𝑦 = 0
+                                                        𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+FOLDE
+
+                                                          𝑦
+                                                            − 3𝑥 2 𝑑𝑥 + 𝑑𝑦 = 0; 𝑥 > 0
+                                                          𝑥
+        Test for VS:
+                           𝑀 𝑥, 𝑦 = 𝑃 𝑥 𝑄 𝑦 → Cannot factor into fxns of x and y only
+                           𝑁 𝑥, 𝑦 = 𝑅 𝑥 𝑆 𝑦 →𝑁 𝑥, 𝑦 = (1)(1)
+                           Not VS!
+
+
+        Test for FOLDE:
+                           𝑑𝑦
+                              + 𝑦𝑃 𝑥               = 𝑄(𝑥)
+                           𝑑𝑥
+                                                          𝑑𝑦         𝑦
+                           From original DE, 𝑑𝑥 = 3𝑥 2 − 𝑥
+                           𝑑𝑦     1
+                              + 𝑦                = 3𝑥 2
+                           𝑑𝑥     𝑥
+                           FOLDE!
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                    Leonardo Espenilla, UP Diliman
+FOLDE
+
+        𝑑𝑦    1
+           +𝑦   = 3𝑥 2
+        𝑑𝑥    𝑥
+        Let 𝜙 𝑥 = 𝑒 ‫𝑥𝑑 𝑥 𝑃 ׬‬
+                                     1
+                                   ‫𝑥𝑑𝑥׬‬
+                           =𝑒
+                           = 𝑒 ln 𝑥
+                           = 𝑥
+                           =𝑥                 (since problem specifies x > 0)
+
+
+        Plugging in 𝜙 𝑥 ,                                    At x = 1, y =5:
+                                                                        3
+        𝑦𝑥 = න 𝑥 3𝑥 2 𝑑𝑥                                      5 1 − =𝐶
+                                                                        4
+             3𝑥 4                                            → 𝐶 = 17/4
+        𝑦𝑥 =      +𝐶
+              4                                                   3𝑥 4 17
+             3𝑥 4                                            𝑦𝑥 −     =
+        𝑦𝑥 −      =𝐶                                               4    4
+              4
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Suppose we have a function 𝑧 of two variables
+
+                                                                    𝑧 = 𝐹 𝑥, 𝑦
+
+        The value of 𝐹 can change due to either changes in 𝑥, changes in 𝑦, or changes in
+        both 𝑥 and 𝑦
+
+        Let Δ represent “change in value”. Then the change in the value of 𝐹 is given by:
+
+                                                         Δ𝐹 = 𝐹 𝑥 + Δ𝑥, 𝑦 + Δ𝑦 − 𝐹(𝑥, 𝑦)
+
+
+        Separating the effects of changes in due to each variable 𝑥 and 𝑦,
+
+                     Δ𝐹 = 𝐹 𝑥 + Δ𝑥, 𝑦 + Δ𝑦 − 𝐹 𝑥, 𝑦 + Δ𝑦                         + (𝐹 𝑥, 𝑦 + Δ𝑦 − 𝐹 𝑥, 𝑦 )
+
+
+                                                       due to changes in 𝑥           due to changes in 𝑦
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                  Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Suppose the change Δ is very small. Then we will use 𝑑 instead to refer to this very
+        small change or differential
+
+        Thus,
+                     𝑑𝐹 = 𝐹 𝑥 + 𝑑𝑥, 𝑦 + 𝑑𝑦 − 𝐹 𝑥, 𝑦 + 𝑑𝑦                  + (𝐹 𝑥, 𝑦 + 𝑑𝑦 − 𝐹 𝑥, 𝑦 )
+
+
+                                          due to small changes in 𝑥         due to small changes in 𝑦
+
+
+        From single-variable calculus, each part of the righthand side can be approximated
+        using the ff. partial derivatives:
+
+                                                                                  𝜕𝐹
+                                                𝐹 𝑥 + 𝑑𝑥, 𝑦 + 𝑑𝑦 − 𝐹 𝑥, 𝑦 + 𝑑𝑦 =     𝑑𝑥
+                                                                                  𝜕𝑥
+                                                                             𝜕𝐹
+                                                     𝐹 𝑥, 𝑦 + 𝑑𝑦 − 𝐹 𝑥, 𝑦 =     𝑑𝑦
+                                                                             𝜕𝑦
+        Thus,
+                                                               𝜕𝐹      𝜕𝐹
+                                                          𝑑𝐹 =    𝑑𝑥 +    𝑑𝑦
+                                                               𝜕𝑥      𝜕𝑦
+
+IE 40: Mathematical Methods for Industrial Engineers                                             Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Total differential formula:
+                                                              𝜕𝐹      𝜕𝐹
+                                                       𝑑𝐹 =      𝑑𝑥 +    𝑑𝑦
+                                                              𝜕𝑥      𝜕𝑦
+
+
+        When 𝐹 𝑥, 𝑦 = 𝐶 where 𝐶 is some constant,
+                                                              𝑑𝐹 = 0
+
+
+        And consequently,
+                                                       𝜕𝐹      𝜕𝐹
+                                                          𝑑𝑥 +    𝑑𝑦 = 0
+                                                       𝜕𝑥      𝜕𝑦
+
+
+        A DE in general form (𝑀𝑑𝑥 + 𝑁𝑑𝑦 = 0) where its lefthand side is the total
+        differential of some function 𝐹 𝑥, 𝑦 is an exact DE, or equivalently,
+                                                      𝜕𝐹
+                                           𝑀 𝑥, 𝑦 =
+                                                      𝜕𝑥
+                                                      𝜕𝐹
+                                           𝑁 𝑥, 𝑦 =
+                                                      𝜕𝑦
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Recall the general form of a DE,
+
+                                                       𝑀 𝑥, 𝑦 𝑑𝑥 + 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+
+
+        If the lefthand side can be rewritten as a total differential of some function
+        𝐹 𝑥, 𝑦 , then
+                                             𝜕𝐹                   𝜕𝐹
+                                  𝑀 𝑥, 𝑦 =       and 𝑁 𝑥, 𝑦 =
+                                             𝜕𝑥                   𝜕𝑦
+        Resulting in,
+                                                          𝜕𝐹      𝜕𝐹
+                                                             𝑑𝑥 +    𝑑𝑦 = 0
+                                                          𝜕𝑥      𝜕𝑦
+
+
+        and the corresponding solution
+                                                              𝐹 𝑥, 𝑦 = 𝐶
+
+
+        Such DEs are called exact differential equations
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        However, it difficult to determine if a DE is exact and follows
+
+                                                                  𝜕𝐹              𝜕𝐹
+                                                       𝑀 𝑥, 𝑦 =      and 𝑁 𝑥, 𝑦 =
+                                                                  𝜕𝑥              𝜕𝑦
+
+
+        when 𝐹(𝑥, 𝑦) is not yet known.
+
+
+        Instead, use the ff. test for exactness:
+
+
+                           A DE is said to be exact if the ff. equation is true:
+
+
+
+                            *note: the order of the partial derivatives in the denominator matters
+
+                             𝜕2 𝐹   𝜕 𝜕𝐹                    𝜕2 𝐹   𝜕 𝜕𝐹
+                                  =                    and 𝜕𝑦𝜕𝑥 = 𝜕𝑦 𝜕𝑥
+                            𝜕𝑥𝜕𝑦    𝜕𝑥 𝜕𝑦
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                       Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+
+        Procedure:
+        1. Check if in general form
+                                                       𝜕𝑁   𝜕𝑀
+        2. Check if exact DE                              =
+                                                       𝜕𝑥   𝜕𝑦
+        3. Integrate DE to get F(x, y) = C
+                  •      3 methods for solving for F(x,y)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers             Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+
+        For solving F(x,y),
+
+
+        METHOD 1: work simultaneously on M(x, y) and N(x, y)
+          • Integrate M(x, y)dx to get: F + some arbitrary g(y)
+          • Integrate N(x, y)dy to get: F + some arbitrary h(x)
+          • Equate F + g(y) to F + h(x) to solve for g(y) & h(x)
+          • Plug-in to either F + g(y) or F + h(x) to get solution
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                 Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Example:
+
+
+
+        1. Check if in general form
+                   M(x, y) = x3 – 2xy + x
+                   N(x, y) = -x2 – 1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Example:
+
+
+                                                   𝜕𝑁   𝜕𝑀
+        2. Check if exact DE                          =
+                                                   𝜕𝑥   𝜕𝑦
+                           M(x, y) = x3 – 2xy + x
+                           N(x, y) = -x2 – 1
+
+                            𝜕𝑀
+                               = -2x
+                            𝜕𝑦
+                            𝜕𝑁
+                               = -2x
+                            𝜕𝑥
+                           → Exact DE!
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers         Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Example:
+
+
+
+        3. Integrate DE to get F(x, y) = C
+                           𝜕𝐹                𝜕𝐹
+                              = 𝑀 𝑥, 𝑦 𝑑𝑥  =    = 𝑁 𝑥, 𝑦 𝑑𝑦
+                           𝜕𝑥                𝜕𝑦
+                                   𝑥4     2    𝑥2
+                           ‫ = 𝑥𝑑𝑀 ׬‬4 − 𝑥 𝑦 + 2 + 𝑔 𝑦 = 𝐹 𝑥, 𝑦
+                           ‫׬‬ 𝑁𝑑𝑦 = −𝑥 2 𝑦 − 𝑦 + ℎ 𝑥 = 𝐹 𝑥, 𝑦
+
+                           𝑥4   2   𝑥2
+                              −𝑥 𝑦+ 2 +𝑔 𝑦                  = −𝑥 2 𝑦 − 𝑦 + ℎ 𝑥
+                           4
+                           → 𝑔 𝑦 = −𝑦
+                                                𝑥4     𝑥2
+                           →ℎ 𝑥 = 4 + 2
+
+                                                 𝑥4 2  𝑥2
+                           → 𝐹 𝑥, 𝑦             = −𝑥 𝑦+ −𝑦=𝐶
+                                                 4     2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+
+        For solving F(x,y),
+
+
+        METHOD 2: work on M(x, y) (used if N(x, y) is complex to integrate)
+        •       Integrate M(x, y)dx to get F + g(y)
+        •       Derive F + g(y) wrt y to get ∂F/∂y + g’(y)
+        •       Equate ∂F/∂y + g’(y) to N(x, y) to get g‘(y)
+        •       Integrate g’(y)dy to get g(y)
+        •       Plug-in to F + g(y) to get solution F(x, y) = C
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Example (cont.):
+
+
+
+        3. Integrate DE
+                                    𝑥4    2   𝑥2
+                           ‫ = 𝑥𝑑𝑀 ׬‬4 − 𝑥 𝑦 + 2 + 𝑔 𝑦
+                                       𝑥4   2    𝑥2
+                           → 𝐹 𝑥, 𝑦 = 4 − 𝑥 𝑦 + 2 + 𝑔 𝑦
+
+                                                𝜕𝐹
+                           𝑁 𝑥, 𝑦 = 𝜕𝑦 = −𝑥 2 + 𝑔′ 𝑦 = −𝑥 2 − 1
+                           → 𝑔′ 𝑦 = −1
+
+                           ‫𝑔 ׬‬′ (𝑦)𝑑𝑦 = −𝑦 + 𝐶 = 𝑔(𝑦)
+                                                  𝑥4  2   𝑥2
+                           → 𝐹 𝑥, 𝑦             = 4 −𝑥 𝑦+ 2 −𝑦=𝐶
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers               Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+
+        For solving F(x,y),
+
+
+        METHOD 3: work on N(x, y) (used if M(x, y) is complex to integrate)
+        •       Integrate N(x, y)dx to get F + h(x)
+        •       Derive F + h(x) wrt x to get ∂F/∂x + h’(x)
+        •       Equate ∂F/∂x + h’(x) to M(x, y) to get h‘(x)
+        •       Integrate h’(x)dy to get h(x)
+        •       Plug-in to F + h(x) to get solution F(x, y) = C
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Exact differential equations
+
+        Example (cont.):
+
+
+
+        3. Integrate DE
+                  ‫ = 𝑦𝑑𝑁 ׬‬−𝑥 2 𝑦 − 𝑦 + ℎ 𝑥
+                  → 𝐹 𝑥, 𝑦 = −𝑥 2 𝑦 − 𝑦 + ℎ 𝑥
+
+                                                 𝜕𝐹
+                           𝑀 𝑥, 𝑦 = 𝜕𝑥 = −2𝑥𝑦 + ℎ′(𝑥) = 𝑥 3 − 2𝑥𝑦 + 𝑥
+                           → ℎ′ 𝑥 = 𝑥 3 + 𝑥
+
+                                                       𝑥4   𝑥2
+                           ‫ ׬‬ℎ′ (𝑥)𝑑𝑥 = 4 + 2 + 𝐶 = ℎ(𝑥)
+                                                  𝑥4  2   𝑥2
+                           → 𝐹 𝑥, 𝑦             = 4 −𝑥 𝑦+ 2 −𝑦=𝐶
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                    Leonardo Espenilla, UP Diliman
+Try this on your own!
+
+        Solve the ff. DEs using FOLDE:
+        1. − θ + rtanθ dθ + dr = 0
+        2.       2y 4 + xy dx − 6x 2 dy = 0
+
+
+
+        Solve the ff. exact DEs:
+                dy ex y+1 +y2
+        3.     − =
+                dx   2xy+ex
+
+        4. 3x xy − 2 dx +(x 3 −2y)dy = 0
+        5. x x 2 + y 2 + x dx + x(xy)dy = 0
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

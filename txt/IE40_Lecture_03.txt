@@ -1,0 +1,466 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 3:
+Solving Systems of Linear Equations:
+Matrix Inversion, LU Decomposition
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Find the inverse of a square matrix using elementary row
+   operations and the augmented matrix method ([A∣I]).
+ • Solve a system of linear equations by using the inverse matrix
+   method and LU decomposition.
+ • Understand the conditions required for a matrix to be invertible
+   and be able to choose the appropriate method (inverse matrix vs.
+   LU decomposition) for solving a given system of linear equations.
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Recall: Elementary Row Operations and GJRM
+ Elementary Row Operations
+ 1. Multiply a row by a nonzero scalar
+ 2. Add/subtract a multiple of row to/from another row
+ 3. Swap two rows
+
+ These operations allow us to transform a matrix without changing the solution of the
+ corresponding system
+
+ Gauss-Jordan Reduction Method
+ Goal: Reduce a matrix to RREF using elementary row operations
+
+ Example:
+  1 2 5   1 0 𝑥
+      ฬ →    ฬ
+  3 −1 4  0 1 𝑦
+
+ If we use GJRM to turn a matrix into 𝐼, what happens to whatever we put beside it?
+
+IE 40: Mathematical Methods for Industrial Engineers
+Inverse Matrices
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse matrices
+Given a matrix A, if there exists a matrix A-1 such that:
+                                                                              *note: only square matrices
+                                                       AA-1 = I or I = A-1A   can have an inverse, and the
+                                                                              inverse is also square
+then it is called the inverse of A
+
+And if A-1 exists, A is considered invertible/non-singular
+
+Question: Can we find a matrix that is non-invertible/singular?
+Rule: A square matrix 𝐴 is non-invertible/singular if there exists a non-zero vector 𝒙 ≠ 𝟎 such that: 𝐴𝑥 = 0
+Example:
+                                               1 2 −2         0
+                                                           =
+                                               2 4 1          0
+                      −2
+Since a non-zero 𝑥 =        gives 𝐴𝑥 = 0, the matrix 𝐴 is non-invertible.
+                       1
+Why? If 𝐴−1 existed, multiplying 𝐴𝑥 = 0 by 𝐴−1 would force 𝑥 to be zero. Since 𝑥 is already non-zero, an
+inverse cannot exist.
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse matrices and Inverse Method
+ Example:
+ I am thinking of three numbers. The sum of the first and second numbers is 4. The sum of the
+ second and third numbers is 6. The sum of all three numbers is 9. What are the numbers I am
+ thinking of?
+
+ Solution:
+ Let a, b, and c, be the first, second, and third numbers, respectively.
+     𝑎 + 𝑏 =4                             1 1 0 𝑎          4
+     𝑏 + 𝑐 =6          →                  0 1 1 𝑏 = 6
+     𝑎 +𝑏+𝑐 =9                            1 1 1 𝑐          9
+
+ Procedure:                                                           Proof:
+ To solve a system of equations using the inverse method,                       𝐴𝑥 = 𝑏
+ • Transform to matrix form 𝐴𝑥 = 𝑏                                         𝐴−1 𝐴𝑥 = 𝐴−1 𝑏
+ • Get the inverse 𝐴−1                                                         𝐼𝑥 = 𝐴−1 𝑏
+ • Get the product of 𝐴−1 𝑏 to solve for 𝑥                                      𝑥 = 𝐴−1 𝑏
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse matrices
+                                                          1 1 0
+                                                       𝐴= 0 1 1
+                                                          1 1 1
+  1 1 0 𝑟             𝑠    𝑡   1         0 0
+  0 1 1 𝑢             𝑣    𝑤 = 0         1 0           (recall: AA-1 = I)
+  1 1 1 𝑥             𝑦    𝑧   0         0 1
+
+ From matrix multiplication, we know that:
+      1 1 0 𝑟           1              1 1 0 𝑠   0                                      1 1 0 𝑡   0
+      0 1 1 𝑢 = 0                      0 1 1 𝑣 = 1                                      0 1 1 𝑤 = 0
+      1 1 1 𝑥           0              1 1 1 𝑦   0                                      1 1 1 𝑧   1
+    (matrix equation for the first              (matrix equation for the second     (matrix equation for the third
+   column of the resulting matrix)               column of the resulting matrix)   column of the resulting matrix)
+
+     In general, solving for the inverse of some matrix A of size n x n is equivalent to solving n
+   systems of n equations with n unknowns (we will not prove it anymore but it turns out that the
+                        same A-1 here will also satisfy the equation A-1A = I)
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse matrices
+             1 1 0 𝑟   1                               1   1 0 𝑠   0         1   1 0 𝑡   0
+             0 1 1 𝑢 = 0                               0   1 1 𝑣 = 1         0   1 1 𝑤 = 0
+             1 1 1 𝑥   0                               1   1 1 𝑦   0         1   1 1 𝑧   1
+
+ Or equivalently…
+                1 1              0 1                       1 1 0 0           1   1 0 0
+                0 1              1อ 0         and          0 1 1อ 1    and   0   1 1อ 0
+                1 1              1 0                       1 1 1 0           1   1 1 1
+
+ Since both systems use the same A matrix, we can solve them at the same time by creating an
+ augmented matrix A|I.
+                                     1 1 0 1 0 0
+                                     0 1 1อ 0 1 0
+                                     1 1 1 0 0 1
+
+ And let’s solve using GJRM
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse matrices
+  1 1 0 1 0              0                                                 1 1   0 1    0 0
+  0 1 1อ 0 1             0                     𝑅3∗ = 𝑅3 − 𝑅1               0 1   1อ 0   1 0
+  1 1 1 0 0              1                                                 1 1   1 0    0 1
+                                                                                 𝑨|𝑰
+  1 1 0 1 0                  0
+  0 1 1อ 0 1                 0                 𝑅2∗ = 𝑅2 − 𝑅3           1   0 0 0 −1         1
+  0 0 1 −1 0                 1                                         0   1 0อ 1   1       −1
+                                                                       0   0 1 −1 0         1
+  1 1 0 1 0                  0                                                𝑰|𝑨−𝟏
+  0 1 0อ 1 1                 −1                𝑅1∗ = 𝑅1 − 𝑅2
+  0 0 1 −1 0                 1                                 Verifying…
+                                                                1 1 0 0 −1 1     1 0 0
+  1 0 0 0 −1                     1                              0 1 1 1   1 −1 = 0 1 0
+  0 1 0อ 1 1                     −1                             1 1 1 −1 0   1   0 0 1
+  0 0 1 −1 0                     1
+                                                               *note: 𝑨−𝟏 exists iff 𝑨 is invertible
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse Method Procedure
+ Example:
+ I am thinking of three numbers. The sum of the first and second numbers is 4. The sume of the
+ second and third numbers is 6. The sum of all three numbers is 9. What are the numbers I am
+ thinking of?
+
+ Solution:
+  1 1 0 𝑎   4            0 −1                          1
+  0 1 1 𝑏 = 6 and 𝐴−1 = 1   1                          −1
+  1 1 1 𝑐   9           −1 0                           1
+
+ Since we already solved the inverse, we can now solve for 𝑥 = 𝐴−1 𝑏
+                                 𝑎      0 −1 1 4             3
+                                  𝑏 = 1      1 −1 6 = 1
+                                  𝑐    −1 0       1 9        5
+
+ Hence 𝒂 = 𝟑, 𝒃 = 𝟏, 𝒄 = 𝟓
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Inverse matrices
+ Question: If a matrix is invertible, is its transpose also invertible?
+
+                          YES! If A is invertible, AT is also invertible.
+ The inverse of a transpose equals the transpose of the inverse: (AT)-1 = (A-1)T
+
+
+ Question: Let A and B be invertible matrices and AB is well-defined. Determine C = (AB)-1.
+
+ To determine C, we only need to reverse the multiplication order and invert each matrix:
+                                        (AB)-1 = B-1A-1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+LU Factorization
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Any square matrix A with nonzero determinant may be decomposed into the product of a
+ lower triangular matrix L and upper triangular matrix U.
+
+ When all elements of the principal diagonal of U are set to 1, L and U are unique
+
+                                                          A = LU             9 equations, 9 unknowns
+
+                                   𝑎11     𝑎12     𝑎13   𝑙11   0     0     1 𝑢12   𝑢13
+                                   𝑎21     𝑎22     𝑎23 = 𝑙21   𝑙22   0     0 1     𝑢23
+                                   𝑎31     𝑎32     𝑎33   𝑙31   𝑙32   𝑙33   0 0      1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13      2                𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23      4      =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1      3      5
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13                       𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1
+
+
+ 𝑎11 = (𝑙11)(1) + (0)(0) + (0)(0)
+                 → 𝑙11 = 𝑎11
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13                       𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1
+
+
+ 𝑎21 = (𝑙21)(1) + (𝑙22)(0) + (0)(0)
+                 → 𝑙21 = 𝑎21
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13                       𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1
+
+
+ 𝑎31 = (𝑙31)(1) + 0 + 0
+        → 𝑙31 = 𝑎31
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13        2              𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1
+
+
+ 𝑎12 = (𝑙11)(𝑢12) + (0)(1) + (0)(0)
+  → 𝑎12 = 𝑙11𝑢12
+           𝑎
+  → 𝑢12 = 12
+               𝑙11
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13        2              𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1
+
+
+ 𝑎13 = (𝑙11)(𝑢13)
+          𝑎
+ → 𝑢13 = 13
+               𝑙11
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13        2              𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1        3
+
+
+ 𝑎22 = (𝑙21)(𝑢12) + (𝑙22)(1) + (0)(0)
+  → 𝑙22 = 𝑎22 − 𝑙21𝑢12
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13        2              𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23             =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1        3
+
+
+ 𝑎32 = 𝑙31𝑢12 + 𝑙32
+ → 𝑙32 = 𝑎32 – 𝑙31𝑢12
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12      𝑎13       2              𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22      𝑎23       4    =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32      𝑎33                      𝑙31   𝑙32   𝑙33   0 0      1
+
+          1        3
+
+
+ 𝑎23 = 𝑙21𝑢13 + 𝑙22𝑢23
+          𝑎 –𝑙 𝑢
+ → 𝑢23 = 23 21 13
+                   𝑙22
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:
+
+ Let’s solve for the unknowns going through the equations in the original matrix from top to
+ bottom and left to right
+
+        𝑎11     𝑎12     𝑎13        2              𝑙11   0     0     1 𝑢12   𝑢13
+        𝑎21     𝑎22     𝑎23        4    =         𝑙21   𝑙22   0     0 1     𝑢23
+        𝑎31     𝑎32     𝑎33                       𝑙31   𝑙32   𝑙33   0 0      1
+
+          1        3      5
+
+
+ 𝑎33 = 𝑙31𝑢13 + 𝑙32𝑢23 + 𝑙33
+ → 𝑙33 = 𝑎33 – 𝑙31𝑢13 – 𝑙32𝑢23
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ LU Factorization
+ Procedure:                                                                    List of all equations:
+ Let’s solve for the unknowns going through the equations in the                         𝑙11 = 𝑎11
+ original matrix from top to bottom and left to right
+                                                                                         𝑙21 = 𝑎21
+       𝑎11 𝑎12 𝑎13         2         𝑙11 0        0 1 𝑢12 𝑢13
+       𝑎21 𝑎22 𝑎23         4   =     𝑙21 𝑙22 0 0 1 𝑢23                                   𝑙31 = 𝑎31
+       𝑎31 𝑎32 𝑎33                   𝑙31 𝑙32 𝑙33 0 0        1                                    𝑎12
+                                                                                         𝑢12 =
+                                                                                                 𝑙11
+          1        3      5
+                                                         𝑎12                                     𝑎13
+                                                                                         𝑢13 =
+                                                       1          𝑎13 /𝑙11                       𝑙11
+   𝑎11             0                        0            𝑙11
+ = 𝑎21        𝑎22 − 𝑙21 𝑢12                 0                   𝑎23 – 𝑙21𝑢13         𝑙22 = 𝑎22 − 𝑙21𝑢12
+   𝑎31        𝑎32 − 𝑙31 𝑢12       𝑎33 – 𝑙31𝑢13 – 𝑙32𝑢23 0   1
+                                                                     𝑙22             𝑙32 = 𝑎32 – 𝑙31𝑢12
+                                                        0   0         1
+                                                                                             𝑎23 – 𝑙21𝑢13
+                                                                                     𝑢23 =
+ Next session, we will learn how to use LU Factorization in                                       𝑙22
+ solving systems of linear equations!                                            𝑙33 = 𝑎33 – 𝑙31𝑢13 – 𝑙32𝑢23
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+
+ 1. Use Gauss-Jordan to determine A-1
+       1     1    0
+ A = −2 −1 0
+       0     1 −1
+                                  2
+ 2. From #2, suppose Ax = b = −2 . Use A-1 to determine x.
+                                  1
+ 3. Let A, B, and C be invertible matrices and ABC is well-defined. Show that:
+                                                       (ABC)-1 = C-1B-1A-1
+ 4. Decompose each matrix into an LU matrix.
+                                    2 1 1
+           2 1
+        a)                      b) −4 2 6
+           8 7
+                                   10 3 −5
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

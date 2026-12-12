@@ -1,0 +1,453 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 19:
+Homogeneous vs. non-homogeneous higher-order
+linear DEs, solving homogenous DEs (Roots)
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Determine the roots of the auxiliary equation of a homogeneous
+   linear DE with constant coefficients.
+ • Construct the complementary solution based on the roots
+   obtained.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Solution to Linear Differential
+Equations
+
+IE 40: Mathematical Methods for Industrial Engineers
+ (recap) First-order DEs
+Techniques for solving first-order Des
+• Variable separable
+• FOLDE
+• Exact
+• Integrating Factor (2 cases)
+• SHODE (reducible to First-order)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Linear DEs with constant coefficients
+General Form:
+                                𝑑𝑛 𝑦     𝑑 𝑛−1 𝑦         𝑑2 𝑦    𝑑𝑦
+                              𝑎𝑛 𝑛 + 𝑎𝑛−1 𝑛−1 + ⋯ + 𝑎2 2 + 𝑎1       + 𝑎0𝑦 = 𝑓(𝑥)
+                                𝑑𝑥       𝑑𝑥              𝑑𝑥      𝑑𝑥
+                                           𝑤ℎ𝑒𝑟𝑒 𝑎𝑘 𝑎𝑟𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠
+Three important characteristics
+• Higher-order (It can contain second, third, or higher derivatives.)
+• Linear (The dependent variable and its derivatives appear only to the first power.)
+• Constant coefficients where 𝑎0 , 𝑎1 , … , 𝑎𝑛 are constants, not functions of 𝑥
+Simple comparison table
+ Equation                          Linear?             Constant coefficients?
+    𝑦 ′′ + 3𝑦 ′ + 2𝑦 = 0           Yes                 Yes
+   𝑥𝑦 ′′ + 3𝑦 ′ + 2𝑦 = 0           Yes                 No
+          𝑦 ′′ + 3𝑦𝑦′              No                  Not applicable
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Linear DEs with constant coefficients
+General Form:
+                                𝑑𝑛 𝑦     𝑑 𝑛−1 𝑦         𝑑2 𝑦    𝑑𝑦
+                              𝑎𝑛 𝑛 + 𝑎𝑛−1 𝑛−1 + ⋯ + 𝑎2 2 + 𝑎1       + 𝑎0𝑦 = 𝑓(𝑥)
+                                𝑑𝑥       𝑑𝑥              𝑑𝑥      𝑑𝑥
+                                           𝑤ℎ𝑒𝑟𝑒 𝑎𝑘 𝑎𝑟𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠
+Example:
+                                             𝑑4𝑦   𝑑3𝑦 𝑑2 𝑦  𝑑𝑦
+                                            3 4 − 2 3 + 2 − 7 − 2𝑦 = 𝑥 2
+                                             𝑑𝑥    𝑑𝑥  𝑑𝑥    𝑑𝑥
+• May handle higher-order derivatives
+• Linear (degree of dependent variable and its derivative <= 1)
+• Constant coefficients (CCs)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Linear DEs with constant coefficients
+General Form:
+                         𝑑𝑛 𝑦     𝑑 𝑛−1 𝑦         𝑑2 𝑦    𝑑𝑦
+                       𝑎𝑛 𝑛 + 𝑎𝑛−1 𝑛−1 + ⋯ + 𝑎2 2 + 𝑎1       + 𝑎0𝑦 = 𝑓(𝑥)
+                         𝑑𝑥       𝑑𝑥             𝑑𝑥       𝑑𝑥
+                                    𝑤ℎ𝑒𝑟𝑒 𝑎𝑘 𝑎𝑟𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠
+
+
+The homogeneity of an LDE is based on the value of f(x)
+• If f(x) = 0, the DE is homogeneous
+• If f(x) ≠ 0, the DE is non-homogeneous
+
+            𝑑3𝑦      𝑑2𝑦    𝑑𝑦                                           𝑑4𝑦   𝑑3𝑦 𝑑2 𝑦  𝑑𝑦
+                 + 2      −    +𝑦 =0                                    3 4 − 2 3 + 2 − 7 − 2𝑦 = 𝑥 2
+            𝑑𝑥 3     𝑑𝑥 2   𝑑𝑥                                           𝑑𝑥    𝑑𝑥  𝑑𝑥    𝑑𝑥
+
+            homogeneous LDE w/ CC                                       Non-homogeneous LDE w/ CC
+Look at the right-hand side of the equation. If it is zero, we call the equation homogeneous. If there is a nonzero function on
+the right-hand side, it is non-homogeneous.
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solution to DEs
+Example:
+           𝑦 ′′ + 3𝑦 ′ + 2𝑦 = 0                        𝑦 ′′ + 3𝑦 ′ + 2𝑦 = sin 𝑥
+           homogeneous LDE w/ CC                       Non-homogeneous LDE w/ CC
+Homogeneous does not mean that 𝒚 = 𝟎. It means that the RHS of the DE is zero.
+
+
+Consider the ff. homogeneous LDE: 𝑎1 𝑦 ′′ + 𝑎2 𝑦 ′ + 𝑎3 𝑦 = 0
+where 𝑎1 , 𝑎2 , 𝑎3 𝑎𝑟𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠; 𝑦 𝑖𝑠 𝑠𝑜𝑚𝑒 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛 𝑜𝑓 𝑥, 𝑖. 𝑒. 𝑦(𝑥)
+
+
+What is the form of the solution to a homogeneous LDE?
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solution to DEs
+Consider first the homogeneous DE y’ = 2y.                                  For example:
+                                                                                                     𝑦 = 𝑒 𝑚𝑥
+                                                                                                  𝑦 ′ = 𝑚𝑒 𝑚𝑥
+Suppose one solution to the DE is 𝑦 = 𝑒 2𝑥 .                                                     𝑦 ′′ = 𝑚2 𝑒 𝑚𝑥
+                                                                                                 𝑦 ′′′ = 𝑚3 𝑒 𝑚𝑥
+                                                                            Notice the pattern: every time we differentiate, we simple
+Verifying it is a solution,                                                 multiply by another 𝑚
+
+                  𝑑𝑦   𝑑
+           y′ =      =       𝑒 2𝑥 = 2𝑒 2𝑥 = 2𝑦
+                  𝑑𝑥   𝑑𝑥
+           → Yes, it solves the DE
+
+
+And if 𝑦 = 𝑒 2𝑥 is a solution, 𝑦 = 𝐶1𝑒2𝑥 is also a
+solution
+
+We use exponential functions because when we differentiate an exponential
+function, we get the same exponential function multiplied by a constant.
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solution to DEs
+Now suppose we want to solve 𝑎2 𝑦 ′′ + 𝑎1 𝑦 ′ + 𝑎0 𝑦 = 0
+
+
+Based on the previous example, we can guess that the solution also takes the form 𝑦 = 𝑒 𝑚𝑥 (for
+some constant 𝑚)
+
+
+Plugging in to verify,
+Substitute the assumed solution:
+                                             𝑎2 𝑚2 𝑒 𝑚𝑥 + 𝑎1 𝑚𝑒 𝑚𝑥 + 𝑎0 𝑒 𝑚𝑥 = 0
+Factor out 𝑒 𝑚𝑥 :
+                                                  𝑒 𝑚𝑥 𝑎2 𝑚2 + 𝑎1 𝑚 + 𝑎0 = 0
+Since 𝑒 𝑚𝑥 is never zero:
+                                                       𝒂𝟐 𝒎𝟐 + 𝒂𝟏 𝒎 + 𝒂𝟎 = 𝟎
+This is the auxiliary equation. The solution is obtained by finding the roots of this polynomial.
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Operator Notation
+Let’s try to generalize into solutions of higher order LDEs
+General Form:
+                                𝑑𝑛 𝑦     𝑑 𝑛−1 𝑦      𝑑2 𝑦    𝑑𝑦
+                              𝑎𝑛 𝑛 + 𝑎𝑛−1 𝑛−1 + ⋯ + 𝑎2 2 + 𝑎1    + 𝑎0𝑦 = 𝑓(𝑥)
+                                𝑑𝑥       𝑑𝑥           𝑑𝑥      𝑑𝑥
+
+                                                       𝑑
+Operator Notation (Standard Form):                        =𝐷
+                                                       𝑑𝑥
+                                                            𝑑𝑦              2
+                                                                            𝑑 𝑦                 𝑛
+                                                                                                𝑑 𝑦
+Therefore:                                             y′ =    = 𝐷𝑦   𝑦 ′′ = 2 = 𝐷 2 𝑦   𝑦 ′′′ = 𝑛 = 𝐷 𝑛 𝑦
+                                                            𝑑𝑥              𝑑𝑥                  𝑑𝑥
+
+
+           𝑎𝑛 𝐷 𝑛 𝑦 + 𝑎𝑛−1 𝐷 𝑛−1 𝑦 + ⋯ + 𝑎2 𝐷 2 𝑦 + 𝑎1 𝐷𝑦 + 𝑎0𝑦 = 𝑓(𝑥)
+           (𝑎𝑛 𝐷 𝑛 + 𝑎𝑛−1 𝐷 𝑛−1 + ⋯ + 𝑎2 𝐷 2 + 𝑎1 𝐷 + 𝑎0 )𝑦 = 𝑓(𝑥)
+The LHS can be rewritten as:
+           σ𝑛𝑘=0 𝑎𝑘 𝐷𝑘 𝑦 = ϕ 𝐷 𝑦 = 𝑓(𝑥)
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Operator Notation
+Operator Notation (Standard Form):
+𝑑                    𝑑𝑦                     𝑑2𝑦                        𝑑𝑛 𝑦
+   =𝐷                   = 𝐷𝑦                   2 = 𝐷2 𝑦                   𝑛 = 𝐷𝑛 𝑦
+𝑑𝑥                   𝑑𝑥                     𝑑𝑥                         𝑑𝑥
+
+
+                        𝑑4 𝑦  𝑑3 𝑦 𝑑2𝑦  𝑑𝑦
+Example:               3 4 − 2 3 + 2 − 7 − 2𝑦 = 𝑥 2
+                        𝑑𝑥    𝑑𝑥   𝑑𝑥   𝑑𝑥
+
+
+
+
+                        3𝐷 4 − 2𝐷 3 + 𝐷 2 − 7𝐷 − 2 𝑦 = 𝑥 2
+We are not changing the equation. We are simply replacing the derivative notation with 𝐷 to make the expression shorter.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+  Operator Notation
+For linear differential equations with constant coefficients, we can manipulate the operator polynomial
+similarly to an ordinary algebraic polynomial
+Operator properties
+(Dr + Ds)y = (Ds + Dr) y                                          Commutative Addition
+[Dr + (Ds + Dt)]y = [(Dr + Ds)+ Dt ]y                             Associative Addition
+(DrDs)y = (DsDr)y                                                 Commutative Multiplication
+[Dr(DsDt)]y = [(DrDs)Dt]y                                         Associative Multiplication
+[Dr(Ds + Dt)]y = [DrDs + DrDt]y                                   Distributive Multiplication
+(DrDs)y = Dr+sy                                                   Exponents
+Dr(ky) = kDry                                                     k-> constant
+
+
+                               The operator D can be treated just like a variable
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+  Operator Notation
+Polynomial operator is expressible in factored form as a product of linear expressions in D.
+
+                                      ϕ 𝐷 = 𝐷 − 𝑟1 𝐷 − 𝑟2 𝐷 − 𝑟3 … (𝐷 − 𝑟𝑛 )
+                                           𝑤ℎ𝑒𝑟𝑒 𝑟1 , 𝑟1 , 𝑟1 , … 𝑟1 are roots of [ϕ 𝐷 ] = 0
+
+
+Example:
+           𝑑4𝑦      𝑑3𝑦      𝑑2𝑦      𝑑𝑦
+                + 2      − 7      − 8    + 12𝑦 = 0
+           𝑑𝑥 4     𝑑𝑥 3     𝑑𝑥 2     𝑑𝑥
+             4       3       2
+           𝐷 + 2𝐷 − 7𝐷 − 8𝐷 + 12 𝑦 = 0
+          (D − 1)(D + 2)(D − 2)(D + 3)𝑦 = 0                                      𝐷 − 1 gives 𝑚 = 1
+          The corresponding roots are: 𝒎 = 𝟏, −𝟐, 𝟐, −𝟑                          𝐷 + 2 gives 𝑚 = −2
+                                                                                 𝐷 − 2 gives 𝑚 = 2
+                                                                                 𝐷 + 3 gives 𝑚 = −3
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+  Determining yc
+Procedure:
+1. Set up the auxiliary equation
+   • Change [ɸ(𝐷)]𝑦 = 0 → [ɸ(𝑚)] = 0 by replacing all D with m and removing y
+2. Solve for the 𝑛 roots of the auxiliary equation
+   • Four cases:
+       a. Real & Distinct Roots (RD)
+       b. Complex & Distinct Roots (CD)
+       c. Real & Repeated Roots (RR)
+       d. Complex & Repeated Roots (CR)
+3. Using roots, set up yc
+          𝑦𝑐 = σ𝑛𝑖=1 𝐶𝑖 𝑒 𝑚𝑖𝑥
+          𝑦𝑐 = 𝐶1 𝑒 𝑚1𝑥 + 𝐶2 𝑒 𝑚2𝑥 + ⋯ + 𝐶𝑛 𝑒 𝑚𝑛 𝑥
+
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+  Case 1: real and distinct (RD) roots
+                                             𝑑4𝑦     𝑑2𝑦
+Example:                                          − 5 2 + 4𝑦 = 0
+                                             𝑑𝑥 4    𝑑𝑥
+
+
+Operator Notation:                            𝐷 4 − 5𝐷 2 + 4 𝑦 = 0
+
+
+Auxiliary Equation:                          𝑚4 − 5𝑚2 + 4 = 0
+                                   𝑚+2 𝑚−2 𝑚+1 𝑚−1 =0
+
+
+Roots:                                       𝑚 = −2, 2, −1, 1
+
+
+yc :                                         𝑦𝑐 = 𝐶1 𝑒 −2𝑥 + 𝐶2 𝑒 2𝑥 + 𝐶3 𝑒 −𝑥 + 𝐶4 𝑒 𝑥
+
+
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+ Case 2: complex and distinct (CD) roots
+Roots:                                        𝑎 ± 𝑏𝑖
+
+
+Plugging in:                                  𝑦𝑐 = 𝐶1 𝑒 (𝑎+𝑏𝑖)𝑥 + 𝐶2 𝑒 (𝑎−𝑏𝑖)𝑥
+                                              𝑦𝑐 = 𝐶1 𝑒 𝑎𝑥 𝑒 𝑏𝑖𝑥 + 𝐶2 𝑒 𝑎𝑥 𝑒 −𝑏𝑖𝑥
+
+
+Euler’s formula:                              𝑒 ±𝑖θ = cos θ ± 𝑖 𝑠𝑖𝑛 θ
+                                               θ = 𝑏𝑥
+
+
+Simplifying:                                  𝑦𝑐 = 𝐶1 𝑒 𝑎𝑥 (cos 𝑏𝑥 + 𝑖 𝑠𝑖𝑛 𝑏𝑥) + 𝐶2 𝑒 𝑎𝑥 (cos 𝑏𝑥 − 𝑖 𝑠𝑖𝑛 𝑏𝑥)
+                                                 = 𝑒 𝑎𝑥 [ 𝐶1 + 𝐶2 cos 𝑏𝑥 + 𝑖𝐶1 − 𝑖𝐶2 𝑠𝑖𝑛 𝑏𝑥]
+                                                 = 𝑒 𝑎𝑥 [𝐶1 cos 𝑏𝑥 + 𝐶2 𝑠𝑖𝑛 𝑏𝑥]
+In summary,            Given complex, distinct roots 𝑎 ± 𝑏𝑖, 𝑦𝑐 = 𝑒 𝑎𝑥 [𝐶1 cos 𝑏𝑥 + 𝐶2 𝑠𝑖𝑛 𝑏𝑥]
+
+IE 40: Mathematical Methods for Industrial Engineers
+  Case 2: complex and distinct (CD) roots
+                                             𝑑3𝑦      𝑑2𝑦      𝑑𝑦
+Example:                                          − 4      + 5    =0
+                                             𝑑𝑥 3     𝑑𝑥 2     𝑑𝑥
+
+
+Operator Notation:                            𝐷 3 − 4𝐷 2 + 5𝐷 𝑦 = 0
+
+
+Auxiliary Equation:                          𝑚3 − 4𝑚2 + 5𝑚 = 0
+                                             𝑚(𝑚2 − 4𝑚 + 5) = 0
+
+
+Roots:                                       𝑚 = 0, 2 + 𝑖, 2 − 𝑖
+
+
+yc :                                         𝑦𝑐 = 𝐶1 𝑒 0𝑥 + 𝑒 2𝑥 (𝐶2 cos 𝑥 + 𝐶3 𝑠𝑖𝑛 𝑥)
+                                                 = 𝐶1 + 𝐶2 𝑒 2𝑥 cos 𝑥 + 𝐶3 𝑒 2𝑥 𝑠𝑖𝑛 𝑥
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+  Case 3: real and repeating (RR) roots
+                                             𝑑4𝑦      𝑑3𝑦      𝑑2𝑦      𝑑𝑦
+Example:                                          − 5      + 6      + 4    − 8𝑦 = 0
+                                             𝑑𝑥 4     𝑑𝑥 3     𝑑𝑥 2     𝑑𝑥
+
+
+Operator Notation:                            𝐷 4 − 5𝐷 3 + 6𝐷 2 + 4𝐷 − 8 𝑦 = 0
+
+
+Auxiliary Equation:                          𝑚4 − 5𝑚3 + 6𝑚2 + 4𝑚 − 8 = 0
+                                              𝑚−2 𝑚−2 𝑚−2 𝑚+1 =0
+                                                                                               Each root must be
+Roots:                                       𝑚 = 2, 2, 2, −1                                   uniquely represented
+                                                                                               • If a root repeats, it’s
+                                                                                                  corresponding term
+yc :                                         𝑦𝑐 = 𝐶1 𝑒 2𝑥 + 𝐶2 𝑥𝑒 2𝑥 + 𝐶3 𝑥 2 𝑒 2𝑥 + 𝐶4 𝑒 −𝑥      in     yc must      be
+                                                                                                  multiplied by the
+                                                                                                  independent variable
+                                                                                                  until it is unique.
+
+ IE 40: Mathematical Methods for Industrial Engineers
+  Case 4: complex and repeating (RR) roots
+                                             𝑑5𝑦      𝑑3𝑦    𝑑𝑦                              Each root must be
+Example:                                          + 2      +    =0
+                                             𝑑𝑥 5     𝑑𝑥 3   𝑑𝑥                              uniquely represented
+                                                                                             • If a root repeats, it’s
+                                                                                                corresponding term
+Operator Notation:                            𝐷 5 + 2𝐷 3 + 𝐷 𝑦 = 0                              in     yc must      be
+                                                                                                multiplied by the
+                                                                                                independent variable
+Auxiliary Equation:                          𝑚5 + 2𝑚3 + 𝑚 = 0                                   until it is unique.
+                                             𝑚 𝑚2 + 1 2 = 0
+
+
+Roots:                                       𝑚 = 0, 𝑖, −𝑖, 𝑖, −𝑖
+
+
+yc :                                         𝑦𝑐 = 𝐶1 𝑒 0𝑥 + 𝑒 0𝑥 (𝐶2 +𝐶3 𝑥 cos 𝑥 + (𝐶4 +𝐶5 𝑥)𝑠𝑖𝑛 𝑥]
+                                                = 𝐶1 + 𝐶2 cos 𝑥 + 𝐶3 𝑥 cos 𝑥 +𝐶4 sin 𝑥 + 𝐶5 𝑥𝑠𝑖𝑛 𝑥
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+  Solutions to LDEs
+For an LDE ϕ 𝐷 𝑦 = 𝑓(𝑥), the solution is given by:
+                                    𝑦 = 𝑓(𝑥, 𝐶1 , 𝐶2 , … , 𝐶𝑛 )
+                                                        = 𝑦𝑐 + 𝑦𝑝
+
+
+
+             𝑦𝑐 = 𝑐𝑜𝑚𝑝𝑙𝑒𝑚𝑒𝑛𝑡𝑎𝑟𝑦 𝑓𝑢𝑛𝑐𝑡𝑖𝑜𝑛                                        𝑦𝑝 = 𝑝𝑎𝑟𝑡𝑖𝑐𝑢𝑙𝑎𝑟 𝑖𝑛𝑡𝑒𝑔𝑟𝑎𝑙
+
+ satisfies the homogeneous D.E. ϕ 𝐷 𝑦 = 𝑓(𝑥)                        satisfies the non-homogeneous D.E. ϕ 𝐷 𝑦 =
+                                                                    𝑓(𝑥)
+            contains all arbitrary constants,𝑦𝑐
+            = 𝑦𝑐 (𝑥, 𝐶1 , 𝐶2 , … , 𝐶𝑛 )                                contains all arbitrary constants, 𝑦𝑝 = 𝑦𝑝 (𝑥)
+
+
+
+
+ IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to LDEs
+For homogeneous LDEs (where ϕ 𝐷 𝑦 = 0), the solution is given by:
+                                                       𝑦 = 𝑦𝑐 + 𝑦𝑝
+
+
+where
+
+
+                     𝑦𝑐 = σ𝑛𝑖=1 𝐶𝑖 𝑒 𝑚𝑖𝑥                   𝑦𝑝 = 0
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Solutions to non-homogeneous LDEs with CCs
+General Form:
+                                𝑑𝑛 𝑦     𝑑 𝑛−1 𝑦         𝑑2 𝑦    𝑑𝑦
+                              𝑎𝑛 𝑛 + 𝑎𝑛−1 𝑛−1 + ⋯ + 𝑎2 2 + 𝑎1       + 𝑎0𝑦 = 𝑓(𝑥)
+                                𝑑𝑥       𝑑𝑥              𝑑𝑥      𝑑𝑥
+                                           𝑤ℎ𝑒𝑟𝑒 𝑎𝑘 𝑎𝑟𝑒 𝑐𝑜𝑛𝑠𝑡𝑎𝑛𝑡𝑠
+
+
+Standard Form:                     ϕ 𝐷 𝑦=𝑓 𝑥                      𝑓 𝑥 ≠0
+
+
+Solution:
+           𝑦 = 𝑦𝑐 + 𝑦𝑝
+
+
+           yc :        𝑆𝑜𝑙𝑣𝑒 𝑓𝑜𝑟 ϕ 𝐷 𝑦 = 0 𝑎𝑠 𝑖𝑓 ℎ𝑜𝑚𝑜𝑔𝑒𝑛𝑜𝑢𝑠
+           yp:         𝑈𝑠𝑒 𝑀𝑈𝐶 (Method of Undetermined Coefficients)
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+Solve the following LDEs:
+     d3 z  d2 z dz
+1.   dx3
+          − 2−2 =0
+           dx   dx
+2.    D6 − 4D5 + 4D4 + 4D3 − 5D2 y = 0
+     d2 y          2−x−3
+3.   dx2
+          − y = 2x
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+Solve the following LDEs:
+     d3 z  d2 z dz
+1.   dx3
+          − 2−2 =0
+           dx   dx
+2.    D6 − 4D5 + 4D4 + 4D3 − 5D2 y = 0
+     d2 y          2−x−3
+3.   dx2
+          − y = 2x
+
+
+Answers:
+1. y = C1 + C2e2x + C3e-x
+2. y = C1 + C2x + C3ex + C4e-x + e2x(cos(x) + sin(x))
+3. y = C1ex + C2e−x − 2x2 + x − 1
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

@@ -1,0 +1,406 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                           Lecture 20:
+                                           Method of Undetermined Coefficients (MUC)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                   Leonardo Espenilla, UP Diliman
+Linear DEs with constant coefficients
+
+
+
+
+        The homogeneity of an LDE is based on the value of f(x)
+        •         If f(x) = 0, the DE is homogenous
+        •         If f(x) ≠ 0, the DE is non-homogenous
+
+
+
+
+                   Homogenous LDE w/ CC                   Non-homogenous LDE w/ CC
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Solutions to LDEs
+
+
+        For the LDE                                    , the solution to an 𝑛𝑡ℎ order LDE w/ CC is given by:
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                 Leonardo Espenilla, UP Diliman
+Solutions to LDEs
+
+
+        Consider a non-homogeneous LDE Φ 𝐷 𝑦 = 𝑓(𝑥) where 𝑓 𝑥 ≠ 0
+
+        Why is the solution to a non-homogeneous LDE 𝑦 = 𝑦𝑐 + 𝑦𝑝 ?
+
+        Suppose that:
+        • 𝑦𝑐 is a solution to the homogenous part of the LDE, i.e. Φ 𝐷 𝑦 = 0
+        • 𝑦𝑝 is a solution to the full non-homogeneous LDE, i.e. Φ 𝐷 𝑦 = 𝑓(𝑥)
+
+
+        Is Φ 𝐷               𝑦𝑐 + 𝑦𝑝 equal to 𝑓(𝑥)?
+
+        = Φ 𝐷 𝑦𝑐 + Φ 𝐷 y𝑝
+        =0+𝑓 𝑥
+        = 𝑓(𝑥)
+
+
+        Hence, the complete solution to a non-homogeneous LDE is 𝑦 = 𝑦𝑐 + 𝑦𝑝
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Solutions to LDEs
+
+        For homogeneous LDEs where                                        , the solution is given by
+
+                                                                𝑦 = 𝑦𝑐 + 𝑦𝑝
+        where                                            𝑛
+
+                                                   𝑦𝑐 = ෍ 𝐶𝑖 𝑒 𝑚𝑖𝑥            𝑦𝑝 = 0
+                                                        𝑖=1
+
+
+
+
+        For non-homogeneous LDEs where Φ 𝐷 𝑦 = 𝑓(𝑥), the solution is given by
+
+                                                                𝑦 = 𝑦𝑐 + 𝑦𝑝
+        where                                            𝑛
+
+                                                   𝑦𝑐 = ෍ 𝐶𝑖 𝑒 𝑚𝑖𝑥            𝑦𝑝 ≠ 0
+                                                        𝑖=1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                   Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+                                                𝑑𝑦
+        Consider the ff. DE: 𝑑𝑥 − 2𝑦 = 6
+
+        We know the solution is 𝑦 = 𝑦𝑐 + 𝑦𝑝
+
+        Standard form: 𝐷 − 2 𝑦 = 6
+        Auxillary equation: 𝑚 − 2 = 0
+        𝑚=2
+        𝑦𝑐 = 𝐶1 𝑒 2𝑥
+
+
+        For 𝑦𝑝 , we need an expression such that Φ 𝐷 𝑦𝑝 = 𝑓 𝑥
+        Since 𝑓 𝑥 is just a constant, we can guess that 𝑦𝑝 is also a constant
+        Let 𝑦𝑝 = 𝐴 (where 𝐴 is an undetermined constant)
+        Plugging 𝑦 = 𝑦𝑝 into Φ 𝐷 𝑦 = 𝑓 𝑥 ,
+         𝑑
+            𝐴 −2 𝐴 =6
+        𝑑𝑥                                                  Solution:
+        0 − 2𝐴 = 6                                          𝑦 = 𝑦𝑐 + 𝑦𝑝
+        𝐴 = −3                                              𝑦 = 𝐶1 𝑒 2𝑥 − 3
+        𝑦𝑝 = −3
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+                                                       𝑑𝑦
+        Consider another DE: 𝑑𝑥 − 2𝑦 = 6𝑒 2𝑥
+
+        Since LHS is still the same as the previous example, we still have: 𝑦𝑐 = 𝐶1 𝑒 2𝑥
+        Again for 𝑦𝑝 , we need an expression such that Φ 𝐷 𝑦𝑝 = 𝑓 𝑥
+        Since 𝑓 𝑥 is an exponential, we can guess that 𝑦𝑝 is a similar exponential
+        Let 𝑦𝑝 = 𝐴𝑒 2𝑥 (where 𝐴 is an undetermined constant)
+
+
+        However, this form of 𝑦𝑝 cannot yield 𝑓(𝑥) when plugged into the DE since it is
+        similar to the form of our term in 𝑦𝑐 , hence using this will always yield Φ 𝐷 𝑦𝑝 = 0
+        For example, plugging 𝑦 = 𝐴𝑒 2𝑥 into the LHS of the DE,
+                   𝑑
+        LHS: 𝑑𝑥 𝐴𝑒 2𝑥 − 2 𝐴𝑒 2𝑥
+        = 2𝐴𝑒 2𝑥 − 2𝐴𝑒 2𝑥
+        =0
+
+
+        Hence, we cannot use a term in 𝑦𝑝 that already appears in 𝑦𝑐
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+                                                       𝑑𝑦
+        Consider another DE: 𝑑𝑥 − 2𝑦 = 6𝑒 2𝑥
+
+
+        Since we cannot overlap with any of the terms of 𝑦𝑐 , we try slightly modifying this
+        term. Try multiplying the affected term of our initial guess in 𝑦𝑝 by x.
+        Initial guess was 𝑦𝑝 = 𝐴𝑒 2𝑥
+        Since this overlaps with a term in 𝑦𝑐 , we try multiplying by x to get yp = 𝐴𝑥𝑒 2𝑥
+
+
+        Multiplying any 𝑦𝑝 term that duplicates a 𝑦𝑐 term by x ensures that it will:
+        • not automatically result in zero when plugged into Φ 𝐷 𝑦𝑝 ; and
+        • allow the possibility of producing a term that matches the desired RHS term
+
+                   𝑑
+        LHS:     𝐴𝑥𝑒 2𝑥 − 2(𝐴𝑥𝑒 2𝑥 )
+             𝑑𝑥
+        = 2𝐴𝑥𝑒 2𝑥 + 𝐴𝑒 2𝑥 − 2𝐴𝑥𝑒 2𝑥
+        = 𝐴𝑒 2𝑥                                              Solution:
+        Since 𝐴𝑒 2𝑥 = 6𝑒 2𝑥 , 𝐴 = 6                          𝑦 = 𝑦𝑐 + 𝑦𝑝
+                                                             𝑦 = 𝐶1 𝑒 2𝑥 + 6𝑥𝑒 2𝑥
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+
+        When 𝑓 𝑥 contains multiple terms, we will need to use a combination of 𝑦𝑝 terms
+
+
+        MUC can be used when 𝑓(𝑥) is comprised of any combination of the ff. terms:
+                      f(x) term                             Corresponding yp term
+                 𝛼 (constant)                                     A (constant)
+                          𝛼𝑥 𝑛                            A 0 + A 1x + A 2x2 + … + A nxn
+                        𝛼𝑒 𝑚𝑥                                         Ae mx
+                      𝛼𝑥 𝑛 𝑒 𝑚𝑥                        (A 0 + A 1x + A 2x2 + … + A nxn) emx
+                      𝛼𝑐𝑜𝑠𝑘𝑥
+                                                                Acoskx + Bsinkx
+                      𝛼𝑠𝑖𝑛𝑘𝑥
+
+        Examples of 𝑓(𝑥) forms where MUC is applicable:
+         Φ 𝐷 𝑦 = 3𝑥 5 + 𝑒 2𝑥    → 𝑦𝑝 = 𝐴𝑥 5 + 𝐵𝑥 4 + 𝐶𝑥 3 + 𝐷𝑥 2 + 𝐸𝑥 + 𝐹 + 𝐺𝑒 2𝑥
+         Φ 𝐷 𝑦 = 3𝑐𝑜𝑠2𝑥 − 𝑥 → 𝑦𝑝 = 𝐴𝑐𝑜𝑠2𝑥 + 𝐵𝑠𝑖𝑛2𝑥 + 𝐶𝑥 + 𝐷
+         Φ 𝐷 𝑦 = −𝑥 2 + 2       → 𝑦𝑝 = 𝐴𝑥 2 + 𝐵𝑥 + 𝐶 + 𝐷 = 𝐴𝑥 2 + 𝐵𝑥 + 𝐶 (𝑚𝑒𝑟𝑔𝑒 𝑠𝑖𝑚𝑖𝑙𝑎𝑟)
+                  LDE w/ CC having terms in 𝑓(𝑥) outside of these forms is out of scope for IE 40
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Procedure:
+        1. Change to standard form using the operator notation
+
+
+        2. Set up yc (solve Φ(D)y = 0) (auxiliary equation, roots, set up yc)
+
+
+        3. Confirm if f(x) contains ONLY the terms in the table.
+
+
+        4. Set up yp (per term in f(x), refer to MUC table)
+
+
+        5. If a term in yp duplicates a term in yc, the term in yp must be multiplied by x to
+           eliminate duplication
+
+
+        6. Substitute yp in the original differential equation to get value of coefficients
+
+
+        7. Find the complete solution by adding yc and yp
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        1. Change to standard form using the operator notation
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers             Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        2. Set up yc (solve Φ(D)y = 0) (auxiliary equation, roots, set up yc)
+
+                                                       𝐷3 + 4𝐷2 + 𝐷 + 4 𝑦 = 𝑒 −4𝑥 − 5𝑠𝑖𝑛𝑥
+
+
+                                                Auxillary equation: 𝑚3 + 4𝑚2 + 𝑚 + 4 = 0
+
+                                                           𝑚2 𝑚 + 4 + 𝑚 + 4 = 0
+                                                             𝑚 + 4 𝑚2 + 1 = 0
+                                                                𝑚 = −4, 𝑖, −𝑖
+
+                                                        𝑦𝑐 = 𝐶1 𝑒 −4𝑥 + 𝐶2 𝑐𝑜𝑠𝑥 + 𝐶3 𝑠𝑖𝑛𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        3. Check if f(x) contains ONLY the terms in the MUC table
+
+                      f(x)                                             yp
+             𝛼 (constant)                                         A (constant)
+                     𝛼𝑥 𝑛                                 A 0 + A 1x + A 2x2 + … + A nxn
+                   𝛼𝑒 𝑚𝑥                                              Ae mx
+                𝛼𝑥 𝑛 𝑒 𝑚𝑥                              (A 0 + A 1x + A 2x2 + … + A nxn) emx
+                 𝛼𝑐𝑜𝑠𝑘𝑥
+                                                                Acoskx + Bsinkx
+                 𝛼𝑠𝑖𝑛𝑘𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        4. Set up yp (per term in f(x), refer to MUC table)
+
+
+
+
+                                                       Note that a different undetermined coefficient was
+                                                       needed for each different 𝑦𝑝 form we need to represent
+
+                                                       Here, we used 3 unknown constants A, B, and C
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        5. If a term in yp duplicates a term in yc, the term must be multiplied by x to
+        eliminate duplication
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                         Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        6. Substitute yp in the original differential equation to get value of coefficients
+
+
+        We will be needing the ff. terms to plug into the LHS: 𝑦𝑝 , 𝐷𝑦𝑝 , 𝐷2 𝑦𝑝 , and 𝐷3 𝑦𝑝
+
+
+
+
+                                    𝐷2 𝑦𝑝 = 16𝐴𝑥𝑒 −4𝑥 − 8𝐴𝑒 −4𝑥 − 𝐵𝑥𝑐𝑜𝑠𝑥 − 2𝐵𝑠𝑖𝑛𝑥 − 𝐶𝑥𝑠𝑖𝑛𝑥 + 2𝐶𝑐𝑜𝑠𝑥
+                                    𝐷3 𝑦𝑝 = −64𝐴𝑥𝑒 −4𝑥 + 48𝐴𝑒 −4𝑥 + 𝐵𝑥𝑠𝑖𝑛𝑥 − 3𝐵𝑐𝑜𝑠𝑥 − 𝐶𝑥𝑐𝑜𝑠𝑥 − 3𝐶𝑠𝑖𝑛𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                           Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        6. Substitute yp in the original differential equation to get value of coefficients
+
+
+
+
+                             𝐷2 𝑦𝑝 = 16𝐴𝑥𝑒 −4𝑥 − 8𝐴𝑒 −4𝑥 − 𝐵𝑥𝑐𝑜𝑠𝑥 − 2𝐵𝑠𝑖𝑛𝑥 − 𝐶𝑥𝑠𝑖𝑛𝑥 + 2𝐶𝑐𝑜𝑠𝑥
+                             𝐷3 𝑦𝑝 = −64𝐴𝑥𝑒 −4𝑥 + 48𝐴𝑒 −4𝑥 + 𝐵𝑥𝑠𝑖𝑛𝑥 − 3𝐵𝑐𝑜𝑠𝑥 − 𝐶𝑥𝑐𝑜𝑠𝑥 − 3𝐶𝑠𝑖𝑛𝑥
+
+
+                           xe - 4 x              e- 4 x    xsinx   cosx   xcosx   sinx
+         D 3y              - 64A                48A         B      - 3B    -C     - 3C   Some columns will
+                                                                                         already zero out
+       4D 2y                64A                - 32A       - 4C    8C     - 4B    - 8B
+                                                                                         The rest can be
+          Dy                - 4A                   A        -B      B      C       C     solved as a simple
+          4y                  4A                           4C              4B            system of equations
+
+         f(x)                  0                       2    0       0      0      -5
+IE 40: Mathematical Methods for Industrial Engineers                                      Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        6. Substitute yp in the original differential equation to get value of coefficients
+
+        𝑒 −4 𝑥: 48𝐴 − 32𝐴 + 𝐴 = 2 → 𝐴 = 2/17
+        𝑐𝑜𝑠𝑥: −3𝐵 + 8𝐶 + 𝐵 = 0 → −2𝐵 + 8𝐶 = 0                                     10
+                                                                           →𝐵=       , 𝐶 = 5/34
+        𝑠𝑖𝑛𝑥 − 3𝐶 − 8𝐵 + 𝐶 = −5 → −2𝐶 − 8𝐵 = −5                                   17
+
+
+
+                           xe - 4 x              e- 4 x    xsinx   cosx   xcosx    sinx
+         D 3y              - 64A                48A         B      - 3B    -C      - 3C
+       4D 2y                64A                - 32A       - 4C    8C     - 4B     - 8B
+          Dy                - 4A                   A        -B      B      C        C
+          4y                  4A                           4C              4B
+         f(x)                  0                       2    0       0      0        -5
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Method of undetermined coefficients (MUC)
+
+        Example:
+
+
+
+
+        7. Find the complete solution by adding yc and yp
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers        Leonardo Espenilla, UP Diliman
+Try this on your own!
+
+        Solve the ff LDEs:
+                𝑑3 𝑧   𝑑2 𝑧     𝑑𝑧
+        1.           −      − 2    =0
+                𝑑𝑥 3   𝑑𝑥 2     𝑑𝑥
+
+
+
+        2.       𝐷6 − 4𝐷5 + 4𝐷4 + 4𝐷3 − 5𝐷2 𝑦 = 0
+
+
+                𝑑4 𝑦   𝑑2 𝑦
+        3.           + 𝑑𝑥 2 = 18𝑥 + 2 − 4𝑠𝑖𝑛𝑥
+                𝑑𝑥 4
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

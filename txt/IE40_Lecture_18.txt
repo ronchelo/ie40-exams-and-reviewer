@@ -1,0 +1,453 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                       Lecture 18:
+                                Special higher-order DEs (SHODE), 2nd-order linear DEs
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+SHODE
+
+        A Special Higher Order Differential Equation (SHODE) is a higher-order DE, i.e. DE
+        with order n ≥ 2
+
+
+        For IE 40, we will consider only the case of nth order SHODE reducible to 1st order
+
+
+                                                                                     Function of
+                                                                                       x alone
+                                                       𝑑𝑛−1            𝑑𝑦
+                                                                𝑓 𝑥, 𝑦, 𝑑𝑥   =𝑟 𝑥
+                                                       𝑑𝑥 𝑛−1
+                            n = order of D.E.                                       Function of x,
+                            (n-1)th derivative                                        y, dy/dx
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+SHODE
+
+        Special Higher Order Differential Equation (SHODE)
+        • DE with order n ≥ 2
+
+
+        For IE 40, we will consider only the case of 𝑛𝑡ℎ order SHODE reducible to 1st order
+                                                                                           Function of
+                                                                                             x alone
+                                                          𝑑𝑛−1            𝑑𝑦
+                                                                   𝑓 𝑥, 𝑦, 𝑑𝑥     =𝑟 𝑥
+                                                          𝑑𝑥 𝑛−1
+                            n = order of D.E.                                            Function of
+                            (n-1)th derivative                                            x, y, dy/dx
+
+
+        Reduce the DE to first order by integrating both sides 𝑛 − 1 times
+
+
+        Once the reduced to 1st order, we have an equation solvable by FOLDE
+                                                              𝑑𝑦
+                                                       𝑓 𝑥, 𝑦, 𝑑𝑥 = ‫𝑛 𝑥𝑑) 𝑥 𝑟 ׬ … ׬‬−1
+
+                                                                    𝑛 − 1 times
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                      Leonardo Espenilla, UP Diliman
+SHODE
+
+        Procedure:
+
+         1. Test for reducibility
+                                                       𝑑𝑛−1               𝑑𝑦
+                                                                𝑓 𝑥, 𝑦,        =𝑟 𝑥
+                                                       𝑑𝑥 𝑛−1             𝑑𝑥
+
+
+        2. Reduce order until FOLDE
+         • Factor out d/dx from the left side
+         • Multiply both sides by dx
+         • Integrate both sides
+
+        3. Solve as FOLDE
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+SHODE
+
+                                                             𝑑3 𝑦   𝑑2 𝑦
+        Example:                                                  +      = cos 𝑥
+                                                             𝑑𝑥 3   𝑑𝑥 2
+
+
+
+        1. Test for reducibility
+                           𝑑𝑛−1                         𝑑𝑦
+                                        𝑓 𝑥, 𝑦, 𝑑𝑥           =𝑟 𝑥
+                           𝑑𝑥 𝑛−1
+                           DE is of order n = 3
+                           𝑑2 𝑑𝑦
+                                   +𝑦                  = cos 𝑥
+                           𝑑𝑥 2 𝑑𝑥
+
+
+
+                           Reducible to 1st order!
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+SHODE
+
+                                                             𝑑3 𝑦   𝑑2 𝑦
+        Example:                                                  +      = cos 𝑥
+                                                             𝑑𝑥 3   𝑑𝑥 2
+
+
+
+        2. Reduce order until FOLDE
+                           𝑑2 𝑑𝑦
+                                   +𝑦                  = cos 𝑥
+                           𝑑𝑥 2 𝑑𝑥
+                              𝑑2 𝑑𝑦
+                           ‫ 𝑥𝑑 ׬‬2 𝑑𝑥 + 𝑦 𝑑𝑥 = ‫ ׬‬cos 𝑥 𝑑𝑥
+                              𝑑 𝑑𝑦
+                           ‫ 𝑥𝑑 𝑥𝑑 ׬‬+ 𝑦 𝑑𝑥 = ‫ 𝑥𝑛𝑖𝑠 ׬‬+ C1 𝑑𝑥
+                           𝑑𝑦
+                              + 𝑦 = −𝑐𝑜𝑠𝑥 + C1 𝑥 + 𝐶2
+                           𝑑𝑥
+                           FOLDE!
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+SHODE
+
+                                                       𝑑3 𝑦   𝑑2 𝑦
+        Example:                                            +      = cos 𝑥
+                                                       𝑑𝑥 3   𝑑𝑥 2
+
+
+
+        3. Solve as FOLDE
+                          𝑑𝑦
+                  Recall: 𝑑𝑥 + 𝑦𝑃 𝑥 = 𝑄 𝑥
+                                              Φ(x) = e‫𝑦 𝑥𝑑)𝑥(𝑃 ׬‬Φ x = ‫ ׬‬Φ x 𝑄(𝑥)𝑑𝑥 + 𝐶
+                           𝑑𝑦
+                              + 𝑦 = − cos 𝑥 + 𝐶1 𝑥 + 𝐶2
+                           𝑑𝑥
+
+                           Already in FOLDE form
+                           P(x) = 1 , Q(x) = -cosx + C1x + C2
+
+                           Φ(𝑥) = 𝑒 ‫ ׬‬1𝑑𝑥 = 𝑒 𝑥
+                           𝑦𝑒 𝑥 = ‫ 𝑥 𝑒 ׬‬− cos 𝑥 + 𝐶1 𝑥 + 𝐶2 𝑑𝑥 + 𝐶3
+                                     = ‫ ׬‬−𝑒 𝑥 cos 𝑥 + 𝐶1 𝑥𝑒 𝑥 + 𝐶2 𝑒 𝑥 𝑑𝑥 + 𝐶3
+                                     = − ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥 + 𝐶1 ‫ 𝑥𝑑 𝑥 𝑒𝑥 ׬‬+ 𝐶2 ‫ 𝑥𝑑 𝑥 𝑒 ׬‬+ 𝐶3
+                                     = − ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥 + 𝐶1 ‫ 𝑥𝑑 𝑥 𝑒𝑥 ׬‬+ 𝐶2 𝑒 𝑥 + 𝐶3
+
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+SHODE
+
+                                                             𝑑3 𝑦   𝑑2 𝑦
+        Example:                                                  +      = cos 𝑥
+                                                             𝑑𝑥 3   𝑑𝑥 2
+
+
+
+        3. Solve as FOLDE
+                           𝑦𝑒 𝑥 = − ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥 + 𝐶1 ‫ 𝑥𝑑 𝑥 𝑒𝑥 ׬‬+ 𝐶2 𝑒 𝑥 + 𝐶3
+                           Evaluating ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥 :
+                           Let                u = ex                   dv = cosx dx
+                                              du = exdx                v = sin x
+                           ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥 = 𝑒 𝑥 sin 𝑥 − ‫ 𝑥 𝑒 ׬‬sin 𝑥 𝑑𝑥
+                                                       = 𝑒 𝑥 sin 𝑥 − ‫ 𝑥 𝑒 ׬‬sin 𝑥 𝑑𝑥
+                                                       = 𝑒 𝑥 sin 𝑥 + 𝑒 𝑥 cos 𝑥 − ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥
+                           2 ‫ 𝑥 𝑒 ׬‬cos 𝑥 𝑑𝑥 = 𝑒 𝑥 sin 𝑥 + 𝑒 𝑥 cos 𝑥
+                              𝑥           𝑒 𝑥 sin 𝑥 + 𝑒 𝑥 cos 𝑥
+                           ‫ 𝑒 ׬‬cos 𝑥 𝑑𝑥 =           2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                              Leonardo Espenilla, UP Diliman
+SHODE
+
+                                                        𝑑3 𝑦   𝑑2 𝑦
+        Example:                                             +      = cos 𝑥
+                                                        𝑑𝑥 3   𝑑𝑥 2
+
+
+
+        3. Solve as FOLDE
+                                 𝑥   𝑒 𝑥 sin 𝑥+𝑒 𝑥 cos 𝑥
+                           𝑦𝑒 = −                              + 𝐶1 ‫ 𝑥𝑑 𝑥 𝑒𝑥 ׬‬+ 𝐶2 𝑒 𝑥 + 𝐶3
+                                              2
+                           Evaluating 𝑥𝑒 𝑥 𝑑𝑥:  ‫׬‬
+                           Let                u=x                 dv = exdx
+                                              du = dx             v = ex
+
+                           ‫ 𝑥 𝑒𝑥 = 𝑥𝑑 𝑥 𝑒𝑥 ׬‬− ‫𝑥𝑑 𝑥 𝑒 ׬‬
+                                     = 𝑥𝑒 𝑥 − 𝑒 𝑥
+                              𝑥    𝑒 𝑥 sin 𝑥+𝑒 𝑥 cos 𝑥
+                            𝑦𝑒 = −                              + 𝐶1 (𝑥𝑒 𝑥 − 𝑒 𝑥 ) + 𝐶2 𝑒 𝑥 + 𝐶3
+                                            2
+                           Moving all terms without arbitrary constants to the LHS,
+                             𝑥  𝑒 𝑥 sin 𝑥+𝑒 𝑥 cos 𝑥          𝑥 − 𝑒𝑥) + 𝐶 𝑒𝑥 + 𝐶
+                           𝑦𝑒 +                     = 𝐶1 (𝑥𝑒            2      3
+                                         2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                               Leonardo Espenilla, UP Diliman
+SHODE
+
+                                                            𝑑5 𝑦     3 𝑑3 𝑦    𝑑2 𝑦
+        Example:                                                 + 3𝑦 𝑑𝑥 3 + 𝑥 𝑑𝑥 2 = 𝑦 + 3
+                                                            𝑑𝑥 5
+
+
+
+        1. Test for reducibility
+                           𝑑𝑛−1                        𝑑𝑦
+                                        𝑓 𝑥, 𝑦, 𝑑𝑥          =𝑟 𝑥
+                           𝑑𝑥 𝑛−1
+                           DE is of order n = 5
+                           𝑑2 𝑑3 𝑦        3 𝑑𝑦 + 𝑥𝑦
+                                     + 3𝑦                        =𝑦+3
+                           𝑑𝑥 2 𝑑𝑥 3        𝑑𝑥
+
+                           not reducible!
+
+
+                           Other SHODE methods are needed to solve this kind of DE.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                          Leonardo Espenilla, UP Diliman
+Applications
+
+        Differential equations describe how quantities change or evolve over time
+
+        For IEs, they can be used to model dynamic system behavior in systems such as:
+
+
+
+
+                            Production systems                  Inventory management
+              Production rates and adjustments to targets     Inventory accumulation, depletion,
+                                                                         deterioration
+
+
+
+
+                               Order fulfillment                  Workforce planning
+                    Backlog accumulation and clearance      Staffing levels and resource adjustment
+IE 40: Mathematical Methods for Industrial Engineers                                                  Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Example 1:
+        A warehouse initially has 500 units of a certain product. New inventory is
+        replenished at a constant rate of 100 units per day. Due to deterioration, 10% of
+        the existing inventory is lost per day.
+        Determine inventory level 𝐼 as a function of time 𝑡
+
+
+        Let                𝐼(𝑡) = inventory level at time t (units)   note: always define
+                                                                      your variables!
+                           𝑡 = time (days)
+
+
+                              Rate of change of inventory = Replenishment – Deterioration
+                           𝑑𝐼
+                              = 100 −                  0.1 𝐼
+                           𝑑𝑡
+                           𝑑𝐼
+                              + 0.1𝐼 = 100
+                           𝑑𝑡
+
+                           FOLDE!
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Example 1:
+                           𝑑𝐼
+                              + 0.1𝐼 = 100
+                           𝑑𝑡
+
+                           FOLDE!
+
+                           ɸ 𝑡 = 𝑒 ‫ ׬‬0.1𝑑𝑡
+                                       = 𝑒 0.1𝑡
+
+                           𝐼𝑒 0.1𝑡 = ‫ 𝑒 ׬‬0.1𝑡 100 𝑑𝑡
+                           𝐼𝑒 0.1𝑡 = 1000𝑒 0.1𝑡 + 𝐶
+                           Since we want inventory level as a function of time, isolate 𝐼
+                           𝐼 = 1000 + 𝐶𝑒 −0.1𝑡
+                           At 𝑡 = 0, 𝐼 = 500
+                           500 = 1000 + 𝐶𝑒 −0.1(0)
+                           𝐶 = −500
+                           Thus, 𝐼 = 1000 − 500𝑒 −0.1𝑡
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Example 1:
+                           Inventory level as a function of time: 𝐼(𝑡) = 1000 − 500𝑒 −0.1𝑡
+
+
+        Follow-up question
+        • What is the long-run inventory, i.e. the level of inventory that the function
+          settles around if the system continues indefinitely?
+
+
+        In the long-run, 𝑡 =a very large number
+        As 𝑡 approaches infinity, −500𝑒 −0.1𝑡 becomes zero
+        𝐼 𝑡 = 1000
+        Long-run inventory = 1000 units
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Example 2:
+        A manufacturing facility receives orders at a constant rate of 40 units per day. The
+        rate at which outstanding orders are processed is proportional to the current
+        backlog.
+        Initially, the facility has 100 outstanding orders. After 5 days, the backlog has
+        increased to approximately 105 orders.
+        Determine:
+        1. The equation describing backlog 𝐵 as a function of time 𝑡
+        2. The proportionality constant for backlog clearance
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Let                B(𝑡) = quantity of outstanding orders at time t (units)
+                           𝑡 = time (days)
+
+
+                               𝑅𝑎𝑡𝑒 𝑜𝑓 𝑐ℎ𝑎𝑛𝑔𝑒 = 𝐼𝑛𝑐𝑜𝑚𝑖𝑛𝑔 𝑜𝑟𝑑𝑒𝑟𝑠 − 𝑂𝑟𝑑𝑒𝑟𝑠 𝑝𝑟𝑜𝑐𝑒𝑠𝑠𝑒𝑑
+
+
+        Orders come in at a rate of 40 units per day
+        Orders are processed at a rate proportional to backlog 𝐵
+        • To express being proportional to 𝐵, multiply 𝐵 by a proportionality constant 𝑘
+
+
+        𝑑𝐵
+           = 40 − 𝑘𝐵
+        𝑑𝑡
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                 Leonardo Espenilla, UP Diliman
+Examples
+
+
+        𝑑𝐵
+           = 40 − 𝑘𝐵
+        𝑑𝑡
+        Solving this DE (solutions omitted) and isolating 𝐵 yields
+                40
+        𝐵 𝑡 =      + 𝐶𝑒 −𝑘𝑡
+                 𝑘
+        Knowing that at 𝑡 = 0, 𝐵 = 100, we obtain (solutions omitted):
+                  40
+        𝐶 = 100 −
+                  𝑘
+              40            40 −𝑘𝑡
+        𝐵 𝑡 =    + 100 −         𝑒
+               𝑘             𝑘
+        Given that at 𝑡 = 5, 𝐵 = 105, we obtain:
+                      40         40 −5𝑘
+        105 =            + 100 −    𝑒
+                      𝑘          𝑘
+        note: difficult to solve by hand but this equation yields 𝑘 ≈ 0.37775
+                           40              40
+        𝐵 𝑡 =                   + 100 −         𝑒 −0.37775𝑡
+                        0.37775         0.37775
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Example 3:
+        A manufacturing facility observes that the time required to produce each unit
+        decreases as workers gain experience. Initially, producing one unit takes 20
+        minutes. After producing 10 units, the production time has decreased to 10
+        minutes.
+        Assume that the rate at which production time decreases is proportional to the
+        square of the current production time.
+        Determine:
+        1. The equation describing production time as a function of cumulative units
+           produced.
+        2. The production time after 20 units have been produced.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Examples
+
+
+        Let                𝑇 𝑛 = production time per unit after 𝑛 units have been produced
+                                 (minutes per unit)
+                           𝑛 = the cumulative number of units produced (units)
+
+
+        Since the rate of decrease in production time is proportional to 𝑇 2 ,
+        𝑑𝑇
+           = −𝑘𝑇 2
+        𝑑𝑛
+
+
+        The solution to this is left as an exercise.
+
+
+        Additional follow-up questions:
+        1. What is the unit of measure of proportionality constant 𝑘?
+        2. What happens to the production time as the cumulative number of units
+           produced increases indefinitely? What can you say about this production time?
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+Try this on your own!
+
+
+        A warehouse initially holds 500 units of a product. Inventory is replenished at a
+        constant rate of 100 units per day. The deterioration rate is proportional to the
+        current inventory.
+        After 5 days, the inventory level is observed to be approximately 𝑀 units.
+        Set up the equation that relates observed inventory level after 5 days to the
+        proportionality constant. Do not solve further.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

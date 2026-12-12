@@ -1,0 +1,384 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+
+Lecture 17:
+Integrating Factor
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Identify whether a given first-order differential equation is exact or
+   not.
+ • Explain the concept and purpose of an integrating factor in solving
+   non-exact differential equations.
+ • Determine an appropriate integrating factor Φ(x) or Φ(y) that
+   makes a differential equation exact.
+ • Solve first-order differential equations using the integrating factor
+   method.
+ • Apply the integrating factor method to different examples and
+   verify exactness after multiplication.
+
+IE 40: Mathematical Methods for Industrial Engineers
+Integrating Factor
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Integrating Factor
+If the DE is not exact, there exists (in theory) a function Φ such that multiplying it
+to M and N gives the following exact DE:
+                            ϕ 𝑀 𝑥, 𝑦 𝑑𝑥 + ϕ 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+
+Φ can take the form of one of 3 cases:
+• Case 1: Function of x alone,             i.e. Φ = Φ(x)
+• Case 2: Function of y alone,             i.e. Φ = Φ(y)
+• Case 3: Function of both x and y,        i.e. Φ = Φ(x,y)
+For IE 40, we will only cover Case 1 and Case 2.
+
+Φ is called the integrating factor
+IE 40: Mathematical Methods for Industrial Engineers
+ Integrating Factor
+Procedure:
+1. Check if DE is in general form: 𝑀 𝑥, 𝑦 𝑑𝑥 + 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+                                        𝜕𝑀(𝑥,𝑦)   𝜕𝑁(𝑥,𝑦)
+2. Check if DE is exact:                        =
+                                          𝜕𝑦        𝜕𝑥
+3. If not exact, determine the IF Φ that makes the DE exact:
+                           ϕ 𝑀 𝑥, 𝑦 𝑑𝑥 + ϕ 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+4. Solve as exact DE
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+To check if Φ can be a function of x alone, Φ(x):
+                                                                        1 𝜕𝑀 𝜕𝑁
+     1 𝜕𝑀   𝜕𝑁                                                         ‫ 𝑦𝜕 𝑁׬‬− 𝜕𝑥 𝑑𝑥
+Is        −           a function of only x?            If yes, ϕ = 𝑒
+     𝑁 𝜕𝑦   𝜕𝑥
+                                                                 Arbitrary terms from the
+                                                                 integral are set to zero
+To check if Φ can be a function of y alone, Φ(y):
+                                                                        −1 𝜕𝑀 𝜕𝑁
+   −1 𝜕𝑀   𝜕𝑁                                                          ‫ 𝑦𝜕 𝑀 ׬‬− 𝜕𝑥 𝑑𝑦
+Is       −              a function of only y?          If yes, ϕ = 𝑒
+   𝑀 𝜕𝑦    𝜕𝑥
+                                                                 Arbitrary terms from the
+                                                                 integral are set to zero
+
+Note that this is not an exhaustive list of all possible forms of the IF. But for IE 40,
+we will only consider these forms.
+The IF
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                       − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+1. Check if in general form
+     𝑀 𝑥, 𝑦 = − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥
+     𝑁 𝑥, 𝑦 = 2𝑦
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                       − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+2. Check if exact DE
+      𝑀 𝑥, 𝑦 = − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥
+      𝑁 𝑥, 𝑦 = 2𝑦
+
+           𝜕𝑀
+              = −6𝑦𝑐𝑜𝑡𝑥
+           𝜕𝑦
+           𝜕𝑁
+              =0
+           𝜕𝑥
+           → Not exact DE!
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                        − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+3. Find Φ
+       𝑀 𝑥, 𝑦 = − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥
+       𝑁 𝑥, 𝑦 = 2𝑦
+                                 𝜕𝑀(𝑥,𝑦)                     𝜕𝑁(𝑥,𝑦)
+           From earlier,                 = −6𝑦𝑐𝑜𝑡𝑥     and           =0
+                                   𝜕𝑦                          𝜕𝑥
+           ϕ 𝑥 :
+                      1 𝜕𝑀   𝜕𝑁
+                           −    =𝑓 𝑥
+                      𝑁 𝜕𝑦   𝜕𝑥
+                       1
+                         −6𝑦𝑐𝑜𝑡𝑥 − 0 = −3𝑐𝑜𝑡𝑥
+                      2𝑦
+                      → Yes, function of x alone!
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                        − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0   Note: We will disregard
+                                                                            the     absolute   value
+                                                                            symbol here on ln but
+                                                                            assume that the function
+3. Find Φ                                                                   that the natural log is
+                                                       𝑐𝑜𝑠𝑥                 being applied to is
+                          ‫ ׬‬−3𝑐𝑜𝑡𝑥 𝑑𝑥             −3 ‫׬‬      𝑑𝑥              positive (otherwise it
+           ϕ 𝑥 = 𝑒              = 𝑒                    𝑠𝑖𝑛𝑥
+                                                                            would be undefined
+           Let u = sin x, du = cos x dx                                     since ln is only defined
+                                                                            for positive numbers)
+                                   cos 𝑥       1
+           Considering ‫׬‬                 𝑑𝑥 = ‫𝑢𝑑 ׬‬
+                                   sin 𝑥       𝑢
+                                             = 𝑙𝑛 𝑢      → 𝑙𝑛 sin 𝑥
+           ϕ 𝑥 = 𝑒 −3 ln sin 𝑥
+                      ln sin 𝑥 −3
+                   =𝑒
+                          1
+                   =
+                        sin3 𝑥
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                        − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+3. Find Φ
+                           1
+           ϕ 𝑥 =
+                         sin3 𝑥
+           Plugging in Φ…
+                  ϕ 𝑀 𝑥, 𝑦 𝑑𝑥 + ϕ 𝑁 𝑥, 𝑦 𝑑𝑦 = 0
+                           1              2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 +    1
+                                 (−1)  3𝑦                                    2𝑦𝑑𝑦 = 0
+                        sin3 𝑥                                      sin3 𝑥
+                        −3𝑦 2 cos 𝑥   cos 𝑥           2𝑦
+                                    − 2 𝑑𝑥 +               𝑑𝑦 = 0
+                           𝑠𝑖𝑛4 𝑥     𝑠𝑖𝑛 𝑥         𝑠𝑖𝑛3 𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                        − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+3. Find Φ
+            −3𝑦 2 cos 𝑥  cos 𝑥                   2𝑦
+                        − 2               𝑑𝑥 +        𝑑𝑦 = 0
+              𝑠𝑖𝑛4 𝑥     𝑠𝑖𝑛 𝑥                 𝑠𝑖𝑛3 𝑥
+
+
+           Checking if Exact DE:
+                      𝜕𝑀   −6𝑦 cos 𝑥
+                         =
+                      𝜕𝑦    𝑠𝑖𝑛4 𝑥
+                      𝜕𝑁   −6𝑦 cos 𝑥
+                         =
+                      𝜕𝑥    𝑠𝑖𝑛4 𝑥
+                      → Exact DE!
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                        − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+4. Solve as exact DE
+           cos 𝑥    cos 𝑥         2𝑦
+ −3𝑦 2            −               𝑑𝑥 + 𝑑𝑦 = 0
+           𝑠𝑖𝑛4 𝑥   𝑠𝑖𝑛2 𝑥      𝑠𝑖𝑛3 𝑥
+                              2𝑦
+           ‫׬‬ 𝑁 𝑥, 𝑦 𝑑𝑦 =  ‫𝑛𝑖𝑠 ׬‬3 𝑥 𝑑𝑦
+                           𝑦2
+                       = 3 + ℎ(𝑥)
+                         𝑠𝑖𝑛 𝑥
+                              = 𝐹(𝑥, 𝑦)
+           𝜕𝐹                     −3𝑦 2 cos 𝑥     ′ 𝑥             cos 𝑥    cos 𝑥
+              = 𝑀 𝑥, 𝑦          =             + ℎ       = −3𝑦 2          −
+           𝜕𝑥                       𝑠𝑖𝑛4 𝑥                        𝑠𝑖𝑛4 𝑥   𝑠𝑖𝑛2 𝑥
+                                    ′           cos 𝑥
+                                →ℎ 𝑥 =− 2
+                                                𝑠𝑖𝑛 𝑥
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 1:                         − 3𝑦 2 𝑐𝑜𝑡𝑥 + sin 𝑥 cos 𝑥 𝑑𝑥 + 2𝑦𝑑𝑦 = 0
+
+4. Solve as exact DE
+                      cos 𝑥
+           → ℎ′ 𝑥 =− 2
+                      𝑠𝑖𝑛 𝑥
+              ′            cos 𝑥
+           ‫ ׬‬ℎ 𝑥 𝑑𝑥 = ‫ ׬‬− 𝑠𝑖𝑛2 𝑥 𝑑𝑥
+                      Let u = sin x, du = cos x dx
+                                      1
+                           = ‫ ׬‬− 2 𝑑𝑢
+                                     𝑢
+                               1      1
+                           =        →
+                               𝑢    sin 𝑥
+                               𝒚𝟐        𝟏
+           → 𝑭 𝒙, 𝒚        =        +        =𝑪
+                             𝒔𝒊𝒏𝟑 𝒙    𝐬𝐢𝐧 𝒙
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+1. Check if in general form
+     𝑀 𝑥, 𝑦 = 2𝑥𝑦 − 𝑦 2 + 𝑦
+     𝑁 𝑥, 𝑦 = −4𝑥𝑦 + 3𝑥 2 + 3𝑥
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+2. Check if exact DE
+      𝑀 𝑥, 𝑦 = 2𝑥𝑦 − 𝑦 2 + 𝑦
+      𝑁 𝑥, 𝑦 = −4𝑥𝑦 + 3𝑥 2 + 3𝑥
+
+           𝜕𝑀
+              = 2𝑥 − 2𝑦 + 1
+           𝜕𝑦
+           𝜕𝑁
+              = −4𝑦 + 6𝑥 + 3
+           𝜕𝑥
+           → Not exact DE!
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+3. Find Φ
+       𝑀 𝑥, 𝑦 = 2𝑥𝑦 − 𝑦 2 + 𝑦
+       𝑁 𝑥, 𝑦 = −4𝑥𝑦 + 3𝑥 2 + 3𝑥
+                                  𝜕𝑀                             𝜕𝑁
+           From earlier,             = 2𝑥 − 2𝑦 + 1         and      = −4𝑦 + 6𝑥 + 3
+                                  𝜕𝑦                             𝜕𝑥
+           Is Φ(x)?
+           1 𝜕𝑀   𝜕𝑁                 1
+                −            =                         2𝑥 − 2𝑦 + 1 − −4𝑦 + 6𝑥 + 3
+           𝑁 𝜕𝑦   𝜕𝑥           −4𝑥𝑦+ 3𝑥 2 +3𝑥
+                                −4𝑥+2𝑦−2
+                             =
+                               −4𝑥𝑦+ 3𝑥 2 +3𝑥
+                         → Not Φ(x)
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+3. Find Φ
+       𝑀 𝑥, 𝑦 = 2𝑥𝑦 − 𝑦 2 + 𝑦
+       𝑁 𝑥, 𝑦 = −4𝑥𝑦 + 3𝑥 2 + 3𝑥
+                                  𝜕𝑀                         𝜕𝑁
+           From earlier,             = 2𝑥 − 2𝑦 + 1     and      = −4𝑦 + 6𝑥 + 3
+                                  𝜕𝑦                         𝜕𝑥
+           Is Φ(y)?
+           −1 𝜕𝑀   𝜕𝑁               −1
+                 −            =              2𝑥 − 2𝑦 + 1     − −4𝑦 + 6𝑥 + 3
+           𝑀 𝜕𝑦    𝜕𝑥           2𝑥𝑦− 𝑦 2 +𝑦
+                               2(2𝑥−𝑦+1)        2
+                             =              →
+                               𝑦(2𝑥−𝑦+1)        𝑦
+                         → Φ(y)
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+3. Find Φ
+                          2
+                        ‫𝑦𝑑𝑦׬‬
+           Φ(y) = 𝑒
+                   = 𝑒 2 ln 𝑦
+                      ln 𝑦 2
+                   =𝑒
+                   = 𝑦2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+3. Find Φ
+       Φ(y) = 𝑦 2     2𝑥𝑦 − 𝑦 2 + 𝑦 𝑑𝑥 + −4𝑥𝑦 + 3𝑥 2 + 3𝑥 𝑑𝑦 = 0
+       Plugging in Φ…
+       Show new DE is exact
+              𝑦 2 2𝑥𝑦 − 𝑦 2 + 𝑦 𝑑𝑥 + 𝑦 2 −4𝑥𝑦 + 3𝑥 2 + 3𝑥 𝑑𝑦 = 0
+       →      2𝑥𝑦 3 − 𝑦 4 + 𝑦 3 𝑑𝑥 + −4𝑥𝑦 3 + 3𝑥 2 𝑦 2 + 3𝑥𝑦 2 𝑑𝑦 = 0
+                      𝜕𝑀
+                         = 6𝑥𝑦 2 − 4𝑦 3 + 3𝑦 2
+                      𝜕𝑦
+                                                       → Exact DE!
+                      𝜕𝑁
+                         = −4𝑦 3 + 6𝑥𝑦 2 + 3𝑦 2
+                      𝜕𝑥
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determining the IF
+Example 2:                        𝑦 2𝑥 − 𝑦 + 1 𝑑𝑥 − 𝑥 4𝑦 − 3𝑥 − 3 𝑑𝑦 = 0
+
+4. Solve as exact DE
+        2𝑥𝑦 3 − 𝑦 4 + 𝑦 3 𝑑𝑥 + −4𝑥𝑦 3 − 3𝑥 2 𝑦 2 − 3𝑥𝑦 2 𝑑𝑦 = 0
+       Working simultaneously on M and N…
+           ‫ ׬ = 𝑥𝑑 𝑀 ׬‬2𝑥𝑦 3 − 𝑦 4 + 𝑦 3 𝑑𝑥
+                       = 𝑥 2 𝑦 3 − 𝑥𝑦 4 + 𝑥𝑦 3 + 𝑔(𝑦)
+           ‫ ׬ = 𝑥𝑑 𝑁 ׬‬−4𝑥𝑦 3 − 3𝑥 2 𝑦 2 − 3𝑥𝑦 2 𝑑𝑦
+                  = −𝑥𝑦 4 + 𝑥 2 𝑦 3 + 𝑥𝑦 3 + ℎ(𝑥)
+           F x, y = 𝑥 2 𝑦 3 − 𝑥𝑦 4 + 𝑥𝑦 3 + 𝑔 𝑦 = −𝑥𝑦 4 + 𝑥 2 𝑦 3 + 𝑥𝑦 3 + ℎ 𝑥
+           𝑭 𝒙, 𝒚 = 𝒙𝟐 𝒚𝟑 − 𝒙𝒚𝟒 + 𝒙𝒚𝟑 = 𝑪
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+
+ Solve the following DEs:
+ 1. y 2 dx + 3xy − y 2 − 1 dy = 0
+ 2. (x 2 + y 2 + x)dx + xydy = 0
+
+ where Φ(x) or Φ(y) works, also try to obtain a solution using Φ(x,y)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+
+ Solve the following DEs:
+ 1. y 2 dx + 3xy − y 2 − 1 dy = 0
+ 2. (x 2 + y 2 + x)dx + xydy = 0
+
+ where Φ(x) or Φ(y) works, also try to obtain a solution using Φ(x,y)
+
+
+           𝟑 −𝐲 𝟒   −𝐲 𝟐
+ 1.    𝐱𝐲 +       +      =𝐂
+              𝟒       𝟐
+       𝐱𝟐𝐲𝟐  𝐱𝟒    𝐱𝟑
+ 2.     𝟐
+            + + =𝐂
+             𝟒     𝟑
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

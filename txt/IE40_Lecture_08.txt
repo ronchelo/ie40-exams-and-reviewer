@@ -1,0 +1,506 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                         Lecture 08:
+                                      Vector space, subspace, column space, null space
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Vectors
+
+        Vector operations
+        • Vector addition
+
+
+
+
+  Recall: vectors are represented as arrows starting from the origin and ending at a coordinate
+
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Vectors
+
+        Vector operations
+        • Vector addition
+        • Scalar multiplication
+
+
+
+
+  Recall: vectors are represented as arrows starting from the origin and ending at a coordinate
+
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Vectors
+
+        Recall: vector operations
+
+
+        Vector addition
+        Scalar multiplication
+
+
+        Combining the two operations above, we get linear combinations
+
+
+        Examples:        *note: when we say vector, we mean column vectors/matrix
+                                     1      0     1
+        Vector addition:                 +     =
+                                    −2      3     1
+
+                                                           4   8
+        Scalar multiplication:                         2     =
+                                                           1   2
+
+                                                           1    1   −1
+        Linear combination:                            2     −3   =
+                                                           0    2   −6
+
+IE 40: Mathematical Methods for Industrial Engineers                         Leonardo Espenilla, UP Diliman
+Vectors
+
+        (informal definition) The dimension of a vector is its number of components
+
+
+        2-dimensional vectors have two components
+         1 0 −3
+            ,  ,      are some examples of 2-dimensional vectors
+         2 0 √2
+
+
+        3-dimensional vectors have three components
+         1 0      −1
+         1 , 0 , 2 are some examples of 3-dimensional vectors
+         1 0 100
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+                                                       Exercise
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers              Leonardo Espenilla, UP Diliman
+Exercise
+        Given a set and an operation, can we always apply the operation and still result in
+        a member of the set?
+                  SET                     OPERATION 1                 OPERATION 2
+       1) {-1, 0, 1}                                      Multiply any two        Add any two members of
+                                                         members of the set                the set
+                                                                 YES               NO (e.g. fails on -1 & -1)
+
+
+                                                        Multiply by a scalar k     Add any three members
+       2) The set of all
+                                                                                         of the set
+          negative real                                  NO (fails on k ≤ 0)
+          numbers                                                                             YES
+
+
+       3) All sol’ns to y = 2x                         Multiply vector solution     Add any two solution
+                1 0 −1                                       by scalar k                  vectors
+          E.g.     ,    ,
+                2 0 −2                                                                        YES
+                                                                 YES
+
+       4) All solutions to y = 1-x                     Multiply vector solution     Add any two solution
+               0 −1 1                                        by scalar k                  vectors
+          E.g. ,         ,
+               1     2     0
+                                                          NO (fails on k=0)                            1   1
+                                                                                  NO (e.g. fails on      +   )
+                                                                                                       0   0
+IE 40: Mathematical Methods for Industrial Engineers                                                Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        A set is closed under an operation if performing that operation on elements of
+        the set always produces a result also in the set
+
+
+        A vector space is a set of vectors that is closed under both vector addition and
+        scalar multiplication
+
+
+        R2 (the set of all 2-dimensional vectors) is a trivial example of a vector space
+
+
+                                                                                      1
+        In the case of R2, it is easy to see that taking a vector from this set (e.g.   ) and
+                                                                                      2
+        performing vector addition (with another vector in R2) or scalar multiplication on
+        it, will still result in a vector in R2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        (informal definition) The dimension of a vector space is the minimum number of
+        components needed to describe a vector belonging to a vector space
+
+
+        R2 is a 2-dimensional vector space since all vectors here are 2-dimensional vectors
+
+
+        R3 is a 3-dimensional vector space since all vectors here are 3-dimensional vectors
+
+
+
+        Example:
+                                                                  1
+        Which vector space/s among R1, R2 and R3 contain vector 0 ?
+                                                                  0
+         Only R3 may contain this vector since R1 and R2 only accommodate up to 1 and 2
+                                    components respectively.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        • R2 = the set of all 2-dimensional vectors = xy plane
+                                        1 0 −2.145
+            o Some vectors from R2:        ,    ,
+                                        0 0        999
+
+
+
+        Some more examples of vector spaces:
+
+
+        • R3 = the set of all 3-dimensional vectors
+                                         1    0     0
+             o Some vectors from R3: 2 , 0 , 0
+                                         3 −1 0
+        • R1 = the set of all 1-dimensional vectors
+             o Some vectors from R1: 1 , 0 , 2
+        • R𝑛 = the set of all 𝑛-dimensional vectors (where 𝑛 is some fixed positive integer)
+
+                           Aside from the set of vectors in R𝑛, are there other vector spaces?
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        Is the set of vectors in R2 having a positive 2nd component (y) a vector space?
+
+
+
+
+        No! Not closed under scalar multiplication.
+
+
+
+
+  Recall: vectors are represented as arrows starting from the origin and ending at a coordinate
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        Is a line in R2 NOT PASSING THROUGH THE ORIGIN a vector space?
+
+
+
+
+        No! Not a vector space (not closed under scalar multiplication)
+
+
+
+
+  Recall: vectors are represented as arrows starting from the origin and ending at a coordinate
+
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        Is a line in R2 PASSING THROUGH THE ORIGIN a vector space?
+
+
+
+
+        Yes, this is a vector space! It is closed under both scalar mult. and vector addition.
+
+
+        A vector space within another vector space is called a subspace of that vector
+        space. In this case, this vector space is a subspace of R2
+
+
+  Recall: vectors are represented as arrows starting from the origin and ending at a coordinate
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        Subspaces of R2
+        1. The set of all vectors in R2 (a vector space is considered a subspace of its own)
+
+
+                                                                                  0
+        2. The set of all vectors on ANY single line passing through the origin
+                                                                                  0
+
+                                                                 0
+        3. The set containing only the zero vector in R2, i.e.
+                                                                 0
+
+
+        Every vector subspace always includes the zero vector because scalar
+        multiplication to zero should be allowed to be closed under this operation
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        Subspaces of R3
+        1. The set of all vectors in R3
+
+
+                                                                                 0
+        2. The set of all vectors on ANY single plane passing through the origin 0
+                                                                                 0
+
+                                                                                0
+        3. The set of all vectors on ANY single line passing through the origin 0
+                                                                                0
+
+                                                                 0
+        4. The set containing only the zero vector in R3, i.e.   0
+                                                                 0
+
+        Every vector space always includes the zero vector because scalar multiplication
+        to zero should be allowed to be closed under this operation
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Vector spaces
+
+        Subspaces of R2
+        1. The set of all vectors in R2
+                                                                                  0
+        2. The set of all vectors on ANY single line passing through the origin
+                                                                                  0
+                                                                 0
+        3. The set containing only the zero vector in R2, i.e.
+                                                                 0
+
+
+        Subspaces of R3
+        1. The set of all vectors in R3
+                                                                                  0
+        2. The set of all vectors on ANY single plane passing through the origin 0
+                                                                                  0
+                                                                                0
+        3. The set of all vectors on ANY single line passing through the origin 0
+                                                                                0
+                                                                0
+        4. The set containing only the zero vector in R3, i.e. 0
+                                                                0
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+Matrix multiplication
+
+        Recall: matrix multiplication
+                                                          1
+            1 2                 3 4
+                                                          0
+         A= 5 1                 4 −5                   X=
+                                                          1
+            0 0                 2 3
+                                                          0
+
+             (𝑟𝑜𝑤 1 𝑜𝑓 𝐴) ∙ (𝑐𝑜𝑙𝑢𝑚𝑛 𝑚𝑎𝑡𝑟𝑖𝑥 𝑋)                   1+0+3+0     4
+        AX = (𝑟𝑜𝑤 2 𝑜𝑓 𝐴) ∙ (𝑐𝑜𝑙𝑢𝑚𝑛 𝑚𝑎𝑡𝑟𝑖𝑥 𝑋)                 = 5+0+4+0   = 9
+             (𝑟𝑜𝑤 3 𝑜𝑓 𝐴) ∙ (𝑐𝑜𝑙𝑢𝑚𝑛 𝑚𝑎𝑡𝑟𝑖𝑥 𝑋)                   0+0+2+0     2
+
+        Let us call this the dot product way of multiplying matrices
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Matrix multiplication
+
+        Matrices can be multiplied in other ways and still give the same result.
+                                                          1
+            1 2                 3 4
+                                                          0
+         A= 5 1                 4 −5                   X=
+                                                          1
+            0 0                 2 3
+                                                          0
+
+        Let Aij = matrix of the jth column of A (for some specified value of j)
+                         1                2             3            4
+                   Ai1 = 5          Ai2 = 1       Ai3 = 4    Ai4 = −5
+                         0                0             2            3
+
+        For the column way of multiplying,
+
+     AX = (1st comp. of X)𝐴𝑖1 + (2nd comp. of X)𝐴𝑖2 + (3rd comp. of X)𝐴𝑖3 + (4th comp. of X)𝐴𝑖4
+           1     2     3      4                                 4
+    AX = 1 5 + 0 1 + 1 4 + 0 −5                               = 9   This is the same product we obtained
+           0     0     2      3                                 2   from the dot product way of multiplying
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                         Leonardo Espenilla, UP Diliman
+Column space
+
+                              0                        1
+        Consider a matrix 𝐴 = 1                        1
+                              2                        1
+
+        The column space of a matrix A, denoted C(A) is the set of all linear combinations
+        of the (column) vectors of A
+
+
+        C(A) is a vector space
+
+
+        C(A) is also a subspace of R3 (since it is made up of vectors in R3)
+
+
+        In general, the column space of an 𝑚 x 𝑛 matrix A lies in the vector space Rm
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Column space
+
+                              0                        1
+        Consider a matrix 𝐴 = 1                        1
+                              2                        1
+
+                                                                          𝑥1
+        Consider the system of equations AX=B (where B is unknown and X = 𝑥 )
+                                                                          2
+
+
+
+        Another way of expressing AX using column way:
+
+             0               1 𝑥      0      1
+                                1
+        𝐴𝑥 = 1               1 𝑥 = 𝑥1 1 + 𝑥2 1
+                                2
+             2               1        2      1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                       Leonardo Espenilla, UP Diliman
+Null space
+
+                              0                        1
+        Consider a matrix 𝐴 = 1                        1
+                              2                        1
+
+        The null space of a matrix A, denoted N(A) is the set of all vectors X such that the
+        matrix equation AX = 0 is satisfied (*note: 0 is a zero vector of appropriate size)
+
+
+        N(A) is a vector space
+
+
+        N(A) is also a subspace of R2 (since it is made up of vectors in R2)
+
+
+        In general, the null space of an 𝑚 x 𝑛 matrix A lies in the vector space Rn
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                  Leonardo Espenilla, UP Diliman
+Null space
+
+                              0                        1
+        Consider a matrix 𝐴 = 1                        1
+                              2                        1
+
+                                                                                  𝑥1
+        Consider the system of equations AX=0 (where 0 is the zero vector and X = 𝑥 )
+                                                                                        2
+        Using column way to express AX=0:
+
+          0 1 𝑥   0
+               1
+          1 1 𝑥 = 0
+               2
+          2 1     0
+
+           0      1   0
+        𝑥1 1 + 𝑥2 1 = 0
+           2      1   0
+
+
+                                                 𝑥1             0      1   0
+        The null space is the set of all vectors 𝑥 such that 𝑥1 1 + 𝑥2 1 = 0
+                                                  2
+                                                                2      1   0
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Self-study
+
+        1. Determine whether each of the following subsets of R3 are subspaces of R3.
+                                       𝑥1
+              a) The plane of vectors 𝑥2 where the first and third components are both zero
+                                       𝑥3
+                                       𝑥1
+              b) The plane of vectors 𝑥2 where the first component is one
+                                       𝑥3
+                                                    𝑥1
+              c) The union of the plane of vectors 𝑥2 where the second component is zero with
+                                                    𝑥3
+                                       𝑥1
+                 the plane of vectors 𝑥2 where the third component is zero
+                                       𝑥3
+                                                  1      0
+              d) All combinations of the vectors 0 and 1
+                                                  0      1
+                                                  1      2
+              e) All combinations of the vectors 1 and 2
+                                                  1      2
+                                       𝑥1
+              f) The plane of vectors 𝑥2 where 3x1 – x2 + x3 = 0
+                                       𝑥3
+                                       𝑥1
+              g) The plane of vectors 𝑥2 where x1 + x2 + x3 = 1
+                                       𝑥3
+
+IE 40: Mathematical Methods for Industrial Engineers                                Leonardo Espenilla, UP Diliman
+Self-study
+
+        2. Describe (geometrically) the column space of the matrices:
+                   1 −1
+             a)
+                   0 0
+                   0 0 3
+             b)
+                   1 2 3
+                   0 0
+             c)
+                   0 0
+
+        3. Describe (geometrically) all the subspaces of R4
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                    Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+

@@ -1,0 +1,429 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 7:
+Solving Systems of Linear Equations:
+Types of Solutions to Systems
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Determine the rank of a matrix
+ • Understand Rank Theorem
+ • Use the rank of a matrix to determine the type of solution to
+   systems of equations
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Rank of a Matrix
+Determining the rank of a matrix, Rank
+Theorem
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank of a Matrix
+ The rank of a matrix A is the order of the largest square submatrix that has a non-zero
+ determinant, denoted as r(A)
+
+ Example:                               A is 3x4
+    1 2 3   4
+ A= 2 1 4   3                           → largest square submatrix is 3x3
+    3 0 −5 −10                          → r(A) ≤ 3
+
+ Consider submatrix obtained from eliminating column 1
+  2 3      4
+  1 4      3
+  0 −5 −10
+
+  2    3   4
+  1    4   3 = −40 ≠ 0 → r(A) = 3
+  0    −5 −10
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank of a Matrix
+ The rank of a matrix A is the order of the largest square submatrix that has a non-zero
+ determinant, denoted as r(A)
+
+ Example:
+    1 2           1 2             B is 4x4
+
+ B= 2 4           2 4             → largest square submatrix is 4x4
+    3 4           5 6
+    0 0           0 0             → r(B) ≤ 4
+
+ There is only one 4x4 submatrix and we can immediately conclude its determinant is zero. Why?
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank of a Matrix
+ The rank of a matrix A is the order of the largest square submatrix that has a non-zero
+ determinant, denoted as r(A)
+
+ Example:
+    1 2           1 2             B is 4x4
+
+ B= 2 4           2 4             → largest square submatrix is 4x4
+    3 4           5 6
+    0 0           0 0             → r(B) ≤ 4
+
+ There is only one 4x4 submatrix and we can immediately conclude its determinant is zero. Why?
+ • We have a row of zeroes (recall theorems on determinants).
+ → r(B) cannot be 4 and r(B) ≤ 4
+ → r(B) ≤ 3
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank of a Matrix
+ The rank of a matrix A is the order of the largest square submatrix that has a non-zero
+ determinant, denoted as r(A)
+
+ Example:
+    1 2           1 2             B is 4x4
+
+ B= 2 4           2 4             → largest square submatrix is 4x4
+    3 4           5 6
+    0 0           0 0             → r(B) ≤ 4
+
+ There is only one 4x4 submatrix and we can immediately conclude its determinant is zero. Why?
+ • We have a row of zeroes (recall theorems on determinants).
+ → r(B) cannot be 4 and r(B) ≤ 4
+ → r(B) ≤ 3
+ •  Though there are multiple 3x3 submatrices, they all have det = 0 because either it contains a row
+    of zeroes or proportional rows (recall theorems on determinants)
+ → r(B) cannot be 3 and r(B) ≤ 3
+ → r(B) ≤ 2
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank of a Matrix
+ The rank of a matrix A is the order of the largest square submatrix that has a non-zero
+ determinant, denoted as r(A)
+
+ Example:
+    1 2           1 2             B is 4x4
+
+ B= 2 4           2 4             → largest square submatrix is 4x4
+    3 4           5 6
+    0 0           0 0             → r(B) ≤ 4
+
+ Let’s check if r(B) = 2, i.e. can we find a 2x2 submatrix with nonzero det?
+
+                                     1    2
+ Consider the 2x2 submatrix
+                                     3    4
+ det = (1)(4) – (2)(3) = -2
+ → r(B) = 2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank Theorem
+ Rank Theorem:
+
+ • The rank of a matrix is not altered by any sequence of elementary row operations
+
+ • Let A and B be two m x n matrices. If r(A) = r(B), then A and B are rank-equivalent
+
+ • If r(A) = r(B) = n, then r(AB) = r(BA) = n if the product AB and BA exist
+
+ We can use this theorem (specifically, the first two bullets) to determine the rank of a matrix by
+ first simplifying it with elementary row operations then obtain the rank of the reduced matrix
+ instead.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank Theorem
+ Example:
+                     7              8    9 10
+                     5              6    7 8
+ Find r(C) where C =
+                     3              4    5 6
+                     1              2    3 4
+
+ Suppose we performed the ff. elementary row operations
+ • R 1’ = R 1 – R 2
+ • R 2’ = R 2 – R 3
+ • R 3’ = R 3 – R 4
+
+   2       2    2    2
+   2       2    2    2         No 4x4 submatrix with nonzero det (identical rows)
+ →                             No 3x3 submatrix with nonzero det(identical rows)
+   2       2    2    2
+   1       2    3    4
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Rank Theorem
+ Example:
+                     7              8    9 10                     Generally easier to determine rank of a
+                     5              6    7 8                      matrix in row echelon / upper triangular form
+ Find r(C) where C =                                              • Easier to identify rows of zeroes, identical
+                     3              4    5 6
+                     1              2    3 4                        rows, and “boxes” of zeroes
+
+ Suppose we performed the ff. elementary row operations
+ • R 1’ = R 1 – R 2
+ • R 2’ = R 2 – R 3
+ • R 3’ = R 3 – R 4
+
+   2       2    2    2
+   2       2    2    2         No 4x4 submatrix with nonzero det (identical rows)
+ →                             No 3x3 submatrix with nonzero det(identical rows)
+   2       2    2    2
+   1       2    3    4                                                                          2   2
+                               We can find at least one 2x2 submatrix with nonzero det, i.e.,         = 2 → r(C) = 2
+                                                                                                1   2
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+Any system of equation will have one of three
+types of solutions:
+
+1) Unique solution – only one set of values
+of x1, x2, …, xn will satisfy the system
+
+2) Non-unique solution (or infinitely many
+solutions) – multiple combinations of values
+of x1, x2, …, xn will satisfy the system
+• Occurs when a system is under-constrained
+
+3) No Solution – no combination of values of
+x1, x2, …, xn will satisfy the system
+• Occurs when the system of equations is
+    inconsistent (e.g. equation where 0 = 1)
+
+IE 40: Mathematical Methods for Industrial Engineers
+Ranks and Types of Solutions to Systems
+Ranks can be applied to determine the type of
+solution to a system of linear equations (recall
+A:B can be used to express the system as an
+augmented matrix)
+
+ • If r(A) = r(A:B) = n, the solution is unique
+ • If r(A) = r(A:B) < n, the solution is non-unique
+ • If r(A) < r(A:B), there is no solution
+          where n = # of columns of A
+                   = # of unknowns of the system)
+
+To more easily determine rank, we can first reduce
+the system (to upper triangular form) using
+elementary row operations
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                                         •   If r(A) = r(A:B) = n, the solution is unique
+Example 1:                                                               •   If r(A) = r(A:B) < n, the solution is non-unique
+       1 3 1 2                                                           •   If r(A) < r(A:B), there is no solution
+                                                                                       where n = # of columns of A
+A:B =  2 7 4 9                                                                          = # of unknowns of the system)
+       3 9 6 9                        A is a 3x3 matrix
+                                      A:B is a 3x4 matrix (we can ignore the “pipe”)
+            1 3 1 2                   n = 3 (# of unknowns/cols of A)
+            0 1 2 5
+            0 0 1 1
+
+r(A) = 3              (det(A) = (1)(1)(1) = 1)
+r(A:B) = 3            (A is a submatrix of A:B and r(A:B) ≤ 3)
+
+r(A) = r(A:B) = n = 3 → unique solution
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                                         •   If r(A) = r(A:B) = n, the solution is unique
+Example 2:                                                               •   If r(A) = r(A:B) < n, the solution is non-unique
+       1 −2 1                  4                                         •   If r(A) < r(A:B), there is no solution
+                                                                                       where n = # of columns of A
+A:B =  2 −3 1                 10                                                        = # of unknowns of the system)
+       3 −4 1                 16         A is a 3x3 matrix
+                                         A:B is a 3x4 matrix (we can ignore the “pipe”)
+            1 −2 1              2        n = 3 (# of unknowns/cols of A)
+            0 1 −1              2
+            0 0  0              0
+
+r(A) = 2              (No nonzero 3x3 det due to 0 row. Easy to find 2x2 nonzero det)
+r(A:B) = 2            (No nonzero 3x3 det due to 0 row. Easy to find 2x2 nonzero det)
+
+r(A) = r(A:B) < n = 3 → non-unique solution
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                                         •   If r(A) = r(A:B) = n, the solution is unique
+Example 3:                                                               •   If r(A) = r(A:B) < n, the solution is non-unique
+       1 2 −1 6                                                          •   If r(A) < r(A:B), there is no solution
+                                                                                       where n = # of columns of A
+A:B =  2 6 −2 12                                                                        = # of unknowns of the system)
+       1 4 −1 9                          A is a 3x3 matrix
+                                         A:B is a 3x4 matrix (we can ignore the “pipe”)
+            1 2 −1            6          n = 3 (# of unknowns/cols of A)
+            0 1 0             0
+            0 0 0             3
+
+r(A) = 2              (No nonzero 3x3 det due to 0 row. Easy to find 2x2 nonzero det)
+r(A:B) = 3            (det(A:B) = (1)(1)(3) = 3)
+
+r(A) = 2 < r(A:B) = 3 → no solution
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                                      •   If r(A) = r(A:B) = n, the solution is unique
+Example 4:                                                            •   If r(A) = r(A:B) < n, the solution is non-unique
+Determine the values of k that will give:                             •   If r(A) < r(A:B), there is no solution
+                                                                                    where n = # of columns of A
+a) unique solution, b) non-unique solution, and c) no                                = # of unknowns of the system)
+solution, to the given system of equations
+
+
+
+Solution:
+                                                         R3’ = R3 – R2
+                                                                                                           After reducing to
+                                                                                                           upper triangular,
+                                                                                                           we focus only on
+     R2’ = R2 + 2R1                                    Factor terms                                        these terms that
+                                                                                                           affect det(A) and
+                                                                                                           det(A:B)
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                         •   If r(A) = r(A:B) = n, the solution is unique
+Solution (cont):                                         •   If r(A) = r(A:B) < n, the solution is non-unique
+                                                         •   If r(A) < r(A:B), there is no solution
+                                                                       where n = # of columns of A
+                                                                        = # of unknowns of the system)
+
+
+
+                                                         → only need to determine cases when
+• Unique if r(A) = r(A:B) = n                            k = 7, 3, -7 (non-unique/no solution)
+      k-7≠0 k+7≠0                                k–3≠0
+      k ≠ -7, 3, 7                                       when k = 7,                      𝑣    𝑣    0 𝑣
+                                                         r(A) = 2                         0    0    𝑣 𝑣
+                                                         r(A:B) = 3                       0    0    𝑣 0
+• Non-unique if r(A) = r(A:B) < n                                                         𝑣    0    𝑣
+                                                         → no solution
+                                                                                          0    𝑣    𝑣
+                                                                                          0    𝑣    0
+• No solution if r(A) < r(A:B)                                                            𝑣    𝑣    0
+       k=7                                                                                0    𝑣    𝑣 ≠0
+                                                                                          0    0    𝑣
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                         •   If r(A) = r(A:B) = n, the solution is unique
+Solution (cont):                                         •   If r(A) = r(A:B) < n, the solution is non-unique
+                                                         •   If r(A) < r(A:B), there is no solution
+                                                                       where n = # of columns of A
+                                                                        = # of unknowns of the system)
+
+
+
+                                                         → only need to determine cases when
+• Unique if r(A) = r(A:B) = n                            k = 7, 3, -7 (non-unique/no solution)
+      k-7≠0 k+7≠0                                k–3≠0
+      k ≠ -7, 3, 7                                       when k = 3,                      𝑣 𝑣 𝑣 𝑣
+                                                         r(A) = 2                         0 𝑣 𝑣 𝑣
+                                                         r(A:B) = 3                       0 0 0 𝑣
+• Non-unique if r(A) = r(A:B) < n                                                         𝑣 𝑣 𝑣
+                                                         → no solution
+                                                                                          0 𝑣 𝑣 ≠0
+                                                                                          0 0 𝑣
+• No solution if r(A) < r(A:B)
+       k = 3, 7
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Types of Solutions to Systems
+                                                         •   If r(A) = r(A:B) = n, the solution is unique
+Solution (cont):                                         •   If r(A) = r(A:B) < n, the solution is non-unique
+                                                         •   If r(A) < r(A:B), there is no solution
+                                                                       where n = # of columns of A
+                                                                        = # of unknowns of the system)
+
+
+
+                                                         → only need to determine cases when
+• Unique if r(A) = r(A:B) = n                            k = -7, 3, 7 (non-unique/no solution)
+      k-7≠0 k+7≠0                                k–3≠0
+      k ≠ -7, 3, 7                                       when k = -7,                     𝑣 𝑣 𝑣 𝑣
+                                                         r(A) = 2                         0 𝑣 𝑣 0
+                                                         r(A:B) = 2                       0 0 0 0
+• Non-unique if r(A) = r(A:B) < n                                                        row of zeroes
+                                                         → non-unique
+      k = -7
+
+• No solution if r(A) < r(A:B)
+       k = 3, 7
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+1) Determine the values of k that will give: a) unique solution, b) non-unique solution, and c) no
+solution, to the given system of equations
+
+                                                2𝑥 + 6𝑦 = 2𝑘 − 2
+                                  ൞      −𝑥 + 𝑘 + 2 𝑦 + 𝑘 − 1 𝑧 = 𝑘 + 1
+                                    3𝑥 + −3𝑘 − 6 𝑦 + 𝑘 2 + 2𝑘 − 21 𝑧 = −2𝑘 − 6
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Announcements and Reminders
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Announcements and Reminders
+1. Long Exam 1 on Sep. 21 (M), 6-8pm.
+    • VENUE:
+        o Melchor Hall, 5th floor, P&G room for sections WFR and WFU
+        o IEME Building, 2nd floor, VLC 1 & 2 for sections WFR-1, WFU-1, and WFW
+    • WHAT TO BRING/NOT BRING:
+           o Black or blue pen only
+                 ▪ Correction tape/correction fluid/pencil is NOT ALLOWED
+         o Calculators are NOT ALLOWED
+     • LATECOMERS: Exam takers arriving later than 15 minutes after the exam has start will
+       not be allowed to take the exam anymore. Please come early.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

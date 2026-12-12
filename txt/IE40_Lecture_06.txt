@@ -1,0 +1,214 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 6:
+Solving Systems of Linear Equations:
+Theorems on Determinants
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Analyze the impact of elementary row operations (row swapping,
+   scalar multiplication, and row addition) on a matrix's determinant.
+ • Evaluate determinants efficiently using row reduction to transform
+   a matrix into triangular form.
+ • Apply theorems on determinants to streamline complex matrix
+   calculations
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Theorems on determinants
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Theorems on determinants
+• If a square matrix contains a row or a column whose elements are all equal to 0,
+  then |A| = 0.
+                                        1    2 0    contains a column of zeroes
+                                  𝐴= 2       3 0
+                                      −2 −5 0
+                                       |A| = 0
+
+
+• The determinant of a square matrix is equal to the determinant of its transpose, i.e.,
+  |A| = |AT|.
+                                     1 −2 3
+                               𝐴 = 0 2 −3 = 14
+                                     3 4      1
+
+                                 1   0 3
+                                −2   2 4 = 𝐴𝑇 = 14
+                                 3   −3 1
+Theorems on determinants
+• If a matrix B is obtained from A by dividing a row (col) of A by a scalar k, then
+                                  det(B) = (1 / k) det(A)
+
+                                      1 𝑎         𝑏
+                                  𝐴 = 2 𝑥        𝑦 =6                 We can effectively
+                                      4 2𝑎       2𝑏                   “factor out” a constant
+                                                                      from a row (col) of a
+                            1      𝑎    𝑏           1        𝑎   𝑏    matrix and multiply
+                        𝐵 = 4     2𝑥   2𝑦 = 2 𝐴 = 2 2        𝑥   𝑦    this constant to the
+                                                                      determinant of the
+                            4     2𝑎   2𝑏           4       2𝑎   2𝑏   resulting matrix
+
+                                         𝐵 = 12
+Theorems on determinants
+• If a matrix B is obtained from A by swapping rows (cols), then
+                                   det(B) = - det(A)
+
+                                   𝑥𝑦      𝑥−2 0              Suppose B is obtained
+                              𝐴 = 𝑥+2       0  0 =7           via the row operation:
+                                  𝑥−𝑦      𝑦+𝑧 1              R1  R2
+
+
+                                 𝑥+2        0   0
+                             𝐵 = 𝑥𝑦       𝑥 − 2 0 = −7
+                                 𝑥−𝑦      𝑦+𝑧 1
+Theorems on determinants
+• If a matrix B is obtained from A by adding multiples of a row (col) of A to another
+  row (col) of A, then
+                                       det(B) = det(A)
+*note: this theorem together                                   Suppose B is obtained
+with the preceding two                 3  5          0         via the row operation:
+theorems imply that we can                                     R1’ = R1 + 2R3
+                                   𝐴 = 2 𝑥+𝑦         3 = 12
+perform row(col) operations
+                                       𝑥  1         −𝑦
+on a matrix and know
+exactly how it will affect the
+original matrix’s determinant        3 + 2𝑥    7     −2𝑦
+                                 𝐵 =    2     𝑥+𝑦     3 = 12
+                                       𝑥       1     −𝑦
+Theorems on determinants
+• If two rows or columns of a matrix are identical, then |A| = 0.
+
+                                       2𝑥     3𝑥 − 𝑦   6𝑧
+                               |𝐴| = 2𝑥 − 𝑦     3𝑥      𝑧
+                                       2𝑥     3𝑥 − 𝑦   6𝑧
+
+                                          𝐴 =0
+
+
+• If the elements in a row/column of a matrix are multiples of the corresponding
+  elements of another row or column, then |A| = 0.
+                                       2 −3       2
+                                |𝐴| = −4 6       −4
+                                      6𝑦 1 2𝑥𝑦
+
+                                          𝐴 =0
+Theorems on determinants
+• If the elements of a row (col) may be expressed as binomials, then |A| = |B| + |C|
+  where the corresponding elements of the row (col) in B and C are the 1st and 2nd
+  terms of the binomials respectively and all other rows (cols) are unchanged.
+        2   2   3
+|𝐴| = 30 45 70 and 𝐴 = 10         This only works when changing
+                                  one col (row) at a time
+        2   3   5
+
+                      30 = 10 + 20   45 = 5 + 40 70 = 10 + 60
+       2   2 3                          2    2   3
+|𝐵| = 𝟏𝟎   𝟓 𝟏𝟎 = −10           |𝐶| = 𝟐𝟎 𝟒𝟎 𝟔𝟎 = 20
+       2   3 5                          2    3   5
+Theorems on determinants
+• The determinant of the product of two square matrices is equal to the product of
+  the determinants of the matrices.
+                   2𝑥 −3      2                   3    −4𝑎    5
+             𝐴 = −4 6𝑧 −4 = 2                𝐵 = 𝑎      6𝑏    5 =3
+                   6𝑦 1 2𝑥𝑦                      2𝑎 𝑎 + 𝑏 2𝑏 2
+                                       Let C = AB
+                               Then |C| = |AB| = |A||B| = 6
+
+
+• The determinant of a triangular matrix is equal to the product of the elements in its
+  principal diagonal.
+                                      𝑥+2      0      0
+                                 𝐴 = 𝑥𝑦       𝑥−2 0
+                                      𝑥−𝑦 𝑦+𝑧 1
+
+                             𝐴 = 𝑥 + 2 𝑥 − 2 1 = 𝑥2 − 4
+Theorems on determinants
+• The determinant of an Identity Matrix is equal to 1; |I| = 1.
+
+                                           1   0 0
+                                      𝐼3 = 0   1 0
+                                           0   0 1
+
+                                           𝐼3 = 1
+Example
+Use only theorems on determinants to find |A|. Assume all elements of A are nonzero
+                                    𝑦 2 − 𝑧 2 𝑦 + 𝑧 2𝑧
+                              𝐴 = 𝑦 2 − 𝑦𝑧        𝑧   𝑥
+                                      𝑦−𝑧         1   1
+Solution:
+       𝑦−𝑧 𝑦+𝑧        𝑦+𝑧    2𝑧
+𝐴 =     𝑦 𝑦−𝑧          𝑧     𝑥         Factor out (y-z) from col 1
+         𝑦−𝑧           1     1
+               𝑦 + 𝑧 𝑦 + 𝑧 2𝑧
+⇒ 𝐴 = (𝑦 − 𝑧)    𝑦     𝑧   𝑥           Factor out (y-z) from determinant (theorem)
+                 1     1   1
+              𝑦+𝑧 𝑦+𝑧 𝑧+𝑧
+⇒ 𝐴 = (𝑦 − 𝑧) 𝑦      𝑧     𝑥           Rewrite matrix with 𝑎33 as a binomial (z + z)
+                1    1     1
+Example
+              𝑦+𝑧 𝑦+𝑧 𝑧+𝑧
+⇒ 𝐴 = (𝑦 − 𝑧) 𝑦      𝑧      𝑥    Rewrite matrix with 𝑎33 as a binomial (z + z)
+                1    1      1
+               𝑦 𝑦 𝑧     𝑧 𝑧 𝑧        Use theorem on binomial to split into two
+⇒ 𝐴 = 𝑦−𝑧 𝑦 𝑧 𝑥 + 𝑦 𝑧 𝑥               matrices, note that 2nd matrix determinant
+               1 1 1     1 1 1        is just zero by another theorem
+              𝑦 𝑦 𝑧
+⇒ 𝐴 = (𝑦 − 𝑧) 𝑦 𝑧 𝑥              Simplify to only the one matrix with non-zero det
+              1 1 1
+              0 0 𝑧−𝑦
+⇒ 𝐴 = (𝑦 − 𝑧) 𝑦 𝑧    𝑥           Let’s try to get a triangular form. R1 – yR3 , theorem
+              1 1    1
+              0   0    𝑧−𝑦
+⇒ 𝐴 = (𝑦 − 𝑧) 0 𝑧 − 𝑦 𝑥 − 𝑦      R2 – yR3, theorem
+              1   1     1
+Example
+              0    0    𝑧−𝑦
+⇒ 𝐴 = (𝑦 − 𝑧) 0   𝑧−𝑦   𝑥−𝑦        R2 – yR3, theorem
+              1    1     1
+                  1   1      1
+⇒ 𝐴 = (𝑦 − 𝑧)(−1) 0 𝑧 − 𝑦   𝑥−𝑦    Swap R1 and R3
+                  0   0     𝑧−𝑦
+⇒ 𝐴 = 𝑦 − 𝑧 −1     1 𝑧−𝑦 𝑧−𝑦       By theorem on triangular matrix, get det
+
+                                  ⇒ 𝑨 = 𝒛−𝒚 𝟑
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+                                        1 2 3 4
+                                        2 3 4 5
+ 1. Find the determinant of the matrix
+                                        3 4 5 6
+                                        4 5 6 7
+ 2. Prove that the following determinant is equal to 0 by specifying the theorems used:
+       𝑎       𝑏       𝑐
+     𝑎+2 𝑏+2 𝑐+2 =0
+     𝑎+4 𝑏+4 𝑐+4
+                                                                                  𝑘 1 1
+ 3. Find all values of 𝑘 for which the matrix 𝐾 is singular (non-invertible): 𝐾 = 1 𝑘 1
+                                                                                  1 1 𝑘
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

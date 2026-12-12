@@ -1,0 +1,316 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 2:
+Solving Systems of Linear Equations:
+GEM and GJRM
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Understand matrix augmentation
+ • Determine matrices in row-echelon form and in reduced row-
+   echelon form
+ • Apply the different elementary row operations in GEM and GJRM
+   to solve systems of linear equations
+ • Establish the connection between row equivalence, elementary
+   row operations, and matrix multiplication
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Row-Echelon Form and
+Reduced Row-Echelon Form
+Matrix Augmentation, Elementary Row
+Operations, Row Equivalence
+IE 40: Mathematical Methods for Industrial Engineers
+ Matrix Augmentation
+ Consider the following system of equations
+                                        2𝑥 − 8𝑦 + 4𝑧 = 2
+                                      ቐ 2𝑥 + 5𝑦 + 𝑧 = 5
+                                        4𝑥 + 10𝑦 − 𝑧 = 1
+
+ We know we can express this as a matrix equation Ax = b.
+
+ An even more compact form is obtained by removing the matrix of unknowns x and combining
+ A and b as the augmented matrix (denoted as A|b or A:b) as shown below.
+                                      2 −8 4 2
+                                      2 5     1 5
+                                      4 10 −1 1
+ Matrix augmentation – combining two matrices by placing their columns side-by-side, often to
+ represent a system of linear equations where a coefficient matrix and a constant matrix are merged
+ into a single augmented matrix
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Elementary Row Operations and Row Equivalence
+ Elementary Row Operations
+ 1. Multiply a row by a nonzero scalar
+          1 2 3 2                                          −2 −4   −6 −4
+          4 5 6 3         R1* = (-2)R1                 →    4  5   6  3
+          7 8 9 0                                           7  8   9  0
+
+ 2. Add/subtract a multiple of row to/from another row
+         1 2 3 2                                 1 2 3 2
+         4 5 6 3         R2* = R2 – 2R1 →        2 1 0 −1
+         7 8 9 0                                 7 8 9 0
+ 3. Swap two rows
+         1 2 3 2                                           4 5   6 3
+         4 5 6 3                   R1  R2             →   1 2   3 2
+         7 8 9 0                                           7 8   9 0
+ Row equivalence – A matrix A is row equivalent to a matrix B if B can be obtained from A by
+ applying a finite sequence of elementary row operations.
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Example
+ Consider the system:                                  Rewriting the second system back as an explicit
+          𝑥 + 2𝑦 − 𝑧 = 3                               system of equations,
+         2𝑥 + 4𝑦 + 𝑧 = 9                                1 2 −1 3            𝑥 + 2𝑦 − 𝑧 = 3
+            𝑥+𝑦 =2                                      0 1 −1 1 →            𝑦−𝑧=1
+                                                        0 0 1 1                  𝑧=1
+In augmented matrix form,
+ 1 2 −1 3                                              From the third row:       z= 𝟏
+ 2 4 1 9
+ 1 1 0 2                                               From the second row:      𝑦−𝑧 =1
+                                                                                 𝑦−1=1
+Now consider a second augmented matrix                                           𝒚=𝟐
+representing another system below.                     From the first row:       𝑥 + 2𝑦 − 𝑧 = 3
+ 1 2 −1 3                                                                        𝑥+2 2 −1=3
+ 0 1 −1 1                                                                        𝒙=𝟎
+ 0 0 1 1
+                                                       The second system is simpler to solve.
+Which of the two systems is easier to solve?
+IE 40: Mathematical Methods for Industrial Engineers
+ Example
+ Consider the system:                                  Rewriting the third system back as an explicit
+          𝑥 + 2𝑦 − 𝑧 = 3                               system of equations,
+         2𝑥 + 4𝑦 + 𝑧 = 9                                1 0 0 0                 𝑥=0
+            𝑥+𝑦 =2                                      0 1 0 2         →       𝑦=2
+                                                        0 0 1 1                 𝑧=1
+In augmented matrix form,
+ 1 2 −1 3                                              The third system is even simpler as it directly provides the
+ 2 4 1 9                                               solution.
+ 1 1 0 2
+                                                       Through elementary row operations, we can convert
+Now consider a third augmented matrix                  ANY system of equations into a system that looks like
+representing another system below.                     either of these two forms represented by the 2nd and 3rd
+ 1 0 0 0                                               augmented matrices
+ 0 1 0 2
+ 0 0 1 1
+
+Which of the two systems is easier to solve?
+IE 40: Mathematical Methods for Industrial Engineers
+ Row-echelon form
+ The second augmented matrix                           Applying elementary row operations:
+                                                                       1 2 −1 3
+ in the previous example is                                            2 4 1 9
+                                                                                        R2* = R2 – 2R1
+ actually row-equivalent to the                                                         R 3* = R 3 – R 1
+                                                                       1 1 0 2
+ original augmented matrix.                                           1 2     −1 3
+                                                                                         R2  R3
+                                                                      0 0     3  3
+ Original augmented matrix:                                           0 −1    1 −1
+  1 2 −1 3                                                            1 2     −1 3       R2* = –R2
+  2 4 1 9                                                             0 −1    1 −1             1
+                                                                                         R 3* = R 3
+  1 1 0 2                                                             0 0     3  3             3
+
+                                                                       1 2    −1 3
+                                                                       0 1    −1 1
+                                                                       0 0    1 1
+                                                             This augmented matrix follows a special form
+                                                             called Row-Echelon Form (REF)
+IE 40: Mathematical Methods for Industrial Engineers
+ Row-echelon form
+ Original augmented matrix:                            In REF :
+  1 2 −1 3                                              1 2 −1 3
+  2 4 1 9                                               0 1 −1 1
+  1 1 0 2                                               0 0 1 1
+
+ A matrix is said to be in row-echelon form if it satisfies ALL of the ff:
+ 1. For any row with nonzero entries, the first nonzero entry from the left (called
+    leading entry or pivot) must have a value of 1.
+ 2. If a row has a pivot, every row below it may only have pivots in columns
+    further to the right
+ 3. Any rows whose elements are all zeroes are at the bottom
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Reduced row-echelon form
+ The third augmented matrix in                         Applying elementary row operations from REF:
+                                                                       1 2 −1 3
+ the previous example is actually                                      0 1 −1 1 R2* = R2 + R3
+ also row-equivalent to the                                            0 0 1 1
+ original augmented matrix.                                            1 2 −1 3
+                                                                       0 1 0 2 R 1* = R 1 + R 3
+ Original augmented matrix:                                            0 0 1 1
+  1 2 −1 3                                                              1 2 0 4
+  2 4 1 9                                                               0 1 0 2 R1* = R1 – 2R2
+                                                                        0 0 1 1
+  1 1 0 2
+                                                                        1 0 0 0
+                                                                        0 1 0 2
+ In REF:
+                                                                        0 0 1 1
+  1 2 −1 3
+  0 1 −1 1                                                 This augmented matrix follows a special form
+  0 0 1 1                                                  called Reduced Row-Echelon Form (RREF)
+IE 40: Mathematical Methods for Industrial Engineers
+ Reduced row-echelon form
+ Original augmented matrix:                            In RREF :
+  1 2 −1 3                                              1 0 0 0
+  2 4 1 9                                               0 1 0 2
+  1 1 0 2                                               0 0 1 1
+
+ A matrix is in reduced row-echelon form (rref) if it satisfies ALL of the ff.:
+ 1. It is in row-echelon form
+ 2. Any column containing a pivot or leading entry should have all other
+    elements in the column as zero
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Row-echelon form & reduced row-echelon form
+ Identify if the matrix is in: (a) row-echelon form, (b) reduced row-echelon form, or (c) neither.
+
+    1        2    0 1                                     1 2 0          neither
+ T= 0        1    0 −1
+                               neither
+                                                       B= 0 0 0
+    0        0    0 1                                     0 0 1
+    0        0    0 1
+
+                                                          1   3   0 1
+    1 0           0
+ C= 0 1           0                                    L= 0   1   9 7    neither
+                               rref                       0   0   1 0
+    0 0           0                                       0   0   0 −1
+
+
+    1        −3 1                                         1 0 1
+ A= 0        0 1               ref                     K= 0 1 0          neither
+    0        0 0                                          1 0 1
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Row Equivalence Theorem
+ • Every matrix is row equivalent to a matrix in row-echelon form
+ • Every matrix is row equivalent to a matrix in reduced row-echelon form
+ • If [A:B] is row equivalent to [C:D], then the corresponding systems of linear equations are
+     equivalent (i.e. they have the same solutions)
+
+
+
+ Solving a system of linear equations by either:
+ • reducing it to row-echelon form and solving the resulting simple system of equations by
+     substitution. This is called Gaussian elimination or Gaussian elimination method (GEM); or
+ • reducing it to reduced row-echelon form and interpreting the solution directly. This is called
+     Gauss-Jordan elimination or Gauss-Jordan reduction method (GJRM)
+
+IE 40: Mathematical Methods for Industrial Engineers
+Solving Systems of Linear Equations
+Gaussian Elimination Method (GEM),
+Gauss-Jordan Reduction Method
+(GJRM)
+IE 40: Mathematical Methods for Industrial Engineers
+ Gaussian elimination and Gauss-Jordan elimination
+ Example:
+    𝑥 + 3𝑦 + 8𝑧 = 5                             1 3 8 𝑥     5   1 3 8 5
+ ቐ2𝑥 + 7𝑦 + 20𝑧 = 16                            2 7 20 𝑦 = 16   2 7 20 16
+      2𝑦 + 6𝑧 = 8                               0 2 6 𝑧     8   0 2 6 8
+
+ PROCEDURE:
+ 1. Starting from the leftmost column, check the rows from top to bottom to identify a nonzero
+    row entry. This will serve as the pivot.
+ 2. If the pivot is not in the topmost uncovered row, swap it to the topmost row
+ 3. If the pivot is nonzero but is not 1, multiply its row by the scalar to make it 1
+ 4. Use the pivot to zero out other elements
+    • If converting to REF, zero out all elements below the pivot
+    • If converting to RREF, zero out all elements above and below the pivot
+ 5. If there are no valid pivots for a column, move onto the next column.
+ 6. After a pivot is found and elementary row operations are performed, cover the current top
+    row and repeat the process with the remaining uncovered matrix. Continue all rows done.
+IE 40: Mathematical Methods for Industrial Engineers
+ Gaussian Elimination Method (GEM)
+                                       GEM Goal: convert to row-echelon
+ Example:
+    𝑥 + 3𝑦 + 8𝑧 = 5                             1 3 8 𝑥     5                1 3 8 5
+ ቐ2𝑥 + 7𝑦 + 20𝑧 = 16                            2 7 20 𝑦 = 16                2 7 20 16
+      2𝑦 + 6𝑧 = 8                               0 2 6 𝑧     8                0 2 6 8
+
+ Solution:
+                                     𝑅2∗ = 𝑅2 – 2𝑅1         Substituting backwards…
+   1 3      8 5
+                                       1 3 8 5              𝑧 = 2
+   2 7      20 16
+                                       0 1 4 6
+   0 2      6 8
+                                       0 2 6 8              𝑦 + 4𝑧 = 6
+                                                            → 𝑦 + 4(2) = 6
+                                                                                      (𝑥, 𝑦, 𝑧) = (−5, −2,2)
+   𝑅3∗ = 𝑅3 – 2𝑅2                   𝑅3∗ = 𝑅3 / (−2)         → 𝑦 = −2
+   1   3 8   5                        1    3 8 5
+   0   1 4   6                        0    1 4 6            𝑥 + 3𝑦 + 8𝑧 = 5
+   0   0 −2 −4                        0    0 1 2            → 𝑥 + 3(−2) + 8(2) = 5
+                                                            → 𝑥 = −5
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Gauss-Jordan Reduction Method (GJRM)
+                                       GJRM Goal: convert to reduced row-echelon
+ Example:
+    𝑥 + 3𝑦 + 8𝑧 = 5                             1 3 8 𝑥     5               1 3 8 5
+ ቐ2𝑥 + 7𝑦 + 20𝑧 = 16                            2 7 20 𝑦 = 16               2 7 20 16
+      2𝑦 + 6𝑧 = 8                               0 2 6 𝑧     8               0 2 6 8
+
+ Solution:
+   1 3      8 5                      𝑅2∗ = 𝑅2 – 2𝑅1
+                                       1 3 8 5                               Alternatively using GJRM…
+   2 7      20 16
+                                       0 1 4 6
+   0 2      6 8
+                                       0 2 6 8
+
+   𝑅3∗ = 𝑅3 – 2𝑅2                                         𝑅2∗ = 𝑅2 – 4𝑅3
+                                    𝑅3∗ = 𝑅3 / (−2)
+  & 𝑅1∗ = 𝑅1 – 3𝑅2                  1 0     −4 −13       & 𝑅1∗ = 𝑅1 + 4𝑅3
+  1 0 −4 −13
+                                    0 1      4  6          1 0 0 −5          (𝑥, 𝑦, 𝑧) = (−5, −2,2)
+  0 1 4         6                                          0 1 0 −2
+                                    0 0      1  2
+  0 0 −2 −4                                                0 0 1 2
+
+IE 40: Mathematical Methods for Industrial Engineers
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+ 1. Solve the ff. system using:                        3. For which value combinations of a, b, c, d, and e
+       a) Gaussian elimination method                  is the matrix in reduced row-echelon form?
+       b) Gauss-Jordan reduction method
+               𝑥−𝑧=0
+            ቐ𝑥 + 𝑦 + 𝑧 = 3
+              𝑥 + 3𝑦 = 4
+ 2. Solve the ff. system using:
+       a) Gaussian elimination method
+       b) Gauss-Jordan reduction method
+               𝑥−𝑦+𝑧=8
+            ቐ2𝑥 + 3𝑦 − 𝑧 = −2
+             3𝑥 − 2𝑦 − 9𝑧 = 9
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

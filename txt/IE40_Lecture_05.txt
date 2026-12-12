@@ -1,0 +1,393 @@
+Department of Industrial Engineering and Operations Research
+College of Engineering, University of the Philippines Diliman
+
+
+
+
+IE 40: Mathematical Methods for
+Industrial Engineers
+Lecture 5:
+Solving Systems of Linear Equations:
+Determinants (cont.)
+
+
+Prepared by: Cylene J. Sabio & Mark Jay O. Sedan
+ Objectives
+ By the end of this session, you will be able to…
+ • Calculate 2 × 2 and 3 × 3 determinants using standard structural
+   definitions and algebraic shortcuts
+ • Evaluate higher-order 𝑛 × 𝑛 determinants systematically using
+   complementary minors and cofactor expansion
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Determinants
+Permutation
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinants
+ Let 𝐴 = [𝑎𝑖𝑗] be a square matrix of order 𝑛
+
+ The determinant of A denoted by det(A) or |A| is computed as a summation of 𝑛! terms where
+ each term corresponds to a permutation of A
+
+ What is a permutation in the context of determinants?
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Permutations
+ Recall IE 27:
+ Let S be a set of elements.
+ We refer to the set of all permutations of S by Sn
+
+ Consider set S below. How many elements do S and Sn have?
+        S = {1, 2, 3, 4}
+        Sn = {1234, 1243, 1324, 1342, …}
+
+            Enumerating all,
+           1234       1243        1324       1342      1423   1432            In total, we have:
+                                                                      4! = 4 x 3 x 2 x 1 = 24 elements
+           2134       2143        2314       2341      2413   2431               in the set Sn
+           3124       3142        3214       3241      3412   3421
+                                                                     In general for a set S having 𝑛 elements,
+           4123       4132        4213       4231      4312   4321   # of permutations = n!
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Connecting permutations to determinants
+ Let 𝐴 = [𝑎𝑖𝑗] be a square matrix of order 𝑛.
+
+ Then the set S = {1, 2, 3, …, 𝑛} where 𝑛 is the order of A.
+
+ From this, we can derive the set of permutations Sn
+
+ Each permutation (i.e. an element of Sn) corresponds to:
+    1) a term in computing det(A)
+    2) a sign (+/-) multiplied to the term
+
+ Expounding on this…
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Connecting permutations to determinants
+ Each permutation corresponds to:
+    1) a term in computing det(A)                          *note: A is an 𝑛 𝑥 𝑛 matrix
+    2) a sign (+/-) multiplied to the term
+
+ S is the set of elements {1, 2, …, 𝑛}
+ Given 𝒋𝟏 𝒋𝟐 𝒋𝟑 … 𝒋𝒏 is a permutation of S where each 𝑗𝑖 is an element of S…
+
+ Each term of det(A) is the product of 𝑛 elements (1 from each row and col of A) such that the
+ indices of the 𝑛 elements correspond to the permutation:
+                                        𝑎1 𝒋 𝑎2 𝒋 𝑎3 𝒋 … 𝑎𝑛 𝒋
+                                                       𝟏    𝟐   𝟑      𝒏
+
+
+
+ Example:             3 4            2         Consider permutation: 213            3 𝟒 2
+                   𝐴= 5 1            8         Corresponding term: 𝑎1𝟐 𝑎2𝟏 𝑎3𝟑      𝟓 1 8
+                      0 6            −2                                             0 6 −𝟐
+                                                                Term product       = (4)(5)(-2)
+                                                                                   = -40
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Connecting permutations to determinants
+ Each permutation corresponds to:
+    1) a term in computing det(A)          *note: A is an 𝑛 𝑥 𝑛 matrix
+    2) a sign (+/-) multiplied to the term
+
+ S is the set of elements {1, 2, …, 𝑛}
+ Given 𝒋𝟏 𝒋𝟐 𝒋𝟑 … 𝒋𝒏 is a permutation of S where each 𝑗𝑖 is an element of S…
+
+ The sign multiplied to the term product for a permutation depends on the number of inversions:
+      # of inversions of permutation = # of times a larger number precedes a smaller one
+ • Odd # of inversions → multiply by (-1)
+ • Even # of inversions → multiply by (1)
+
+ Example:                3 4           2        Permutation: 213            # of inversions = 1 (odd)
+                      𝐴= 5 1           8        Term product = (4)(5)(-2)   Multiply by -1
+                         0 6           −2                    = -40          Term value = (-40)(-1)
+                                                                                         = 40
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinants
+ Let 𝐴 = [𝑎𝑖𝑗] be a square matrix of order 𝑛
+
+ The determinant of A denoted by det(A) or |A| is defined by:
+
+            det 𝐴       = a summation of 𝑛! terms for an 𝑛 𝑥 𝑛 matrix A where each term corresponds
+                         to a permutation
+                        = Σ ± 𝑎1𝑗 𝑎2𝑗 𝑎3𝑗 … 𝑎𝑛 𝑗
+                                      1   2    3       𝑛
+
+                  where the summation is over all permutations 𝑗1𝑗2 … 𝑗𝑛 of the set 𝑆 = {1, 2, … , 𝑛}
+
+ The multiplier is (1) if the permutation is even and (-1) if the permutation is odd
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinants
+ Procedure:
+ To find the determinant of an 𝑛 𝑥 𝑛 matrix,
+ 1.    Determine all permutations of the elements 1,2,…,𝑛
+ 2.    Determine all terms corresponding to each permutation
+ 3.    Determine sign to multiply to each term
+ 4.    Plug in permutations in the summation.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinant of a 2x2 matrix
+ Determinant of a 2x2 matrix:
+                                                       A=2x2
+                                        𝑎11 𝑎12        n=2
+                                   A=
+                                        𝑎21 𝑎22        S = {1, 2}
+                                                       Sn = S2 = {12, 21}
+
+
+   |A| = Σ(±)𝑎1𝑗 𝑎2𝑗
+                    1    2
+
+
+         permutation         permutation
+             12                  21
+
+   |A| = (±)a11a22           (±)a12a21
+
+             even            odd
+   |A| = + a11a22 – a12a21
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinant of a 2x2 matrix
+ Example:
+                                       1    2          A=2x2
+                                  A=
+                                       3    4          Sn = S2 = {12, 21}
+
+
+
+   |A| = Σ(±)𝑎1𝑗 𝑎2𝑗
+                    1    2
+                                                       You can also use diagonal method to check!
+   |A| = (±)a11a22 (±)a12a21
+   |A| = + a11a22 - a12a21
+   |A| = +(1)(4) – (2)(3) = -2
+
+                                                            Determinant = (1)(4) – (2)(3) = -2
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinant of a 3x3 matrix
+ Determinant of a 3x3 matrix:
+                   𝑎11 𝑎12 𝑎13
+                                                       S = {1, 2, 3}
+              A = 𝑎21 𝑎22 𝑎23
+                                                       S3 = {123, 132, 213, 231, 312, 321}
+                   𝑎31 𝑎32 𝑎33
+
+
+    |A| = Σ(±)𝑎1𝑗 𝑎2𝑗 𝑎3𝑗
+                     1    2   3
+
+    |A| = (±)a11a22a33 (±)a11a23a32 (±)a12a21a33
+                (±)a12a23a31 (±)a13a21a32 (±)a13a22a31
+    |A| = + a11a22a33 - a11a23a32 - a12a21a33
+                + a12a23a31 + a13a21a32 - a13a22a31
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinant of a 3x3 matrix
+ Example:
+                             −2      −1 0
+                                                       S = {1, 2, 3}
+                          A= 1       2 3               S3 = {123, 132, 213, 231, 312, 321}
+                              4      5 6
+
+
+    |A| = Σ(±) 𝑎1𝑗 𝑎2𝑗 𝑎3𝑗
+                      1    2   3                                   You can also use Sarrus’ rule to check!
+    |A| = (±)a11a22a33 (±)a11a23a32 (±)a12a21a33
+                                                                               −2           −1 0 −2             −1
+                (±)a12a23a31 (±)a13a21a32 (±)a13a22a31                      𝐴= 1            2 3 1               2
+    |A| = + a11a22a33 - a11a23a32 - a12a21a33                                   4           5 6 4               5
+
+                + a12a23a31 + a13a21a32 - a13a22a31
+                                                                  Determinant = (-2)(2)(6) – (-2)(3)(5) – (-1)(1)(6)
+    |A| = (-2)(2)(6) – (-2)(3)(5) – (-1)(1)(6)                                    + (-1)(3)(4) + (0)(1)(5) – (0)(2)(4) = 0
+                + (-1)(3)(4) + (0)(1)(5) – (0)(2)(4) = 0
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Determinant of a 4x4 matrix example
+ Example:
+                      2 0 1 0
+                      0 3 0 1
+ Find |A| where A =
+                      1 0 4 0
+                      0 2 0 5
+ Solution:
+ Out of 4! = 24 total permutations, 20 terms equal zero because they contain at least one zero
+ entry. Only 4 non-zero permutations exist
+ Permutation                     Term Product                   Inversions              Sign     Term Value
+ (1, 2, 3, 4)       𝑎11 𝑎22 𝑎33 𝑎44 = 2 3 4 5 = 120              None (0)             Even (+)     +120
+ (1, 4, 3, 2)       𝑎11 𝑎24 , 𝑎33 , 𝑎42 = 2 1 4 2 = 16     4, 3 , 4, 2 , 3, 2 ⇒ 3     Odd (−)       −16
+ (3, 2, 1, 4)        𝑎13 𝑎22 𝑎31 𝑎44 = 1 3 1 5 = 15        3, 2 , 3, 1 , 2,1 ⇒ 3      Odd (−)       −15
+ (3, 4, 1, 2)         𝑎13 𝑎24 𝑎31 𝑎42 = 1 1 1 2 = 2      3, 1 , 3,2 , 4,1 , 4,2 ⇒ 4   Even (+)      +2
+
+                                  det 𝐴 = +120 + −16 + −15 + +2 = 𝟗𝟏
+
+IE 40: Mathematical Methods for Industrial Engineers
+Submatrix and Cofactor Method
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Submatrix
+ A submatrix is any matrix obtained by eliminating some rows or columns of a matrix
+ (eliminating no rows/cols is an option)
+
+ Example:
+                                                       0 −1 2 0
+                                                   G= 2    3     0 4
+                                                      −2 −4 0 0
+                                                       0   0 −3 0
+                                      0 −1        2
+                                      2 3         0  (one of the submatrices of G)
+                                      0 0         −3
+
+                   0     −1 2 0
+                   2     3  0 4                                  −4     (other submatrices of G)
+                  −2     −4 0 0                        2   0 4
+                   0     0 −3 0
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+Cofactor method
+Complementary Minor |Mij|
+The complementary minor of an element aij of the matrix A is the determinant of the
+submatrix Mij obtained after eliminating the ith row and the jth column of A.
+       𝑎11     𝑎12 𝑎13           𝑎11 𝑎12 𝑎13
+                                                 𝑎   𝑎12
+   A = 𝑎21     𝑎22 𝑎23   |M23| = 𝑎21 𝑎22 𝑎23 = 11
+                                                 𝑎31 𝑎32
+       𝑎31     𝑎32 𝑎33           𝑎31 𝑎32 𝑎33
+                         Complementary minor of element a23
+
+Cofactor Aij
+The cofactor of an element aij of the matrix A is the signed complementary minor obtained
+from the formula:
+                                     Aij = (-1)i+j |Mij|
+Cofactor method
+The determinant of the square matrix may be obtained using expansion about a row or
+column. The following formulas may be used in getting the determinant:
+
+
+                                    |A| = σ𝑛𝑘=1 𝑎𝑖𝑘𝐴𝑖𝑘
+                               (expansion about ith row)
+
+
+                                    |A| = σ𝑛𝑘=1 𝑎𝑘𝑗𝐴𝑘𝑗
+                              (expansion about jth column)
+
+
+Since the determinant is the same regardless of which row (or column) we expand, choose
+the row (or column) with many zeroes to reduce computations!
+Cofactor method
+Example:                                                        You can also visualize the signs like a
+                   −2 −1           0                            checkerboard:
+Find |A| where A = 1   2           3                                       + − +
+                   4   5           6                                       − + −
+                                                                           + − +
+Solution:                                                            Checkerboard Sign Grid
+Expansion about 3rd column:
+                   1   2              −2   −1              −2   −1
+|A| = (0)(-1)1+3         + (3)(-1)2+3         + (6)(-1)3+3
+                   4   5               4   5                1   2
+   = 0+(-3)(-6) + (6)(-3)
+   =0
+Cofactor method
+Example:
+                   2   0     1   0
+                   0   3     0   1
+Find |A| where A =
+                   1   0     4   0
+                   0   2     0   5
+Solution:
+Expansion about 1st row (or any row/column containing two zeros):
+                             det 𝐴 = 𝑎11 𝐶11 + 𝑎12 𝐶12 + 𝑎13 𝐶13 + 𝑎14 𝐶14
+Since 𝑎12 = 0 and 𝑎14 = 0:
+                  det 𝐴 = 2 −1 1+1 𝑀11 + 1 −1 1+3 𝑀13 = 2 𝑀11 + 1 𝑀13
+Cofactor method
+Example:
+                   2    0   1   0
+                   0    3   0   1
+Find |A| where A =
+                   1    0   4   0
+                   0    2   0   5
+Solution:
+                                           3 0 1
+                                     𝑀11 = 0 4 0
+                                           2 0 5
+Expand along 2nd row:
+                                         3   1
+                        𝑀11 = 4 −1 2+2         = 4 15 − 2 = 4 13 = 𝟓𝟐
+                                         2   5
+Cofactor method
+Example:
+                   2    0   1   0
+                   0    3   0   1
+Find |A| where A =
+                   1    0   4   0
+                   0    2   0   5
+Solution:
+                                             0 3 1
+                                       𝑀13 = 1 0 0
+                                             0 2 5
+Expand along 2nd row:
+                                             3   1
+                            𝑀11 = 1 −1 2+1         = −1 15 − 2 = −𝟏𝟑
+                                             2   5
+
+Compute for det|A|:
+                            det 𝐴 = 2 52 + 1 −13 = 104 − 13 = 𝟗𝟏
+Exercises
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers
+ Exercises
+                         0 −1 2 0
+ 1. Find |B| where B = 2     3     0 4
+                        −2 −4 0 0
+                         0   0 −3 0
+ Hint: use cofactor expansion on a row with a large number of zeroes
+
+                      0 −1 0 7                         0
+                      1 0 3 0                          0
+ 2. Find |𝐴|. Let 𝐴 = 0 0 6 0                          1
+                      2 0 0 0                          0
+                      1 −1 0 −2                        0
+
+                                       1                   2   3   4
+                                       2                   3   4   5
+ 3. Find the determinant of the matrix
+                                       3                   4   5   6
+                                       4                   5   6   7
+IE 40: Mathematical Methods for Industrial Engineers
+Thank you! Fighting kayo dyan!
+Don’t hesitate to schedule a consultation.
+
+IE 40: Mathematical Methods for Industrial Engineers
+

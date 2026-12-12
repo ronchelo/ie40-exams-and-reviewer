@@ -1,0 +1,615 @@
+             IE 40: Mathematical Methods for Industrial Engineers
+
+
+
+                                                           Lecture 09:
+                                       Span, linear independence vs. dependence, basis
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Span
+
+                                                       1 1
+        Consider the set of vectors                    0 , 1
+                                                       1 0
+
+                                       1                             1
+        Let us denote the first vector 0 as v1 and the second vector 1 as v2.
+                                       1                             0
+
+                                  0
+        Can we obtain the vector −1 from a linear combination of v1 and v2?
+                                  1
+
+                             1   1    0
+        Yes!                 0 − 1 = −1
+                             1   0    1
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Span
+
+                                                       1 1
+        Consider the set of vectors                    0 , 1
+                                                       1 0
+
+                                       1                             1
+        Let us denote the first vector 0 as v1 and the second vector 1 as v2.
+                                       1                             0
+
+                                 3
+        Can we obtain the vector 0 from a linear combination of v1 and v2?
+                                 3
+
+                             1    1   3
+        Yes!               3 0 +0 1 = 0
+                             1    0   3
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Span
+
+                                                       1 1
+        Consider the set of vectors                    0 , 1
+                                                       1 0
+
+                                       1                             1
+        Let us denote the first vector 0 as v1 and the second vector 1 as v2.
+                                       1                             0
+
+                                 1
+        Can we obtain the vector 1 from a linear combination of v1 and v2?
+                                 1
+
+
+                                                       𝑐1             1      1   1
+        No! Intuitively, we can see there is no vector 𝑐 such that 𝑐1 0 + 𝑐2 1 = 1
+                                                        2
+                                                                      1      0   1
+
+                                                                     1 1 𝑐        1
+                                                                           1
+        Generally, this is the same asking if there is a solution to 0 1 𝑐 = 1 . We can
+                                                                           2
+                                                                     1 0          1
+        verify this has no solution using techniques from types of solutions to systems.
+IE 40: Mathematical Methods for Industrial Engineers                            Leonardo Espenilla, UP Diliman
+Span
+
+        Recall: a vector space is a set of vectors that is closed under both vector addition
+        and scalar multiplication
+
+
+        The span of a set of vectors 𝒗𝟏, 𝒗𝟐, … , 𝒗𝒏 is the set of all vectors that can be
+        produced through linear combinations of members of the set
+
+                          𝑠𝑝𝑎𝑛 𝑣1 , 𝑣2 , … , 𝑣𝑛 = 𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 𝑐1 , 𝑐2 , … , 𝑐𝑛 𝜖 𝑅}
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                           Leonardo Espenilla, UP Diliman
+Span
+
+        A set of vectors spans a vector space V if every vector in V can be produced
+        through linear combinations of the set of vectors
+
+
+        Example: Consider the vector space 𝑅2
+
+
+                        1
+        Does              span 𝑅2 ?
+                        0
+                                                               𝑐
+        No! We are only able to obtain vectors of the form       using this.
+                                                               0
+            1                                                            0    1
+              only spans a subspace in 𝑅2 describing the line connecting   and .
+            0                                                            0    0
+
+                                   1 0
+        How about                   ,  ? Does this span 𝑅2 ?
+                                   0 1
+                                                                 𝑐1              1      0
+        Yes! It is easy to see we can obtain any vector of 𝑅 2   𝑐2 by taking 𝑐1   + 𝑐2   .
+                                                                                 0      1
+                        1 0
+        Thus,            ,  spans 𝑅2 .
+                        0 1
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Span
+
+        A set of vectors spans a vector space V if every vector in V can be produced
+        through linear combinations of the set of vectors
+
+
+        Example: Consider the vector space 𝑅2
+
+
+                                   1 1
+        How about                   ,  ? Does this span 𝑅2 ?
+                                   1 0
+                                                                   1      1   𝑏
+        Yes! This is the same as asking is there a solution to c1    + 𝑐2   = 1 for any
+                                                                   1      0   𝑏2
+         𝑏1
+            . By the two ways of matrix multiplication we know, this is equivalent to
+         𝑏2
+                                                                    1 1 𝑐1     𝑏1
+        asking if there is a solution (at least one) to the system          =     . Verify
+                                                                    1 0 𝑐2     𝑏2
+        using techniques from the lecture on types of solutions.
+
+
+                     1 1
+        How about       ,   ? Does this span 𝑅2 ?
+                     1 2
+        Yes! The same technique as above can be used to verify this.
+
+IE 40: Mathematical Methods for Industrial Engineers                           Leonardo Espenilla, UP Diliman
+Span
+
+        A set of vectors spans a vector space V if every vector in V can be produced
+        through linear combinations of the set of vectors
+
+
+        Recall: The column space of A, denoted C(A), is the set of all possible linear
+        combinations of the columns of A
+
+
+        The columns of A span the vector space C(A)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                        Leonardo Espenilla, UP Diliman
+Span
+
+
+        Example: Consider now the vector space 𝑅3
+
+
+             1 0
+        Does 0 , 1 span 𝑅3 ?
+             0 0
+            1 0 𝑐     𝑏1                        𝑏1
+                  1
+        No! 0 1 𝑐 = 𝑏2 for a given vector in 𝑅3 𝑏2 has no solution.
+                  2
+            0 0       𝑏3                        𝑏3
+
+
+             1 1
+        Does 2 , 1 span 𝑅3 ?
+             3 1
+            1 1 𝑐     𝑏1                        𝑏1
+                  1
+        No! 2 1 𝑐 = 𝑏2 for a given vector in 𝑅3 𝑏2 has no solution.
+                  2
+            3 1       𝑏3                        𝑏3
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                  Leonardo Espenilla, UP Diliman
+Span
+
+
+        Example: Consider now the vector space 𝑅3
+
+
+                     1 0 1
+        How about 0 , 1 , 1 ? Does this span 𝑅3 ?
+                     0 0 0
+        No! Although we have more vectors to work with, the set still does not span 𝑅3 .
+                                                 1      0      1     𝑏1
+        We can verify there is no solution to 𝑐1 0 + 𝑐2 1 + 𝑐3 1 = 𝑏2
+                                                 0      0      0     𝑏3
+
+
+
+                                   1 0 0
+        How about                  0 , 1 , 0 ? Does this span 𝑅3 ?
+                                   0 0 1
+        Yes!
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                          Leonardo Espenilla, UP Diliman
+Span
+
+
+        Example: Consider now the vector space 𝑅3
+
+
+                      1 0 0 1
+        How about 0 , 1 , 0 , 1 ? Does this span 𝑅3 ?
+                      0 0 1 1
+        Yes! If we can already span 𝑅 3 with the first 3 vectors, adding more vectors to the
+        set would not decrease what the set can span.
+           1      0      0      1   𝑏1
+        𝑐1 0 + 𝑐2 1 + 𝑐3 0 + 𝑐4 1 = 𝑏2 will always have a solution.
+           0      0      1      1   𝑏3
+
+
+                                        1                    0 0 1
+        How about if we remove 𝑣1 = 0 from our set? Does 1 , 0 , 1 span 𝑅3 ?
+                                        0                    0 1 1
+                                                    0      0      1   𝑏1
+        Yes! We can verify this by checking that 𝑐1 1 + 𝑐2 0 + 𝑐3 1 = 𝑏2 will always
+                                                    0      1      1   𝑏3
+        have a solution.
+
+IE 40: Mathematical Methods for Industrial Engineers                             Leonardo Espenilla, UP Diliman
+Span
+
+
+        Let’s review the sets of vectors we evaluated in terms of being able to span 𝑅3 .
+         #       Set of vectors         Spans 𝑅3 ?          A. How many vectors needed at
+                     1 0                                       minimum to span 𝑅3 ?
+         1           0 , 1                 No                  • At least 3 to have enough
+                     0 0                                          “control” over the 3
+                     1 1                                          components of the vector
+            2             2 , 1                        No    B. If the min amount of vectors
+                          3 1                                   is met, will the set span 𝑅3 ?
+                        1 0 1                                   • No. Only certain sets of
+            3           0 , 1 , 1                      No           vectors will span 𝑅3 .
+                        0 0 0
+                        1 0 0                                C. Will randomly adding more
+            4           0 , 1 , 0                      Yes      vectors to a set that does not
+                        0 0 1                                   currently span 𝑅3 allow it to
+                      1 0 0 1                                   span 𝑅3 ?
+            5         0 , 1 , 0 , 1                    Yes      • No. For example,
+                      0 0 1 1                                         1 0 1 1
+                        0 0 1                                         0 , 1 , 1 , 2 will not
+            6           1 , 0 , 1                      Yes            0 0 0 0
+                                                                   span 𝑅3 .
+                        0 1 1
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Span
+
+                                                       1 2
+        Consider a set of vectors                       ,    and the vector space 𝑅2 .
+                                                       1 2
+
+        Does this set span 𝑅2 or any of the subspaces of 𝑅2 ?
+        It does not span 𝑅2 , but it spans a line in 𝑅2 .
+
+
+        Will adding a vector to this set allow us to span 𝑅2 ?
+        Yes, but we need to be careful in the choice of vector.
+
+
+                  3                                 3                     1 2
+        Adding       to the set does not help since   was already in span  ,
+                  3                                 3                     1 2
+                 1        2      3
+        (i.e. 𝑐1    + 𝑐2     =     has a solution).
+                 1        2      3
+                          1
+        However, adding     to the set is enough to allow it to span 𝑅2 .
+                          0
+                 1      2       1     𝑏
+        (i.e. 𝑐1   + 𝑐2   + 𝑐3    = 1 has a solution.
+                 1      2       0     𝑏2
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Linear independence
+
+                                 1 2
+        The reason why the set      ,     is able to span 𝑅 2 with the addition of the vector
+                                 1 2
+         1                                      3
+           but not the addition of the vector      is due to linear independence
+         0                                      3
+
+
+        Linear independence will be defined by way of a test
+
+
+        Test for linear independence of a set of vectors
+        A set of vectors {𝑣1, 𝑣2, … , 𝑣𝑛} are linearly independent if:
+
+
+                             𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 = 0 only when 𝑐1 = 𝑐2 = ⋯ = 𝑐𝑛 = 0
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+Linear independence
+
+
+        A set of vectors {𝑣1, 𝑣2, … , 𝑣𝑛} are linearly independent if:
+
+
+                             𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 = 0 only when 𝑐1 = 𝑐2 = ⋯ = 𝑐𝑛 = 0
+
+
+        Are the vectors below independent?
+
+
+                                                               v2 = 2v1
+                                                        v1
+
+
+
+        No!                – 2𝑣1 + 𝑣1 = 0 (i.e. c1 = -2, c2 = 1)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                        Leonardo Espenilla, UP Diliman
+Linear independence
+
+
+        A set of vectors {𝑣1, 𝑣2, … , 𝑣𝑛} are linearly independent if:
+
+
+                            𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 = 0 only when 𝑐1 = 𝑐2 = ⋯ = 𝑐𝑛 = 0
+
+
+        Is the vector below and the zero vector independent?
+
+
+
+                                                                 v1
+
+
+
+                                                   0
+        No!                𝑐1 𝑣1 + 𝑐2                  = 0 does not require 𝑐1 = 𝑐2 = 0.
+                                                   0
+                                                                             0
+                           Example: 𝑐1 = 0, 𝑐2 = 1 → 0𝑣1 + 1                     =0
+                                                                             0
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                       Leonardo Espenilla, UP Diliman
+Linear independence
+
+
+        A set of vectors {𝑣1, 𝑣2, … , 𝑣𝑛} are linearly independent if:
+
+
+                            𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 = 0 only when 𝑐1 = 𝑐2 = ⋯ = 𝑐𝑛 = 0
+
+
+        Are the vectors below independent?
+
+                                                       v2
+
+                                                        v1
+
+
+
+        Yes!               The only way to zero out a linear combination of these vectors is when
+                           𝑐1 = 𝑐2 = 0
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                       Leonardo Espenilla, UP Diliman
+Linear independence
+
+
+        A set of vectors {𝑣1, 𝑣2, … , 𝑣𝑛} are linearly independent if:
+
+
+                            𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 = 0 only when 𝑐1 = 𝑐2 = ⋯ = 𝑐𝑛 = 0
+
+
+        Are the vectors below independent?
+
+                                                        v2     v3
+
+
+                                                         v1
+
+
+
+        No!                We can create a vector in the same direction as v3 using a linear
+                           combination of v1 and v2 then use v3 times some scalar to zero it out.
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                       Leonardo Espenilla, UP Diliman
+Linear independence
+
+
+        A set of vectors {𝑣1, 𝑣2, … , 𝑣𝑛} are linearly independent if:
+
+
+                              𝑐1 𝑣1 + 𝑐2 𝑣2 + ⋯ + 𝑐𝑛 𝑣𝑛 = 0 only when 𝑐1 = 𝑐2 = ⋯ = 𝑐𝑛 = 0
+
+
+        The test for linear independence is equivalent to checking if there are nonzero
+        solutions to AX = 0 (i.e. the null space of A is not just the zero vector)
+
+
+        Test for linear independence of a set of vectors:
+
+
+        When the vectors of the set are arranged side by side to form a matrix A, the
+        vectors are linearly independent only if 𝐴𝑋 = 0 has a unique solution (zero vector)
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                     Leonardo Espenilla, UP Diliman
+Linear independence
+                        v1 v2 v3
+                        1 2 3
+        Are the vectors   ,  ,   linearly independent?
+                        4 5 6
+                                                       • After converting to rref, some columns of A may
+                           1 2            3              have pivots and some may have no pivots
+        Let A =
+                           4 5            6
+                                                       • Each pivot column corresponds to a restriction on a
+                           𝑥1                             variable from x
+          1 2            3 𝑥    0                      𝑥1 − 𝑥3 = 0 or equivalently,  𝑥1 = 𝑥3
+                            2 =
+          4 5            6 𝑥    0                      𝑥2 + 2𝑥3 = 0 or equivalently, 𝑥2 = −2𝑥3
+                            3
+          1      2       3 0
+          4      5       6 0                           • Each non-pivot column corresponds to a free
+          1      2       3 0                             variable (can be assigned any value)
+          0      1       2 0
+          1      0       −1 0
+                                                       If we let x3 = 100, in addition to x = 0, solvable by:
+          0      1        2 0
+                                                       x1 = x3 = 100
+                                                       x2 = -2(100) = -200
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                    Leonardo Espenilla, UP Diliman
+Linear independence
+
+        Equivalent definitions of linear independence (assuming the vectors are arranged
+        as the columns of a matrix A):
+        1. The null space of A is exactly the zero vector
+        2. All columns of A have a pivot after converting to rref (i.e. no free variables)
+        3. rank(A) = n
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+Basis
+
+
+        The basis of a vector space is a set of vectors 𝑣1, 𝑣2, … 𝑣𝑛 such that:
+        • The vectors are linearly independent
+        • The vectors span the space
+
+
+        Since the vectors are required to be linearly independent with each other, the
+        number of vectors in the basis is also naturally the minimum number of vectors
+        needed to span the space
+
+
+        Knowing the basis of a vector space gives us everything we need to know about it
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Basis
+
+        E.g. Consider the vector space R3
+        Can we find a basis for this space?
+
+
+                   1 0 0                                  Standard basis → a basis where each
+        One basis: 0 , 1 , 0                              vector only contains zeroes and a single 1
+                   0 0 1                                  in its components
+
+
+
+                                                       1 0 1
+        Another possible basis:                        0 , 1 , 2
+                                                       0 0 3
+
+        If we want to describe the contents of a vector space, we only need to find a basis
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                                   Leonardo Espenilla, UP Diliman
+Basis
+
+        Example:
+                1 1 2 2
+        Let A = 1 2 3 2
+                1 3 4 2
+                    𝑥1
+         1 1 2 2 𝑥      0
+                     2
+         1 2 3 2 𝑥 = 0
+                     3
+         1 3 4 2 𝑥      0
+                     4
+
+
+
+        Given a basis of C(A) contains 2 vectors, can we find a basis for C(A)?
+        Some bases of C(A):
+          1 1               1 2                        3 3
+          1 , 2             1 , 3                      3 , 5
+          1 3               1 4                        3 7
+     But we would like a systematic procedure for finding a basis
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                              Leonardo Espenilla, UP Diliman
+Basis
+
+        Example:
+                1 1 2 2
+        Let A = 1 2 3 2
+                1 3 4 2
+                    𝑥1
+         1 1 2 2 𝑥      0
+                     2
+         1 2 3 2 𝑥 = 0
+                     3
+         1 3 4 2 𝑥      0
+                     4
+
+
+
+        One procedure to find a basis for A: elimination
+                              1             1 2 2
+                          A = 1             2 3 2
+                              1             3 4 2        Pivot columns in reduced matrix reveal columns of the
+                                                         original matrix that are linearly independent
+
+                                     1 0           1 2   Thus, the form corresponding columns in the original
+                                     0 1           1 0   matrix form one basis of C(A) (but other bases exist!)
+                                     0 0           0 0
+
+
+IE 40: Mathematical Methods for Industrial Engineers                                             Leonardo Espenilla, UP Diliman
+Self-study
+
+        1) Let v1, v2, v3, and v4 be vectors in R3. Determine whether the ff. are dependent
+        (D) or independent (ID) and briefly explain why.
+                           a. The set of vectors {v1, v2, v3, and v4}
+                           b. The set of vectors {v1 and the zero vector}
+
+
+        2) If A is made of n linearly independent vectors in Rm, what is dim(C(A))?
+        3) If A is made of n vectors that span Rm, what is r(A)?
+        4) If the columns of A are a basis of Rm, then what is the relationship of m and n?
+        m (<,>,=) n
+
+
+        5) Use the definition of independence to check independence of the ff. vectors:
+                       1                  1                 1                  2
+                 𝑣1 = 0              𝑣2 = 1           𝑣3 = 1            𝑣4 = 3
+                       0                  0                 1                  4
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers                               Leonardo Espenilla, UP Diliman
+End of Lecture
+
+
+
+
+IE 40: Mathematical Methods for Industrial Engineers   Leonardo Espenilla, UP Diliman
+
